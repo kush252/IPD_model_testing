@@ -1,0 +1,377 @@
+"""
+Planner.
+
+Two strategies live here (selected by config.PLANNING_MODE):
+
+  • autoregressive  — generate_next_action(): the policy model (LFM2.5 by default)
+    is called EVERY step with the goal + the on-disk history of results, and it
+    emits exactly ONE tool call. The screen/world state is re-observed (via the
+    saved step results) before every call. This is the true closed loop.
+
+  • full_plan       — generate_full_plan(): the legacy Hammer path that emits a
+    batch of calls which plan_node then drains one-by-one. Kept for A/B compare.
+
+Both leverage the model's native tool-calling; Ollama normalizes tool calls into
+message.tool_calls. For models that only emit calls as text (e.g. Hammer), we
+fall back to parsing the content.
+"""
+import ast
+import json
+import ollama
+
+from src.agent import config
+from src.tools.registry import get_slm_tool_schemas
+
+# Legacy name kept for imports elsewhere; points at the full_plan model.
+OLLAMA_MODEL = config.FULL_PLAN_MODEL
+GOAL_COMPLETE_SIGNAL = "GOAL_COMPLETE"
+
+# Explicit OpenAI-compatible tool definitions for ALL user-defined tools.
+HAMMER_TOOLS = get_slm_tool_schemas()
+
+AUTOREGRESSIVE_SYSTEM = (
+    "You are an autonomous agent that controls a Windows computer by calling tools. "
+    "You are given a GOAL and the HISTORY of steps already executed, each with its "
+    "result and whether it succeeded or failed. "
+    "Decide the SINGLE next action and call EXACTLY ONE tool for it. "
+    "Do NOT explain, plan, or reason out loud — respond with ONLY the tool call. "
+    "Keep tool arguments minimal and literal: use exactly what the GOAL says, do not "
+    "invent or expand text. "
+    "Work through the GOAL's sub-steps IN THE ORDER GIVEN. Choose the FIRST sub-step "
+    "that does not already appear in HISTORY as SUCCESS — never skip ahead past a "
+    "sub-step that has not been done yet. "
+    "Never repeat a step that already succeeded. "
+    "The results in HISTORY are the source of truth — if the last step failed, "
+    "recover by trying a different approach rather than repeating it. "
+    "When the GOAL is already fully satisfied by the history, call goal_complete."
+)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Shared: map a model's function call -> a natural-language step + raw call
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _map_to_step(f_name: str, f_args: dict) -> str:
+    """Map a single function call to a natural language step string."""
+    if f_name == "goal_complete":
+        return GOAL_COMPLETE_SIGNAL
+    elif f_name == "open_url":
+        return f"open url {f_args.get('url', '')}"
+    elif f_name == "search_browser":
+        return f"search for {f_args.get('query', '')}"
+    elif f_name in ("open_app", "open_application_gui", "open_application_cmd"):
+        return f"open {f_args.get('app_name', '')}"
+    elif f_name == "type_text":
+        return f"type {f_args.get('text', '')}"
+    elif f_name == "press_key":
+        return f"press {f_args.get('key', '')}"
+    elif f_name == "press_hotkey":
+        return f"press hotkey {f_args.get('hotkey', '')}"
+    elif f_name == "move_mouse":
+        return f"move mouse to {f_args.get('x', 0)}, {f_args.get('y', 0)}"
+    elif f_name == "click":
+        return "click"
+    elif f_name == "double_click":
+        return "double click"
+    elif f_name == "right_click":
+        return "right click"
+    elif f_name == "get_mouse_position":
+        return "get mouse position"
+    elif f_name == "take_screenshot":
+        return "take screenshot"
+    elif f_name == "get_unread_emails":
+        return f"get {f_args.get('max_results', 5)} unread emails"
+    elif f_name == "send_email":
+        return f"send email to {f_args.get('to', '')}"
+    elif f_name == "wait_for_new_email":
+        return "wait for new email"
+    elif f_name == "get_upcoming_events":
+        return f"get {f_args.get('max_results', 10)} upcoming events"
+    elif f_name == "create_event":
+        return f"create event '{f_args.get('summary', '')}'"
+    return GOAL_COMPLETE_SIGNAL
+
+
+def _to_action(f_name: str, f_args: dict):
+    """Build the action dict the graph consumes, or None for goal_complete."""
+    desc = _map_to_step(f_name, f_args).strip()
+    if not desc or desc == GOAL_COMPLETE_SIGNAL:
+        return None
+    return {"desc": desc, "tool_name": f_name, "tool_args": f_args or {}}
+
+
+def _extract_tool_calls(msg) -> list:
+    """
+    Return a list of (name, args) from an Ollama message.
+    Prefers structured tool_calls; falls back to parsing a JSON/pythonic blob in
+    content for models that emit calls as text (Hammer, SmolLM3).
+    """
+    calls = []
+    tool_calls = msg.get("tool_calls") if hasattr(msg, "get") else getattr(msg, "tool_calls", None)
+    if tool_calls:
+        for call in tool_calls:
+            func = call.get("function", {}) if hasattr(call, "get") else call.function
+            name = func.get("name") if hasattr(func, "get") else func.name
+            args = func.get("arguments", {}) if hasattr(func, "get") else func.arguments
+            if name:
+                calls.append((name, dict(args or {})))
+        if calls:
+            return calls
+
+    content = (msg.get("content") if hasattr(msg, "get") else getattr(msg, "content", "")) or ""
+    content = content.strip()
+
+    # a) JSON list of {"function": {...}} or {"name":..., "arguments":...}
+    if "[{" in content and "}]" in content:
+        frag = content[content.find("[{"): content.rfind("}]") + 2]
+        try:
+            parsed = ast.literal_eval(frag)
+            for item in parsed:
+                f = item.get("function", item)
+                if f.get("name"):
+                    calls.append((f.get("name"), dict(f.get("arguments", {}) or {})))
+            if calls:
+                return calls
+        except Exception:
+            pass
+
+    # b) single <tool_call>{...}</tool_call> (SmolLM3 xml_tools)
+    if "<tool_call>" in content:
+        frag = content.split("<tool_call>", 1)[1].split("</tool_call>", 1)[0].strip()
+        try:
+            obj = json.loads(frag)
+            if obj.get("name"):
+                calls.append((obj["name"], dict(obj.get("arguments", {}) or {})))
+        except Exception:
+            pass
+
+    return calls
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Autoregressive: ONE action per call, re-observing history each time
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _format_history_for_policy(run_folder: str) -> str:
+    from src.agent.memory.storage import get_recent_steps
+    recent = get_recent_steps(run_folder, n=config.HISTORY_WINDOW) if run_folder else []
+    if not recent:
+        return "(no steps executed yet)"
+    lines = []
+    for s in recent:
+        status = "SUCCESS" if s.get("verified") else "FAILED"
+        lines.append(
+            f"Step {s['step_num']}: {s['step']}\n  status: {status}\n  result: {s['result']}"
+        )
+    return "\n".join(lines)
+
+
+def _pick_category_laya(goal: str, run_folder: str):
+    """
+    Layer 1 of hierarchical tool selection: use Laya (fast, single forward pass)
+    to pick the category of the NEXT action. Returns a category name, or None to
+    signal 'send all tools' (Laya unavailable or not confident enough).
+    """
+    try:
+        from src.agent.router.brain import laya_router, CATEGORY_CRITERIA
+    except Exception:
+        return None
+    if not laya_router:
+        return None
+
+    history = _format_history_for_policy(run_folder)
+    text = (f"Goal: {goal}\nProgress so far:\n{history}\n"
+            f"What type of action should be performed NEXT to advance the goal?")
+    criteria = dict(CATEGORY_CRITERIA)
+    criteria.setdefault(
+        "file_explorer",
+        "Managing local files/folders: search, move, copy, rename, list, delete files, create folders.",
+    )
+    questions = {"category": {
+        "type": "choice",
+        "instructions": "Choose the category of the single NEXT action needed to progress the goal.",
+        "criteria": criteria,
+    }}
+    try:
+        res = laya_router.predict(text, questions)
+        ans = res["answers"]["category"]
+        choice, conf = ans["choice"], ans.get("confidence", 1.0)
+        print(f"[ToolRouter/Laya] next-category='{choice}' confidence={conf:.2f}")
+        if conf >= config.TOOL_ROUTING_CONFIDENCE:
+            return choice
+        print("[ToolRouter] low confidence -> sending ALL tools")
+    except Exception as e:
+        print(f"[ToolRouter] Laya error ({e}) -> sending ALL tools")
+    return None
+
+
+def _select_tools_for_step(goal: str, run_folder: str) -> list:
+    """Build the tool list for this step: 'core' (lean fixed set), 'flat' (all), or
+    'hierarchical' (Laya-routed, not recommended)."""
+    mode = config.TOOL_SELECTION
+    if mode == "flat":
+        return HAMMER_TOOLS
+    if mode == "core":
+        from src.tools.registry import get_tool_schemas_by_names
+        tools = get_tool_schemas_by_names(config.POLICY_CORE_TOOLS)
+        return tools or HAMMER_TOOLS
+    # hierarchical
+    category = _pick_category_laya(goal, run_folder)
+    if not category:
+        return HAMMER_TOOLS
+    from src.tools.registry import get_tool_schemas_for_categories
+    tools = get_tool_schemas_for_categories([category])
+    if not tools or len(tools) <= 1:   # only goal_complete -> unusable, fall back
+        return HAMMER_TOOLS
+    print(f"[ToolRouter] category='{category}' -> {len(tools)}/{len(HAMMER_TOOLS)} tools sent")
+    return tools
+
+
+# generate_next_action status codes
+STATUS_ACTION = "action"      # got a concrete next action
+STATUS_COMPLETE = "complete"  # model EXPLICITLY called goal_complete
+STATUS_STUCK = "stuck"        # could not get a usable call, even after escalation
+
+
+def _ask_policy(model, messages, tools, num_predict):
+    """
+    One policy call. Returns (calls, done_reason) where calls is a list of
+    (name, args). done_reason == "length" means the model was cut off mid-reasoning.
+    """
+    try:
+        response = ollama.chat(
+            model=model,
+            messages=messages,
+            tools=tools,
+            keep_alive=config.KEEP_ALIVE,
+            options={"temperature": config.POLICY_TEMPERATURE, "num_predict": num_predict},
+        )
+    except Exception as e:
+        print(f"[Policy] Error calling Ollama ({model}): {e}")
+        return [], None
+    msg = response.get("message", {}) if hasattr(response, "get") else response.message
+    done_reason = getattr(response, "done_reason", None)
+    return _extract_tool_calls(msg), done_reason
+
+
+def generate_next_action(goal: str, run_folder: str = "", model: str = None):
+    """
+    Ask the policy model for the SINGLE next action given goal + history.
+
+    Returns (status, action):
+      (STATUS_ACTION,   {desc, tool_name, tool_args})
+      (STATUS_COMPLETE, None)  -- model explicitly called goal_complete
+      (STATUS_STUCK,    None)  -- no usable call even after escalation
+
+    IMPORTANT: "no tool call" is NOT treated as success. It usually means the
+    needed tool wasn't in the sent subset, or reasoning was truncated — so we
+    escalate (full tool set, then a larger token budget) before giving up.
+    """
+    model = model or config.POLICY_MODEL
+    history = _format_history_for_policy(run_folder)
+    messages = [
+        {"role": "system", "content": AUTOREGRESSIVE_SYSTEM},
+        {"role": "user",
+         "content": f"GOAL: {goal}\n\nHISTORY:\n{history}\n\nWhat is the single next tool call?"},
+    ]
+
+    # Escalation ladder: selected subset -> all tools -> all tools + bigger budget.
+    attempts = []
+    selected = _select_tools_for_step(goal, run_folder)
+    attempts.append((selected, config.NUM_PREDICT, f"{len(selected)} selected tools"))
+    if len(selected) != len(HAMMER_TOOLS):
+        attempts.append((HAMMER_TOOLS, config.NUM_PREDICT, f"ALL {len(HAMMER_TOOLS)} tools"))
+    attempts.append((HAMMER_TOOLS, config.NUM_PREDICT_RETRY,
+                     f"ALL tools + {config.NUM_PREDICT_RETRY} tokens"))
+
+    i = 0
+    while i < len(attempts):
+        tools, num_predict, label = attempts[i]
+        calls, done_reason = _ask_policy(model, messages, tools, num_predict)
+        if not calls:
+            # Truncated mid-reasoning? Don't waste a retry at the same budget —
+            # jump straight to the largest-budget attempt.
+            if done_reason == "length" and num_predict < config.NUM_PREDICT_RETRY:
+                print(f"[Policy] Reasoning truncated at {num_predict} tokens "
+                      f"-> retrying with {config.NUM_PREDICT_RETRY}")
+                i = len(attempts) - 1
+                continue
+            print(f"[Policy] No usable tool call using {label} -> escalating…")
+            i += 1
+            continue
+
+        # TRUE autoregression: execute exactly ONE action. Ignore any extras.
+        name, args = calls[0]
+        if len(calls) > 1:
+            print(f"[Policy] Model emitted {len(calls)} calls; keeping only the first ('{name}').")
+
+        if name == "goal_complete":
+            print("[Policy] Model signaled goal_complete.")
+            return STATUS_COMPLETE, None
+
+        action = _to_action(name, args)
+        if action is None:
+            print(f"[Policy] Unmappable call '{name}' -> escalating…")
+            i += 1
+            continue
+
+        print(f"[Policy] Next action: {name}({args}) -> \"{action['desc']}\"")
+        return STATUS_ACTION, action
+
+    print("[Policy] STUCK: no usable tool call after escalation. "
+          "The task is NOT complete — check that the needed tool is in the registry.")
+    return STATUS_STUCK, None
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Legacy full_plan path (Hammer batch). Kept for A/B comparison.
+# ─────────────────────────────────────────────────────────────────────────────
+
+def generate_full_plan(goal: str, run_folder: str = "") -> list:
+    """Ask the full_plan model for a batch of function calls. Returns a list of dicts."""
+    messages = [
+        {"role": "system", "content": "You are a helpful robotic assistant that solves goals by calling tools."}
+    ]
+
+    if run_folder:
+        from src.agent.memory.storage import get_recent_steps
+        recent_steps = get_recent_steps(run_folder, n=10)
+        if recent_steps:
+            history_lines = []
+            for s in recent_steps:
+                status = "SUCCESS" if s.get("verified") else "FAILED"
+                history_lines.append(f"Step {s['step_num']}: {s['step']}\nStatus: {status}\nResult: {s['result']}")
+            history_text = "\n\n".join(history_lines)
+            messages.append({
+                "role": "user",
+                "content": f"Goal: {goal}\n\nYou have already executed the following steps:\n{history_text}\n\nCRITICAL INSTRUCTION: Do NOT repeat the steps you have already executed! Based on the results above, output only the NEXT new step(s) required to complete the goal."
+            })
+            return _call_ollama(messages)
+
+    messages.append({"role": "user", "content": f"Please complete this goal: {goal}"})
+    return _call_ollama(messages)
+
+
+def _call_ollama(messages):
+    """Call the full_plan model and parse all calls into a list of action dicts."""
+    try:
+        response = ollama.chat(
+            model=config.FULL_PLAN_MODEL,
+            messages=messages,
+            tools=HAMMER_TOOLS,
+            options={"temperature": 0.0, "num_predict": 1024},
+        )
+    except Exception as e:
+        print(f"[Planner] Error calling Ollama: {e}")
+        return []
+
+    msg = response.get("message", {}) if hasattr(response, "get") else response.message
+    generated_actions = []
+    for name, args in _extract_tool_calls(msg):
+        act = _to_action(name, args)
+        if act:
+            generated_actions.append(act)
+
+    if not generated_actions:
+        print("[Planner] Could not find any valid function calls in the model's output.")
+    return generated_actions
