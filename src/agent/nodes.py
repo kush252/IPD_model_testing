@@ -1,3 +1,4 @@
+import os
 import re
 from . import config
 from .state import AgentState
@@ -12,6 +13,108 @@ from .verifier import verify_step
 
 MAX_STEPS = config.MAX_STEPS  # safety limit to prevent runaway loops
 MAX_IDENTICAL_ACTIONS = 3     # abort if the policy proposes the same action this many times
+
+# ── File-tool helpers ────────────────────────────────────────────────────────
+# Unlike GUI tools, a file tool's return value IS its answer, so the result string
+# has to be informative (and bounded) because the policy reads it on the next step.
+_FILE_LIST_TOOLS = {"search_files", "list_directory", "get_all_file_names"}
+_FILE_BOOL_TOOLS = {"move_file", "copy_file", "rename_file", "create_folder", "delete_item"}
+_FILE_TOOLS = _FILE_LIST_TOOLS | _FILE_BOOL_TOOLS | {"get_file_metadata"}
+_PATH_ARGS = ("directory", "source", "destination", "old_path", "new_path", "path")
+MAX_LISTED = 20  # entries shown from a listing/search result
+
+
+def _normalize_path_args(args: dict) -> dict:
+    """Windows treats a bare 'D:' as 'current directory on D' and a bare 'D' as a relative
+    folder named D - neither is the drive root. Models use both for 'the D drive', so
+    rewrite them to the root path (D:\\\\)."""
+    out = dict(args)
+    for key in _PATH_ARGS:
+        val = out.get(key)
+        if isinstance(val, str):
+            # 'D', 'D:' and 'D drive' all mean the root of drive D. Only rewrite when
+            # that drive actually exists, so a real relative folder isn't hijacked.
+            m = re.fullmatch(r"([A-Za-z]):?(?:\s*drive)?", val.strip(), re.IGNORECASE)
+            if m and os.path.isdir(m.group(1).upper() + ":\\"):
+                out[key] = m.group(1).upper() + ":\\"
+    return out
+
+
+def _missing_directory_error(tool_name: str, args: dict):
+    """The directory-walking tools (os.walk / os.listdir) return an empty list for a path
+    that doesn't exist, which is indistinguishable from 'nothing there'. Report it as an
+    error instead, with a hint, so the policy corrects the path rather than concluding
+    'no matches'."""
+    if tool_name in _FILE_LIST_TOOLS:
+        d = args.get("directory")
+        if not isinstance(d, str) or not os.path.isdir(d):
+            return (f"ERROR: directory '{d}' does not exist. "
+                    f"Use a full path such as D:\\ or D:\\Kush.")
+    return None
+
+
+MAX_PARTIAL_LISTED = 8  # "name merely contains the text" entries shown in a search result
+
+
+def _format_search_result(args: dict, items: list) -> str:
+    """Format search_files output so the answer to 'does X exist?' is stated outright.
+
+    A raw path list buries the one relevant entry among partial matches (a search for
+    'KUSH' also returns every 'Kush_resume.pdf'), and a small model then burns hundreds
+    of tokens deciding whether 'Kush' counts as 'KUSH'. Names on Windows are
+    case-insensitive, so exact-name matches are computed here and listed first."""
+    raw_name = str(args.get("name", ""))
+    needle = raw_name.lower()
+    what = f"'{raw_name}' in {args.get('directory', '')}"
+    if not items:
+        return f"OK: no matches found for {what}"
+
+    def entry(path: str) -> str:
+        return f"  [{'folder' if os.path.isdir(path) else 'file'}] {path}"
+
+    exact = [p for p in items if os.path.basename(p.rstrip("\\/")).lower() == needle]
+    exact_set = set(exact)
+    partial = [p for p in items if p not in exact_set]
+
+    lines = [f"OK: found {len(items)} match(es) for {what}."]
+    if exact:
+        lines.append(f"EXACT name match (case-insensitive): {len(exact)}")
+        lines += [entry(p) for p in exact[:MAX_LISTED]]
+    else:
+        lines.append("EXACT name match (case-insensitive): none")
+    if partial:
+        shown = min(len(partial), MAX_PARTIAL_LISTED)
+        lines.append(f"Other items whose name only contains '{raw_name}': {len(partial)} "
+                     f"(first {shown} shown)")
+        lines += [entry(p) for p in partial[:shown]]
+    if len(items) >= 100:
+        lines.append("(search stopped at 100 matches; deeper exact matches may be missing)")
+    return "\n".join(lines)
+
+
+def _format_tool_result(tool_name: str, args: dict, result) -> str:
+    """Turn a file tool's raw return value into a result the policy can act on.
+    Always starts with 'OK:' or 'ERROR:' so success is unambiguous."""
+    if tool_name == "search_files":
+        return _format_search_result(args, list(result or []))
+    if tool_name in _FILE_LIST_TOOLS:
+        items = list(result or [])
+        where = args.get("directory", "")
+        if not items:
+            return f"OK: {where} is empty (or could not be read)"
+        lines = []
+        for entry in items[:MAX_LISTED]:
+            kind = "folder" if os.path.isdir(os.path.join(where, entry)) else "file"
+            lines.append(f"  [{kind}] {entry}")
+        more = f"\n  ... and {len(items) - MAX_LISTED} more" if len(items) > MAX_LISTED else ""
+        scope = "complete listing" if len(items) <= MAX_LISTED else f"first {MAX_LISTED} shown"
+        return f"OK: {len(items)} item(s) in {where} ({scope})\n" + "\n".join(lines) + more
+    if tool_name in _FILE_BOOL_TOOLS:
+        # These return False on failure; "OK: False" would read as success.
+        return "OK: done" if result is True else f"ERROR: {tool_name} failed (reason printed above)"
+    if tool_name == "get_file_metadata":
+        return f"OK: {result}" if result else "ERROR: path not found"
+    return f"OK: {result}"
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -193,12 +296,19 @@ def verify_node(state: AgentState) -> AgentState:
         print(f"[Verifier] DRY RUN → step {step_count} auto-verified=True")
         return {"step_verified": True, "goal_satisfied": step_count >= MAX_STEPS}
 
-    step_ok = verify_step(
-        goal=goal,
-        run_folder=run_folder,
-        current_step=current_step,
-        tool_result=tool_result
-    )
+    if state.get("selected_tool") in _FILE_TOOLS:
+        # File tools report a structured 'OK:' / 'ERROR:' result, so success is decided
+        # directly. The LLM verifier can misread a valid "no matches found" as a failure,
+        # which would make the policy needlessly repeat the same search.
+        step_ok = tool_result.startswith("OK:")
+        print(f"[Verifier] file tool -> step_ok={step_ok} (deterministic)")
+    else:
+        step_ok = verify_step(
+            goal=goal,
+            run_folder=run_folder,
+            current_step=current_step,
+            tool_result=tool_result
+        )
 
     # ── KEY FIX: write verified=True back to steps.json ──────────────────────
     # This is what makes format_steps_simple show the step as 'done' to the
@@ -338,6 +448,10 @@ def execute_tool_node(state: AgentState) -> AgentState:
         type_text, press_key, press_hotkey, move_mouse,
         click, double_click, right_click, get_mouse_position, take_screenshot
     )
+    from src.tools.file_explorer import (
+        search_files, move_file, copy_file, rename_file, list_directory,
+        get_all_file_names, create_folder, get_file_metadata, delete_item
+    )
 
     def _press_hotkey_wrapper(**kwargs):
         if "keys" in kwargs:
@@ -357,13 +471,20 @@ def execute_tool_node(state: AgentState) -> AgentState:
         "type_text": type_text, "press_key": press_key, "press_hotkey": _press_hotkey_wrapper,
         "move_mouse": move_mouse, "click": click, "double_click": double_click,
         "right_click": right_click, "get_mouse_position": get_mouse_position,
-        "take_screenshot": take_screenshot
+        "take_screenshot": take_screenshot,
+        # File explorer
+        "search_files": search_files, "move_file": move_file, "copy_file": copy_file,
+        "rename_file": rename_file, "list_directory": list_directory,
+        "get_all_file_names": get_all_file_names, "create_folder": create_folder,
+        "get_file_metadata": get_file_metadata, "delete_item": delete_item,
     }
 
     tool_name = state.get("selected_tool")
     args = state.get("tool_arguments")
     if args is None:
         args = {}
+    if tool_name in _FILE_TOOLS:
+        args = _normalize_path_args(args)
     print(f"[Execute] '{tool_name}' args={args}")
 
     # Dry-run: simulate success without touching the real mouse/keyboard/apps.
@@ -372,11 +493,23 @@ def execute_tool_node(state: AgentState) -> AgentState:
         print(f"[Execute] {msg}")
         return {"tool_result": msg}
 
+    # Irreversible: blocked unless the user has explicitly opted in.
+    if tool_name == "delete_item" and not config.ALLOW_FILE_DELETE:
+        msg = ("ERROR: delete_item is disabled for safety. "
+               "Set ALLOW_FILE_DELETE=1 to allow permanent deletion.")
+        print(f"[Execute] {msg}")
+        return {"tool_result": msg}
+
+    bad_dir = _missing_directory_error(tool_name, args)
+    if bad_dir:
+        print(f"[Execute] {bad_dir}")
+        return {"tool_result": bad_dir}
+
     if tool_name in TOOL_MAPPING:
         try:
             result = TOOL_MAPPING[tool_name](**args)
-            msg = f"OK: {result}"
-            
+            msg = _format_tool_result(tool_name, args, result)
+
             # Dynamic wait times based on the action performed
             import time
             if tool_name in ["open_url", "search_browser"]:

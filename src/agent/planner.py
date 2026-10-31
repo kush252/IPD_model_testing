@@ -28,6 +28,7 @@ GOAL_COMPLETE_SIGNAL = "GOAL_COMPLETE"
 
 # Explicit OpenAI-compatible tool definitions for ALL user-defined tools.
 HAMMER_TOOLS = get_slm_tool_schemas()
+_REGISTRY_TOOL_NAMES = {t["function"]["name"] for t in HAMMER_TOOLS}
 
 AUTOREGRESSIVE_SYSTEM = (
     "You are an autonomous agent that controls a Windows computer by calling tools. "
@@ -41,6 +42,11 @@ AUTOREGRESSIVE_SYSTEM = (
     "that does not already appear in HISTORY as SUCCESS — never skip ahead past a "
     "sub-step that has not been done yet. "
     "Never repeat a step that already succeeded. "
+    "If the GOAL is a question, the results in HISTORY are your evidence: once HISTORY "
+    "contains enough to answer it, call goal_complete immediately — do not re-run or "
+    "double-check a step that succeeded. "
+    "File and folder names on Windows are case-insensitive, so 'KUSH' and 'Kush' are "
+    "the same name. "
     "The results in HISTORY are the source of truth — if the last step failed, "
     "recover by trying a different approach rather than repeating it. "
     "When the GOAL is already fully satisfied by the history, call goal_complete."
@@ -89,6 +95,16 @@ def _map_to_step(f_name: str, f_args: dict) -> str:
         return f"get {f_args.get('max_results', 10)} upcoming events"
     elif f_name == "create_event":
         return f"create event '{f_args.get('summary', '')}'"
+    elif f_name == "search_files":
+        return f"search for '{f_args.get('name', '')}' in {f_args.get('directory', '')}"
+    elif f_name == "list_directory":
+        return f"list directory {f_args.get('directory', '')}"
+    # Any other tool that really exists in the registry (file move/copy/rename/etc.)
+    # gets a generic description. Only names NOT in the registry (hallucinated calls)
+    # fall through to the sentinel, which _to_action treats as unusable.
+    if f_name in _REGISTRY_TOOL_NAMES:
+        arg_text = ", ".join(f"{k}={v!r}" for k, v in (f_args or {}).items())
+        return f"{f_name}({arg_text})"
     return GOAL_COMPLETE_SIGNAL
 
 
@@ -158,10 +174,14 @@ def _format_history_for_policy(run_folder: str) -> str:
     if not recent:
         return "(no steps executed yet)"
     lines = []
+    cap = config.HISTORY_RESULT_CHARS
     for s in recent:
         status = "SUCCESS" if s.get("verified") else "FAILED"
+        result = str(s["result"])
+        if len(result) > cap:
+            result = result[:cap] + f"... [truncated, {len(result) - cap} more chars]"
         lines.append(
-            f"Step {s['step_num']}: {s['step']}\n  status: {status}\n  result: {s['result']}"
+            f"Step {s['step_num']}: {s['step']}\n  status: {status}\n  result: {result}"
         )
     return "\n".join(lines)
 
@@ -227,6 +247,51 @@ def _select_tools_for_step(goal: str, run_folder: str) -> list:
     return tools
 
 
+def build_policy_messages(goal: str, history: str, note: str = "") -> list:
+    """The exact chat messages sent to the policy. Kept in one place so tests/probes
+    exercise the production prompt instead of a hand-copied one. `note` is an optional
+    extra instruction appended after the question (used to correct a redundant call)."""
+    content = (f"GOAL: {goal}\n\nHISTORY:\n{history}\n\n"
+               "What is the single next tool call? "
+               "(If the GOAL is already satisfied, call goal_complete.)")
+    if note:
+        content += f"\n\nNOTE: {note}"
+    return [
+        {"role": "system", "content": AUTOREGRESSIVE_SYSTEM},
+        {"role": "user", "content": content},
+    ]
+
+
+# Calls that only READ state. Re-running one with the same arguments, when nothing has
+# changed since, cannot return anything new.
+_READ_ONLY_TOOLS = {"search_files", "list_directory", "get_all_file_names", "get_file_metadata"}
+
+
+def _call_key(tool: str, args: dict) -> tuple:
+    """Comparable identity of a call. Windows paths are case-insensitive and a trailing
+    slash is insignificant, so normalise string values before comparing."""
+    norm = tuple(sorted(
+        (k, v.strip().rstrip("\\/").lower() if isinstance(v, str) else v)
+        for k, v in (args or {}).items()
+    ))
+    return tool, norm
+
+
+def _is_redundant_read(action: dict, run_folder: str) -> bool:
+    """True if `action` is a read-only call identical to one that already SUCCEEDED, with
+    no state-changing step since (so re-running could not return anything new)."""
+    if not run_folder or action["tool_name"] not in _READ_ONLY_TOOLS:
+        return False
+    from src.agent.memory.storage import get_all_steps
+    key = _call_key(action["tool_name"], action["tool_args"])
+    for step in reversed(get_all_steps(run_folder)):
+        if step.get("tool") not in _READ_ONLY_TOOLS:
+            return False          # something may have changed since: a repeat is legitimate
+        if step.get("verified") and _call_key(step["tool"], step.get("args")) == key:
+            return True
+    return False
+
+
 # generate_next_action status codes
 STATUS_ACTION = "action"      # got a concrete next action
 STATUS_COMPLETE = "complete"  # model EXPLICITLY called goal_complete
@@ -269,11 +334,8 @@ def generate_next_action(goal: str, run_folder: str = "", model: str = None):
     """
     model = model or config.POLICY_MODEL
     history = _format_history_for_policy(run_folder)
-    messages = [
-        {"role": "system", "content": AUTOREGRESSIVE_SYSTEM},
-        {"role": "user",
-         "content": f"GOAL: {goal}\n\nHISTORY:\n{history}\n\nWhat is the single next tool call?"},
-    ]
+    messages = build_policy_messages(goal, history)
+    nudged = False   # have we already told the model its last proposal was redundant?
 
     # Escalation ladder: selected subset -> all tools -> all tools + bigger budget.
     attempts = []
@@ -315,8 +377,39 @@ def generate_next_action(goal: str, run_folder: str = "", model: str = None):
             i += 1
             continue
 
+        # A read-only call that already succeeded can't tell us anything new. Rather than
+        # run it again (a drive-wide search costs minutes), tell the model once. If it
+        # still insists, the information it needs is already gathered, so stop.
+        if _is_redundant_read(action, run_folder):
+            if not nudged:
+                nudged = True
+                print(f"[Policy] '{action['desc']}' already succeeded and its result is in "
+                      f"HISTORY -> asking the model to finish or choose a different step.")
+                messages = build_policy_messages(goal, history, note=(
+                    f"you proposed '{action['desc']}', but that exact call already "
+                    f"succeeded and its result is in HISTORY above. Do not repeat it. "
+                    f"If HISTORY already answers the GOAL, call goal_complete; otherwise "
+                    f"choose a DIFFERENT step that has not been done yet."))
+                # One bounded retry (selected tools, big budget) instead of re-climbing
+                # the whole escalation ladder: a model that keeps re-checking a finished
+                # read would otherwise burn several minutes deliberating.
+                attempts = [(selected, config.NUM_PREDICT_RETRY, "redundancy retry")]
+                i = 0
+                continue
+            print("[Policy] Model repeated a read-only call whose result it already has; "
+                  "stopping with the information gathered.")
+            return STATUS_COMPLETE, None
+
         print(f"[Policy] Next action: {name}({args}) -> \"{action['desc']}\"")
         return STATUS_ACTION, action
+
+    if nudged:
+        # The model DID propose a valid action (a read it already had), so the tool exists
+        # and the data is gathered; it just can't name a new step. That is not the
+        # "missing tool" failure below - stop with what we have.
+        print("[Policy] The model could not name a new step after a redundant read-only "
+              "proposal; stopping with the information already gathered.")
+        return STATUS_COMPLETE, None
 
     print("[Policy] STUCK: no usable tool call after escalation. "
           "The task is NOT complete — check that the needed tool is in the registry.")

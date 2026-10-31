@@ -63,9 +63,24 @@ POLICY_CORE_TOOLS = [
         "open_app,open_application_gui,open_url,search_browser,"
         "type_text,press_key,press_hotkey,"
         "click,double_click,right_click,move_mouse,take_screenshot,"
+        "search_files,list_directory,"      # read-only file lookups
         "goal_complete",
     ).split(",") if t.strip()
 ]
+
+# Mutating file tools (move/copy/rename/create/delete) are deliberately NOT in the
+# core set: they stay reachable through the full-tool escalation, so they only enter
+# the prompt when the task actually needs them.
+
+# delete_item permanently removes files and cannot be undone. A 2.6B model choosing
+# paths on its own is a real risk, so it is blocked unless explicitly enabled:
+#   $env:ALLOW_FILE_DELETE=1
+ALLOW_FILE_DELETE = _env("ALLOW_FILE_DELETE", "0") not in ("0", "", "false", "False")
+
+# Max characters of each past step's result shown to the policy. File listings and
+# searches can be long; an unbounded result would bloat every later prompt, which on
+# CPU is the exact cost the lean tool set exists to avoid.
+HISTORY_RESULT_CHARS = int(_env("HISTORY_RESULT_CHARS", "600"))
 
 # Laya confidence below this → fall back to sending ALL tools (protects multi-domain
 # correctness when category routing is uncertain).

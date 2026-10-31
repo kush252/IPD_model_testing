@@ -178,7 +178,9 @@ $env:TOOL_SELECTION="flat"; .\venv\Scripts\python.exe main.py
 | `POLICY_MODEL` | `lfm2.5-2.6b` | Ollama tag of the policy model |
 | `FULL_PLAN_MODEL` | Hammer2.1 tag | Model used by `full_plan` mode |
 | `TOOL_SELECTION` | `core` | `core` = lean fixed tool set (fast); `flat` = all tools; `hierarchical` = Laya-routed (**not recommended**, see below) |
-| `POLICY_CORE_TOOLS` | 13 GUI tools | Comma-separated tool names for `core` mode. **A tool missing here cannot be used** |
+| `POLICY_CORE_TOOLS` | 15 tools (GUI + read-only file lookup) | Comma-separated tool names for `core` mode. A tool missing here is only reachable via the slower full-set escalation |
+| `ALLOW_FILE_DELETE` | `0` | `1` lets the agent permanently delete files (`delete_item`). **Blocked by default** — deletion is irreversible |
+| `HISTORY_RESULT_CHARS` | `600` | Max characters of each past result shown to the policy (keeps long file listings from bloating the prompt) |
 | `MAX_STEPS` | `12` | Hard cap on loop length |
 | `HISTORY_WINDOW` | `8` | How many past steps the policy sees |
 | `NUM_PREDICT` | `512` | Generation cap per step (bounds runaway reasoning) |
@@ -190,11 +192,24 @@ $env:TOOL_SELECTION="flat"; .\venv\Scripts\python.exe main.py
 
 ### Tool scope caveat
 
-`core` mode sends 13 GUI-focused tools (apps, web, keyboard, mouse, screenshot).
-Email/calendar/file tools are **not** in it. If the policy needs a missing tool it
-automatically escalates to the full tool set (costing one extra model call), but for
-tasks that routinely need them, either add the names to `POLICY_CORE_TOOLS` or run
-with `TOOL_SELECTION=flat`.
+`core` mode sends 15 tools: apps, web, keyboard, mouse, screenshot, plus the read-only
+file lookups `search_files` and `list_directory`. Email/calendar tools and the
+file-*changing* tools (`move_file`, `copy_file`, `rename_file`, `create_folder`,
+`delete_item`) are **not** in it. If the policy needs a missing tool it automatically
+escalates to the full tool set (costing one extra model call), but for tasks that
+routinely need them, either add the names to `POLICY_CORE_TOOLS` or run with
+`TOOL_SELECTION=flat`.
+
+**File tools:** their results are returned to the policy as readable text starting with
+`OK:` or `ERROR:`. `search_files` states the answer outright: it lists exact-name matches
+first (case-insensitive, matching Windows semantics) and labels everything else as
+"name only contains ...", showing at most 8 of those. Without this, a search for `KUSH`
+returns every `Kush_resume.pdf` too, and the model spends hundreds of tokens deciding
+whether `Kush` counts as `KUSH`. Other listings are capped at 20 entries.
+
+`search_files` stops at 100 matches, and a search of a whole drive can take over a
+minute because it walks every directory. `delete_item` is disabled unless you set
+`ALLOW_FILE_DELETE=1`.
 
 `hierarchical` mode exists but is **not** recommended: Laya was designed to classify a
 single explicit request, and cannot reliably predict the *next* step's category mid-task,

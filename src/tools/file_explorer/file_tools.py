@@ -2,17 +2,24 @@ import os
 import shutil
 from typing import List
 
-def search_files(directory: str, name: str) -> List[str]:
-    """Searches for files or folders by name recursively within a directory."""
+def search_files(directory: str, name: str, max_results: int = 100) -> List[str]:
+    """
+    Searches for files or folders by name recursively within a directory.
+    Stops after `max_results` matches so a broad search (e.g. a whole drive) returns
+    quickly and the result stays small enough to hand back to the model.
+    """
     try:
         results = []
+        needle = name.lower()
         for root, dirs, files in os.walk(directory):
-            for file in files:
-                if name.lower() in file.lower():
-                    results.append(os.path.join(root, file))
             for d in dirs:
-                if name.lower() in d.lower():
+                if needle in d.lower():
                     results.append(os.path.join(root, d))
+            for file in files:
+                if needle in file.lower():
+                    results.append(os.path.join(root, file))
+            if len(results) >= max_results:
+                return results[:max_results]
         return results
     except Exception as e:
         print(f"Error searching for '{name}' in '{directory}': {e}")
