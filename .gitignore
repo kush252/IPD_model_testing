@@ -105,3 +105,6 @@ research/**/__pycache__/
 # be committed by accident from the repo root.
 research/external/raw/*
 !research/external/raw/.gitignore
+
+# Trained checkpoints pulled down from Kaggle (808 MB each) - never commit
+models/

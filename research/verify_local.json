@@ -1,0 +1,148 @@
+{
+ "accuracy": 0.9455,
+ "macro_f1": 0.9433,
+ "cleared_072": 242,
+ "n": 257,
+ "per_class_recall": {
+  "application": 0.9714,
+  "browser": 0.8889,
+  "file_explorer": 1.0,
+  "interaction": 0.8478,
+  "research": 1.0
+ },
+ "by_test_type": {
+  "DIR": 0.8947,
+  "DIR_var": 0.9167,
+  "INV": 1.0,
+  "INV_var": 0.9815,
+  "MFT": 0.8182,
+  "REC": 0.9231
+ },
+ "per_axis": {
+  "all_vs_files_only": 1.0,
+  "bulk_vs_single": 1.0,
+  "launch_method": 1.0,
+  "move_copy_rename": 1.0,
+  "research_new_vs_stored": 1.0,
+  "search_vs_research": 0.5,
+  "type_vs_click": 0.6667
+ },
+ "per_axis_pooled": 0.9123,
+ "axes_fully_correct": 5,
+ "axes_total": 7,
+ "threshold_candidate": 0.0,
+ "errors": [
+  {
+   "gold": "browser",
+   "pred": "application",
+   "conf": 0.9128,
+   "test_type": "MFT",
+   "tool": "get_upcoming_events",
+   "text": "GOAL: open notepad, write a summary of my upcoming schedule, and save it\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.9015,
+   "test_type": "MFT",
+   "tool": "type_text",
+   "text": "GOAL: open notepad, write a summary of my upcoming schedule, and save it\nDONE:\n  1. get_upcoming_events -> OK\n  2. open_app -> OK\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.686,
+   "test_type": "MFT",
+   "tool": "press_hotkey",
+   "text": "GOAL: open notepad, write a summary of my upcoming schedule, and save it\nDONE:\n  1. get_upcoming_events -> OK\n  2. open_app -> OK\n  3. type_text -> OK\nNEXT:"
+  },
+  {
+   "gold": "browser",
+   "pred": "application",
+   "conf": 0.9118,
+   "test_type": "REC",
+   "tool": "get_upcoming_events",
+   "text": "GOAL: open notepad, write a summary of my upcoming schedule, and save it\nDONE:\n  1. research_topic -> OK (unverified)\nNEXT:"
+  },
+  {
+   "gold": "application",
+   "pred": "interaction",
+   "conf": 0.5746,
+   "test_type": "MFT",
+   "tool": "open_app",
+   "text": "GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v\nDONE:\n  1. search_browser -> OK\n  2. take_screenshot -> OK\nNEXT:"
+  },
+  {
+   "gold": "application",
+   "pred": "interaction",
+   "conf": 0.6832,
+   "test_type": "MFT",
+   "tool": "open_app",
+   "text": "GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v\nDONE:\n  1. search_browser -> OK\n  2. take_screenshot -> OK\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.8085,
+   "test_type": "MFT",
+   "tool": "double_click",
+   "text": "GOAL: double click to open the selected icon\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.1014,
+   "test_type": "INV_var",
+   "tool": "right_click",
+   "text": "GOAL: Open the conteext menu\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.8137,
+   "test_type": "INV_var",
+   "tool": "right_click",
+   "text": "GOAL: open the cnotext menu\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "browser",
+   "pred": "research",
+   "conf": 0.9078,
+   "test_type": "DIR",
+   "tool": "search_browser",
+   "text": "GOAL: find out the capital of peru\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "browser",
+   "pred": "research",
+   "conf": 0.8714,
+   "test_type": "DIR_var",
+   "tool": "search_browser",
+   "text": "GOAL: please find out the capital of peru\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "browser",
+   "pred": "research",
+   "conf": 0.8842,
+   "test_type": "DIR_var",
+   "tool": "search_browser",
+   "text": "GOAL: find out the capital of peru?\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.8068,
+   "test_type": "DIR",
+   "tool": "double_click",
+   "text": "GOAL: double click to open it\nDONE: (nothing yet)\nNEXT:"
+  },
+  {
+   "gold": "interaction",
+   "pred": "application",
+   "conf": 0.8385,
+   "test_type": "DIR_var",
+   "tool": "double_click",
+   "text": "GOAL: doble click to open it for me\nDONE: (nothing yet)\nNEXT:"
+  }
+ ]
+}

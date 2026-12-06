@@ -162,3 +162,187 @@ The Kaggle CLI at 2.2.5 **no longer reads `~/.kaggle/kaggle.json`.** The token g
 in `~/.kaggle/access_token` as bare text, or `KAGGLE_API_TOKEN`, or use
 `kaggle auth login` (OAuth). A valid token in `kaggle.json` fails with
 "Authentication required to call the Kaggle API." and nothing points at the cause.
+
+---
+
+# Independent verification — the checkpoint was downloaded and re-scored locally
+
+The browser download **did** work; both copies landed in `Downloads/`, byte-identical
+at 1,554,121,943 bytes. Full CRC verification over all 20 zip entries: no corruption.
+The session had not timed out and nothing needed retraining — I was wrong about that.
+
+The zip stores the checkpoint **twice** (top level and `checkpoint_latest/`,
+byte-identical), so the real artifact is ~808 MB, not 1.6 GB. Encoder is
+**ModernBERT** (`hidden_size` 1024, fp32), not a 2.6B LLM, which is why it scores
+257 rows on CPU in 108 s.
+
+`research/verify_checkpoint.py` loads it and re-scores the same 257 held-out rows.
+**Every figure reproduces exactly:**
+
+| | local (CPU) | Kaggle self-report |
+|---|---|---|
+| accuracy | 0.946 | 0.946 |
+| macro-F1 | 0.943 | 0.943 |
+| cleared 0.72 | 242/257 | 242/257 |
+| mean confidence | 0.842 | 0.842 |
+
+Per-class recall and every CheckList slice also match to the digit. The numbers are
+confirmed, not merely self-reported.
+
+The checkpoint ships `questions.json`, so the exact training question format does not
+have to be inferred or retyped:
+
+```json
+{"label": {"type": "choice",
+           "instructions": "Classify the input into the correct category.",
+           "criteria": ["application","interaction","browser","research","file_explorer"]}}
+```
+
+**`brain.py` should read this file from the checkpoint** rather than hardcode a copy.
+Retyping it is how train/inference drift starts, and drift here is the original bug.
+
+---
+
+## The metric that was missing: per-axis minimal pairs
+
+| axis | score | |
+|---|---|---|
+| all_vs_files_only | 6/6 = 1.000 | fully correct |
+| bulk_vs_single | 7/7 = 1.000 | fully correct |
+| launch_method | 14/14 = 1.000 | fully correct |
+| move_copy_rename | 12/12 = 1.000 | fully correct |
+| research_new_vs_stored | 6/6 = 1.000 | fully correct |
+| **search_vs_research** | **3/6 = 0.500** | |
+| **type_vs_click** | **4/6 = 0.667** | |
+| **pooled** | **52/57 = 0.912** | baseline 0.609 |
+| axes fully correct | **5/7** | baseline 3/7 |
+
+This is the ungameable metric and it moved from 0.609 to 0.912. `search_vs_research`
+was 0.00 in *both* baseline arms, so 0.50 is movement, but it remains the worst axis.
+
+Its three failures are all one sentence — `find out the capital of peru`, gold
+`search_browser` (browser), predicted `research`, at confidence 0.87–0.91. **That is
+arguably a gold-label dispute rather than a model error.** "Find out X" is genuinely
+ambiguous between a quick lookup and a research task, and the convention was never
+settled (METHODOLOGY.md §8 item 6). Resolve the convention before counting these
+against the model.
+
+---
+
+## Finding 1 — the confidence scores are close to useless for abstention
+
+The threshold sweep on held-out data:
+
+| threshold | coverage | accepted accuracy | error |
+|---|---|---|---|
+| 0.00 | 1.000 (257) | 0.946 | 0.054 |
+| 0.50 | 0.965 (248) | 0.948 | 0.052 |
+| 0.70 | 0.942 (242) | 0.959 | 0.041 |
+| 0.85 | 0.739 (190) | 0.968 | 0.032 |
+| 0.90 | 0.233 (60) | **0.933** | **0.067** |
+
+The error rate is **essentially flat** from 0.00 to 0.85 — raising the gate buys
+~1 point of accuracy for 26 points of coverage — and at 0.90 accuracy gets *worse*
+than taking every prediction ungated. **10 of the 14 errors carry confidence ≥ 0.80**;
+the model is confidently wrong. This is the calibration-clamp problem showing up as
+behaviour, not just a warning string.
+
+Consequences:
+
+- **Do not re-tune `CONFIDENCE_THRESHOLD` and call abstention solved.** There is no
+  threshold that separates right from wrong on this checkpoint. Keeping 0.72 is
+  roughly free (coverage 0.942) but it is not doing the job it was put there for.
+- **Abstention needs the `out_of_scope` class, not a confidence gate** — i.e. the
+  untrained `cat6_train.csv` head. That reframes it from a tuning task to a training
+  task.
+- One genuine success: the lowest-confidence error in the whole set (0.10, a typo'd
+  `Open the conteext menu`) *was* correctly flagged as doubtful. Confidence carries
+  some signal at the very bottom of the range, just not at any useful operating point.
+
+---
+
+## Finding 2 — the state-conditioned case is both under-tested and weaker
+
+This is the one that matters for the novelty claim, because state-conditioned routing
+is the whole thesis.
+
+Splitting bench by whether `DONE:` has any completed steps:
+
+| slice | score | 95% Wilson CI |
+|---|---|---|
+| `DONE:` empty | 219/228 = **0.961** | [0.927, 0.979] |
+| `DONE:` non-empty | 24/29 = **0.828** | [0.655, 0.924] |
+
+The intervals are **just** non-overlapping (0.924 vs 0.927), so the gap is significant
+at 95% but by a margin of 0.003. Treat it as suggestive, not settled.
+
+The bigger problem is the denominator. DONE-state composition by split:
+
+| split | rows | non-empty `DONE:` | % |
+|---|---|---|---|
+| cat_train | 1,045 | 192 | 18.4% |
+| cat_eval | 237 | 49 | 20.7% |
+| **cat_bench** | **257** | **29** | **11.3%** |
+
+Two things follow, and neither is comfortable:
+
+1. **The headline 0.943 is overwhelmingly a single-step routing score.** 89% of bench
+   carries no execution history, so the metric the project leads with barely exercises
+   the mechanism the project is about.
+2. **Bench under-represents the state-conditioned case relative to train** (11.3% vs
+   18.4%) — an artifact of splitting by goal family, not a deliberate choice. And at
+   **29 rows the slice sits below the project's own `MIN_CLASS_ROWS = 30` floor.**
+   By the standard already adopted in `build_dataset.py`, this slice is underpowered
+   and should be reported as such.
+
+### The failure signature
+
+Four of the six MFT errors are **the same goal at four different `DONE:` depths**, and
+the model answers `application` at every one:
+
+```
+GOAL: open notepad, write a summary of my upcoming schedule, and save it
+  DONE: (nothing yet)                      gold browser(get_upcoming_events)  -> application  0.91
+  DONE: get_upcoming_events, open_app      gold interaction(type_text)        -> application  0.90
+  DONE: + type_text                        gold interaction(press_hotkey)     -> application  0.69
+  DONE: research_topic -> OK (unverified)  gold browser(get_upcoming_events)  -> application  0.91
+```
+
+It has learned *"notepad → application"* from the goal string and is not reading
+`DONE:` at all. On this family it is goal-anchored and state-blind — the precise
+failure state conditioning exists to prevent. Confidence stays at 0.90 while being
+wrong three times running.
+
+The two `open_app` errors have the opposite shape (`DONE:` shows `search_browser` and
+`take_screenshot` complete, gold is `open_app`, predicted `interaction`) — it jumped to
+a later step. So it is not uniformly goal-anchored; it is unreliable once history
+exists, in both directions.
+
+---
+
+## What this changes about what to do next
+
+Re-ordered by what the evidence now supports:
+
+1. **Generate multi-step / state-varying rows.** This is now the top priority, ahead
+   of the external review. The dataset's weakest axis is the one the thesis depends on,
+   and 29 bench rows cannot support a claim about it. Every authored goal that takes
+   more than one tool should contribute a row at *each* `DONE:` depth, and the family
+   split should stratify on DONE-depth so bench stops under-sampling it.
+2. **Train the `cat6` head.** Abstention has to come from the `out_of_scope` class;
+   Finding 1 rules out doing it with a confidence threshold.
+3. **Settle the `search_vs_research` convention** before attributing that axis's 0.50
+   to the model. Same for `type_vs_click`.
+4. **Wire `brain.py`** — now with `questions.json` read from the checkpoint. Still
+   required, still blocking everything downstream.
+5. External review of the 488 WAA+OSWorld rows. Unchanged in importance, but it
+   answers a different question (externally-authored phrasing) than the one Finding 2
+   opens (state conditioning), and Finding 2 is now the weaker link.
+
+### Reproduce
+
+```bash
+./venv/Scripts/python.exe research/verify_checkpoint.py   # ~2.5 min on CPU
+```
+Writes `research/verify_local.txt` and `research/verify_local.json` (all 14 errors with
+confidences). Needs `models/laya-router-cat/` — git-ignored, 808 MB.

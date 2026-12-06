@@ -1,0 +1,85 @@
+question spec read from the checkpoint:
+   instructions: 'Classify the input into the correct category.'
+   criteria    : ['application', 'interaction', 'browser', 'research', 'file_explorer']
+
+checkpoint's own train_report: eval_source=calibration_slice is_held_out=False
+   (is_held_out=False is why an independent check was needed)
+
+loaded in 46s on cpu
+scoring 257 held-out rows...
+   scored in 108s
+
+==================================================================
+                     local        kaggle self-report    baseline
+accuracy             0.946        0.946                 0.506
+macro-F1             0.943        0.943                 0.380
+cleared 0.72         242/257      242/257               0/257
+mean confidence      0.842        0.842                 -
+==================================================================
+
+per-class recall:
+   application    68/70 = 0.97
+   browser        40/45 = 0.89
+   file_explorer  65/65 = 1.00
+   interaction    39/46 = 0.85
+   research       31/31 = 1.00
+
+by CheckList type:
+   DIR        17/ 19 = 0.89
+   DIR_var    33/ 36 = 0.92
+   INV        48/ 48 = 1.00
+   INV_var   106/108 = 0.98
+   MFT        27/ 33 = 0.82
+   REC        12/ 13 = 0.92
+
+per-axis minimal-pair accuracy   (baseline 0.609 pooled, 3/7 axes full):
+   all_vs_files_only         6/ 6 = 1.000   FULLY CORRECT
+   bulk_vs_single            7/ 7 = 1.000   FULLY CORRECT
+   launch_method            14/14 = 1.000   FULLY CORRECT
+   move_copy_rename         12/12 = 1.000   FULLY CORRECT
+   research_new_vs_stored    6/ 6 = 1.000   FULLY CORRECT
+   search_vs_research        3/ 6 = 0.500
+   type_vs_click             4/ 6 = 0.667
+   POOLED                   52/57 = 0.912   <- baseline 0.609
+   axes fully correct: 5/7        <- baseline 3/7
+
+threshold sweep on these 257 held-out rows:
+   thresh  coverage       accepted-acc  err
+   0.00    1.000 (257)   0.946        0.054
+   0.05    0.984 (253)   0.945        0.055
+   0.10    0.977 (251)   0.944        0.056
+   0.15    0.973 (250)   0.948        0.052
+   0.20    0.973 (250)   0.948        0.052
+   0.25    0.973 (250)   0.948        0.052
+   0.30    0.973 (250)   0.948        0.052
+   0.35    0.973 (250)   0.948        0.052
+   0.40    0.973 (250)   0.948        0.052
+   0.45    0.969 (249)   0.948        0.052
+   0.50    0.965 (248)   0.948        0.052
+   0.55    0.957 (246)   0.947        0.053
+   0.60    0.953 (245)   0.951        0.049
+   0.65    0.949 (244)   0.951        0.049
+   0.70    0.942 (242)   0.959        0.041
+   0.75    0.934 (240)   0.958        0.042
+   0.80    0.907 (233)   0.957        0.043
+   0.85    0.739 (190)   0.968        0.032
+   0.90    0.233 ( 60)   0.933        0.067
+   lowest threshold with <=10% error at >=50% coverage: 0.00
+      coverage 1.000, accepted accuracy 0.946
+   laya's own in-sample fit: 0.313   |   shipped brain.py value: 0.72
+
+every error (14 of 257):
+   [DIR     ] gold=browser       pred=research      conf=0.91 tool=search_browser       'GOAL: find out the capital of peru\nDONE: (nothing yet)\nNEXT:'
+   [DIR     ] gold=interaction   pred=application   conf=0.81 tool=double_click         'GOAL: double click to open it\nDONE: (nothing yet)\nNEXT:'
+   [DIR_var ] gold=browser       pred=research      conf=0.87 tool=search_browser       'GOAL: please find out the capital of peru\nDONE: (nothing yet)\nNEXT'
+   [DIR_var ] gold=browser       pred=research      conf=0.88 tool=search_browser       'GOAL: find out the capital of peru?\nDONE: (nothing yet)\nNEXT:'
+   [DIR_var ] gold=interaction   pred=application   conf=0.84 tool=double_click         'GOAL: doble click to open it for me\nDONE: (nothing yet)\nNEXT:'
+   [INV_var ] gold=interaction   pred=application   conf=0.10 tool=right_click          'GOAL: Open the conteext menu\nDONE: (nothing yet)\nNEXT:'
+   [INV_var ] gold=interaction   pred=application   conf=0.81 tool=right_click          'GOAL: open the cnotext menu\nDONE: (nothing yet)\nNEXT:'
+   [MFT     ] gold=application   pred=interaction   conf=0.57 tool=open_app             'GOAL: search for peft fine tuning take a screenshot then open word'
+   [MFT     ] gold=application   pred=interaction   conf=0.68 tool=open_app             'GOAL: search for peft fine tuning then take a screenshot then open'
+   [MFT     ] gold=browser       pred=application   conf=0.91 tool=get_upcoming_events  'GOAL: open notepad, write a summary of my upcoming schedule, and s'
+   [MFT     ] gold=interaction   pred=application   conf=0.90 tool=type_text            'GOAL: open notepad, write a summary of my upcoming schedule, and s'
+   [MFT     ] gold=interaction   pred=application   conf=0.69 tool=press_hotkey         'GOAL: open notepad, write a summary of my upcoming schedule, and s'
+   [MFT     ] gold=interaction   pred=application   conf=0.81 tool=double_click         'GOAL: double click to open the selected icon\nDONE: (nothing yet)\nN'
+   [REC     ] gold=browser       pred=application   conf=0.91 tool=get_upcoming_events  'GOAL: open notepad, write a summary of my upcoming schedule, and s'
