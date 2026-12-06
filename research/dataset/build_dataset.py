@@ -176,11 +176,24 @@ def checklist_type(entry, kind):
       REC  recovery -- the state shows a failed tool call; the right next tool differs
            from the one that failed.
       TERM termination -- every gold step is done; the right answer is to stop.
+      STEP state-conditioned continuation -- a composed multi-step goal with at least
+           one completed step in DONE. Tagged separately because this is the slice
+           the thesis rests on and it must be reportable on its own: the trained
+           checkpoint scored 0.961 with an empty DONE and 0.828 with a non-empty one
+           (RESULTS.md, Finding 2), a gap that a pooled accuracy hides completely.
+           Step 1 of a composed goal has an empty DONE and stays MFT, because
+           nothing about it is state-conditioned.
     """
     if kind == "terminal":
         return "TERM"
     if kind == "recovery":
         return "REC"
+    if kind.startswith("step") and kind != "step1":
+        # Any step past the first has completed work in DONE, whoever authored the
+        # goal. Conditioning this on status == "composed" (an earlier version) left
+        # the owner's own 53 multi-step goals tagged MFT, which understated the slice
+        # and overstated MFT -- MFT means one capability with no state.
+        return "STEP"
     origin = entry.get("origin") or ""
     if origin.startswith("neg:"):
         # "neg:axis#0a" is authored; "neg:axis#0a:prefix+typo" is a transform of it
@@ -272,7 +285,14 @@ def balanced_variants(entries, cap):
 
 
 def split_families(families, seed, eval_frac, bench_frac):
-    """Split whole goal families, stratified by each family's first category."""
+    """Split whole goal families, stratified by (first category, chain depth).
+
+    Depth is in the key because without it the split under-samples multi-step goals
+    by chance: the first build put 18.4% non-empty-DONE rows in train but only 11.3%
+    in bench, so the headline score was measured on an easier distribution than the
+    one trained on (RESULTS.md, Finding 2). Stratifying on depth makes the
+    state-conditioned share of each split match by construction instead of by luck.
+    """
     by_cat = defaultdict(list)
     for fid, cat in families.items():
         by_cat[cat].append(fid)
@@ -317,6 +337,9 @@ def main():
     ap.add_argument("--no-termination", action="store_true",
                     help="skip the goal_complete rows (done_* and cat6_* become "
                          "step-only)")
+    ap.add_argument("--no-multistep", action="store_true",
+                    help="skip out/multistep.json (the composed multi-step goals); "
+                         "without them the state-conditioned slice is ~11% of bench")
     ap.add_argument("--no-augment", action="store_true",
                     help="skip out/augmented.json (the paraphrase bank and minimal "
                          "pairs) -- use to measure what augmentation is worth")
@@ -338,7 +361,19 @@ def main():
             with io.open(cpath, encoding="utf-8") as fh:
                 claims = json.load(fh)
 
-    entries = list(GOLD) + list(SEEDS) + aug
+    multi = []
+    if not args.no_multistep:
+        mpath = os.path.join(HERE, "out", "multistep.json")
+        if os.path.exists(mpath):
+            with io.open(mpath, encoding="utf-8") as fh:
+                multi = json.load(fh)
+            print("loaded %d composed multi-step goals from %s"
+                  % (len(multi), os.path.basename(mpath)))
+        else:
+            print("note: %s absent -- run compose_multistep.py for state-conditioned "
+                  "coverage" % mpath)
+
+    entries = list(GOLD) + list(SEEDS) + aug + multi
     errs, warns = validate(entries)
     if errs:
         print("Gold/seed table is invalid — fix these first:")
@@ -430,12 +465,22 @@ def main():
         return 1
 
     merged = Counter()
-    all_rows, families = [], {}
+    all_rows, families, fam_depth = [], {}, {}
     for ce, base in concrete:
         fid = find(base)
         if fid != base:
             merged[base] += 1
-        families[fid] = TOOL_CATEGORY[ce["gold"][0]]
+        # Key on the family's DEEPEST entry, not the last one seen: union-find can
+        # merge a single-step family into a multi-step one, and the merged family
+        # must be stratified as multi-step or the depth balance it exists to
+        # guarantee is lost.
+        depth = len(ce["gold"])
+        prev = fam_depth.get(fid, 0)
+        if depth > prev:
+            fam_depth[fid] = depth
+        if fid not in families or depth > prev:
+            families[fid] = (TOOL_CATEGORY[ce["gold"][0]],
+                             "multi" if depth > 1 else "single")
         new = rows_for_entry(ce, fid, 1, not args.no_recovery,
                              not args.no_termination)
         for r in new:

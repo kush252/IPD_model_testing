@@ -1,146 +1,177 @@
 text,category,tool,done,kind,test_type,axis,family,origin
-"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+"GOAL: open notepad and type hello world
 DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,MFT,,f006,
-"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+NEXT:",application,open_app,continue,step1,MFT,,f001,
+"GOAL: open notepad and type hello world
 DONE:
   1. open_app -> OK
-NEXT:",interaction,type_text,continue,step2,MFT,,f006,
-"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+NEXT:",interaction,type_text,continue,step2,STEP,,f001,
+"GOAL: open notepad and type hello world
 DONE:
   1. open_app -> OK
   2. type_text -> OK
-NEXT:",interaction,press_hotkey,continue,step3,MFT,,f006,
-"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f001,
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,MFT,,f004,
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE:
+  1. open_app -> OK
+NEXT:",interaction,type_text,continue,step2,STEP,,f004,
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,f004,
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
 DONE:
   1. open_app -> OK
   2. type_text -> OK
   3. press_hotkey -> OK
-NEXT:",interaction,press_key,continue,step4,MFT,,f006,
-"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
-DONE:
-  1. open_app -> OK
-  2. type_text -> OK
-  3. press_hotkey -> OK
-  4. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f006,
-"GOAL: open calculator, type '450 * 12', and press enter
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f004,
+"GOAL: open calculator type 1250 + 500 and press enter
 DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,MFT,,f009,
-"GOAL: open calculator, type '450 * 12', and press enter
+NEXT:",application,open_app,continue,step1,MFT,,f010,
+"GOAL: open calculator type 1250 + 500 and press enter
 DONE:
   1. open_app -> OK
-NEXT:",interaction,type_text,continue,step2,MFT,,f009,
-"GOAL: open calculator, type '450 * 12', and press enter
+NEXT:",interaction,type_text,continue,step2,STEP,,f010,
+"GOAL: open calculator type 1250 + 500 and press enter
 DONE:
   1. open_app -> OK
   2. type_text -> OK
-NEXT:",interaction,press_key,continue,step3,MFT,,f009,
-"GOAL: open calculator, type '450 * 12', and press enter
+NEXT:",interaction,press_key,continue,step3,STEP,,f010,
+"GOAL: open calculator type 1250 + 500 and press enter
 DONE:
   1. open_app -> OK
   2. type_text -> OK
   3. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f009,
-"GOAL: open word using cmd
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f010,
+"GOAL: left click mouse
 DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,MFT,,f012,
-"GOAL: open word using cmd
+NEXT:",interaction,click,continue,step1,MFT,,f016,
+"GOAL: left click mouse
 DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f012,
-"GOAL: take a screenshot
+  1. click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f016,
+"GOAL: search for peft fine tuning then take a screenshot
 DONE: (nothing yet)
-NEXT:",interaction,take_screenshot,continue,step1,MFT,,neg:key_vs_capture#0,
-"GOAL: take a screenshot
-DONE:
-  1. take_screenshot -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,neg:key_vs_capture#0,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
-DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,MFT,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",browser,search_browser,continue,step1,MFT,,f017,
+"GOAL: search for peft fine tuning then take a screenshot
 DONE:
   1. search_browser -> OK
-NEXT:",interaction,take_screenshot,continue,step2,MFT,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,f017,
+"GOAL: search for peft fine tuning then take a screenshot
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
-NEXT:",application,open_app,continue,step3,MFT,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f017,
+"GOAL: search for peft fine tuning then take a screenshot
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,search_browser,continue,recovery,REC,,f017,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
-NEXT:",interaction,type_text,continue,step4,MFT,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",interaction,type_text,continue,step4,STEP,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
   4. type_text -> OK
-NEXT:",interaction,press_hotkey,continue,step5,MFT,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",interaction,press_hotkey,continue,step5,STEP,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
   4. type_text -> OK
   5. press_hotkey -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f024,
-"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f020,
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
 DONE:
   1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,,f024,
-"GOAL: open chrome and go to github.com
+NEXT:",browser,search_browser,continue,recovery,REC,,f020,
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
 DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,MFT,,f031,
-"GOAL: open chrome and go to github.com
+NEXT:",browser,open_url,continue,step1,MFT,,f033,
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
 DONE:
-  1. open_app -> OK
-NEXT:",browser,open_url,continue,step2,MFT,,f031,
-"GOAL: open chrome and go to github.com
+  1. open_url -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,f033,
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
 DONE:
-  1. open_app -> OK
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,f033,
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction,press_hotkey,continue,step4,STEP,,f033,
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f033,
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,f035,
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE:
+  1. search_browser -> OK
+NEXT:",browser,open_url,continue,step2,STEP,,f035,
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE:
+  1. search_browser -> OK
   2. open_url -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f031,
-"GOAL: what are my upcoming events
-DONE: (nothing yet)
-NEXT:",browser,get_upcoming_events,continue,step1,MFT,,f043,
-"GOAL: what are my upcoming events
-DONE:
-  1. get_upcoming_events -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f043,
-"GOAL: what are my upcoming events
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f035,
+"GOAL: search the web for weather in Mumbai, then open github.com
 DONE:
   1. research_topic -> OK (unverified)
-NEXT:",browser,get_upcoming_events,continue,recovery,REC,,f043,
-"GOAL: research quantum computing, then open notepad and type a short summary of it
+NEXT:",browser,search_browser,continue,recovery,REC,,f035,
+"GOAL: research transformer architecture then read the stored research
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,MFT,,f048,
-"GOAL: research quantum computing, then open notepad and type a short summary of it
+NEXT:",research,research_topic,continue,step1,MFT,,f046,
+"GOAL: research transformer architecture then read the stored research
 DONE:
   1. research_topic -> OK
-NEXT:",research,read_research,continue,step2,MFT,,f048,
-"GOAL: research quantum computing, then open notepad and type a short summary of it
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",application,open_app,continue,step3,MFT,,f048,
-"GOAL: research quantum computing, then open notepad and type a short summary of it
+NEXT:",research,read_research,continue,step2,STEP,,f046,
+"GOAL: research transformer architecture then read the stored research
 DONE:
   1. research_topic -> OK
   2. read_research -> OK
-  3. open_app -> OK
-NEXT:",interaction,type_text,continue,step4,MFT,,f048,
-"GOAL: research quantum computing, then open notepad and type a short summary of it
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f046,
+"GOAL: research the latest developments in machine learning and tell me the key points
+DONE: (nothing yet)
+NEXT:",research,research_topic,continue,step1,MFT,,f047,
+"GOAL: research the latest developments in machine learning and tell me the key points
+DONE:
+  1. research_topic -> OK
+NEXT:",research,read_research,continue,step2,STEP,,f047,
+"GOAL: research the latest developments in machine learning and tell me the key points
 DONE:
   1. research_topic -> OK
   2. read_research -> OK
-  3. open_app -> OK
-  4. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f048,
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f047,
 "GOAL: is there a folder named 'KUSH' anywhere in D drive
 DONE: (nothing yet)
 NEXT:",file_explorer,search_files,continue,step1,MFT,,f054,
@@ -148,6 +179,13 @@ NEXT:",file_explorer,search_files,continue,step1,MFT,,f054,
 DONE:
   1. search_files -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f054,
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE: (nothing yet)
+NEXT:",file_explorer,get_all_file_names,continue,step1,MFT,,f067,
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f067,
 "GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer,get_all_file_names,continue,step1,MFT,,f068,
@@ -155,58 +193,69 @@ NEXT:",file_explorer,get_all_file_names,continue,step1,MFT,,f068,
 DONE:
   1. get_all_file_names -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f068,
-"GOAL: do i have any pdf files in D:\Kush\2nd Year\projects\IPD\temp
+"GOAL: shift report.pdf to the D:\Kush\archive folder
 DONE: (nothing yet)
-NEXT:",file_explorer,search_files,continue,step1,MFT,,f090,
-"GOAL: do i have any pdf files in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",file_explorer,move_file,continue,step1,MFT,,f076,
+"GOAL: shift report.pdf to the D:\Kush\archive folder
+DONE:
+  1. move_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f076,
+"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer,search_files,continue,step1,MFT,,f077,
+"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
 DONE:
   1. search_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f090,
-"GOAL: organise D:\Kush\2nd Year\projects\IPD\temp for me please
+NEXT:",file_explorer,move_file,continue,step2,STEP,,f077,
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,MFT,,f095,
-"GOAL: organise D:\Kush\2nd Year\projects\IPD\temp for me please
+NEXT:",file_explorer,list_directory,continue,step1,MFT,,f084,
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp
 DONE:
-  1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f095,
-"GOAL: organise D:\Kush\2nd Year\projects\IPD\temp for me please
-DONE:
-  1. read_research -> OK (unverified)
-NEXT:",file_explorer,organize_files,continue,recovery,REC,,f095,
-"GOAL: look up kubernetes and tell me what it is for
+  1. list_directory -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f084,
+"GOAL: look for a folder named projects anywhere in c drive
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,MFT,,f103,
-"GOAL: look up kubernetes and tell me what it is for
+NEXT:",file_explorer,search_files,continue,step1,MFT,,f089,
+"GOAL: look for a folder named projects anywhere in c drive
+DONE:
+  1. search_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f089,
+"GOAL: research large language models
+DONE: (nothing yet)
+NEXT:",research,research_topic,continue,step1,MFT,,f096,
+"GOAL: research large language models
 DONE:
   1. research_topic -> OK
-NEXT:",research,read_research,continue,step2,MFT,,f103,
-"GOAL: look up kubernetes and tell me what it is for
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f096,
+"GOAL: read up on reinforcement learning
+DONE: (nothing yet)
+NEXT:",research,research_topic,continue,step1,MFT,,f099,
+"GOAL: read up on reinforcement learning
 DONE:
   1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f103,
-"GOAL: search for cheap flights to goa
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f099,
+"GOAL: i need background on quantum error correction
 DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,MFT,,neg:search_vs_research#0,
-"GOAL: search for cheap flights to goa
+NEXT:",research,research_topic,continue,step1,MFT,,f101,
+"GOAL: i need background on quantum error correction
+DONE:
+  1. research_topic -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f101,
+"GOAL: look up the time in tokyo on the web
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,f113,
+"GOAL: look up the time in tokyo on the web
 DONE:
   1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,neg:search_vs_research#0,
-"GOAL: search for cheap flights to goa
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,,neg:search_vs_research#0,
-"GOAL: send an email to my teammate saying the build is fixed
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f113,
+"GOAL: just open youtube for me
 DONE: (nothing yet)
-NEXT:",browser,send_email,continue,step1,MFT,,f120,
-"GOAL: send an email to my teammate saying the build is fixed
+NEXT:",browser,open_url,continue,step1,MFT,,f117,
+"GOAL: just open youtube for me
 DONE:
-  1. send_email -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f120,
-"GOAL: send an email to my teammate saying the build is fixed
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,send_email,continue,recovery,REC,,f120,
+  1. open_url -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f117,
 "GOAL: watch my inbox and tell me when something new comes in
 DONE: (nothing yet)
 NEXT:",browser,wait_for_new_email,continue,step1,MFT,,f124,
@@ -218,85 +267,38 @@ NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f124,
 DONE:
   1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
 NEXT:",browser,wait_for_new_email,continue,recovery,REC,,f124,
-"GOAL: keep checking for new mail
+"GOAL: schedule a dentist appointment for friday morning
 DONE: (nothing yet)
-NEXT:",browser,wait_for_new_email,continue,step1,MFT,,f125,
-"GOAL: keep checking for new mail
+NEXT:",browser,create_event,continue,step1,MFT,,f127,
+"GOAL: schedule a dentist appointment for friday morning
 DONE:
-  1. wait_for_new_email -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f125,
-"GOAL: keep checking for new mail
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,wait_for_new_email,continue,recovery,REC,,f125,
-"GOAL: do i have anything scheduled tomorrow
+  1. create_event -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f127,
+"GOAL: read my latest emails
 DONE: (nothing yet)
-NEXT:",browser,get_upcoming_events,continue,step1,MFT,,f130,
-"GOAL: do i have anything scheduled tomorrow
-DONE:
-  1. get_upcoming_events -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f130,
-"GOAL: do i have anything scheduled tomorrow
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,get_upcoming_events,continue,recovery,REC,,f130,
-"GOAL: show me whats in my mailbox
-DONE: (nothing yet)
-NEXT:",browser,get_unread_emails,continue,step1,MFT,,f136,
-"GOAL: show me whats in my mailbox
+NEXT:",browser,get_unread_emails,continue,step1,MFT,,f134,
+"GOAL: read my latest emails
 DONE:
   1. get_unread_emails -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f136,
-"GOAL: show me whats in my mailbox
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f134,
+"GOAL: read my latest emails
 DONE:
   1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,get_unread_emails,continue,recovery,REC,,f136,
-"GOAL: put the cursor at coordinates 100 200
+NEXT:",browser,get_unread_emails,continue,recovery,REC,,f134,
+"GOAL: open spotify
 DONE: (nothing yet)
-NEXT:",interaction,move_mouse,continue,step1,MFT,,f147,
-"GOAL: put the cursor at coordinates 100 200
+NEXT:",application,open_app,continue,step1,MFT,,f142,
+"GOAL: open spotify
 DONE:
-  1. move_mouse -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f147,
-"GOAL: where is my mouse right now
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f142,
+"GOAL: hit tab
 DONE: (nothing yet)
-NEXT:",interaction,get_mouse_position,continue,step1,MFT,,f152,
-"GOAL: where is my mouse right now
-DONE:
-  1. get_mouse_position -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f152,
-"GOAL: press the printscreen key
-DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,MFT,,neg:key_vs_capture#0,
-"GOAL: press the printscreen key
+NEXT:",interaction,press_key,continue,step1,MFT,,f155,
+"GOAL: hit tab
 DONE:
   1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,neg:key_vs_capture#0,
-"GOAL: press the down arrow
-DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,MFT,,f158,
-"GOAL: press the down arrow
-DONE:
-  1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f158,
-"GOAL: press alt f4
-DONE: (nothing yet)
-NEXT:",interaction,press_hotkey,continue,step1,MFT,,f159,
-"GOAL: press alt f4
-DONE:
-  1. press_hotkey -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f159,
-"GOAL: type my email address
-DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,MFT,,f164,
-"GOAL: type my email address
-DONE:
-  1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f164,
-"GOAL: type my email address
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",interaction,type_text,continue,recovery,REC,,f164,
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,f155,
 "GOAL: watch my inbox and tell me when something lands
 DONE: (nothing yet)
 NEXT:",browser,wait_for_new_email,continue,step1,INV,,bank:await_mail#1,bank:await_mail
@@ -330,95 +332,13 @@ NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:await_mail#1,bank:aw
 DONE:
   1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
 NEXT:",browser,wait_for_new_email,continue,recovery,REC,,bank:await_mail#1,bank:await_mail:no_article+suffix
-"GOAL: let me know the moment i get an email
+"GOAL: pls copy report.pdf to D:\Kush\archive?
 DONE: (nothing yet)
-NEXT:",browser,wait_for_new_email,continue,step1,INV,,bank:await_mail#4,bank:await_mail
-"GOAL: let me know the moment i get an email
-DONE:
-  1. wait_for_new_email -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:await_mail#4,bank:await_mail
-"GOAL: let me know the moment i get an email
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,wait_for_new_email,continue,recovery,REC,,bank:await_mail#4,bank:await_mail
-"GOAL: let me know the moment i get an email?
-DONE: (nothing yet)
-NEXT:",browser,wait_for_new_email,continue,step1,INV_var,,bank:await_mail#4,bank:await_mail:question
-"GOAL: let me know the moment i get an email?
-DONE:
-  1. wait_for_new_email -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:await_mail#4,bank:await_mail:question
-"GOAL: let me know the moment i get an email?
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,wait_for_new_email,continue,recovery,REC,,bank:await_mail#4,bank:await_mail:question
-"GOAL: let me know the moment i get an email now
-DONE: (nothing yet)
-NEXT:",browser,wait_for_new_email,continue,step1,INV_var,,bank:await_mail#4,bank:await_mail:suffix
-"GOAL: let me know the moment i get an email now
-DONE:
-  1. wait_for_new_email -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:await_mail#4,bank:await_mail:suffix
-"GOAL: let me know the moment i get an email now
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,wait_for_new_email,continue,recovery,REC,,bank:await_mail#4,bank:await_mail:suffix
-"GOAL: make a duplicate of report.pdf in D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV,,bank:copy_one#1,bank:copy_one
-"GOAL: make a duplicate of report.pdf in D:\Kush\archive
+NEXT:",file_explorer,copy_file,continue,step1,INV_var,,bank:copy_one#0,bank:copy_one:prefix+question
+"GOAL: pls copy report.pdf to D:\Kush\archive?
 DONE:
   1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#1,bank:copy_one
-"GOAL: Make duplicate of report.pdf in D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV_var,,bank:copy_one#1,bank:copy_one:caps+no_article
-"GOAL: Make duplicate of report.pdf in D:\Kush\archive
-DONE:
-  1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#1,bank:copy_one:caps+no_article
-"GOAL: please make a duplicate of report.pdf in D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV_var,,bank:copy_one#1,bank:copy_one:prefix
-"GOAL: please make a duplicate of report.pdf in D:\Kush\archive
-DONE:
-  1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#1,bank:copy_one:prefix
-"GOAL: i want a second copy of report.pdf under D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV,,bank:copy_one#2,bank:copy_one
-"GOAL: i want a second copy of report.pdf under D:\Kush\archive
-DONE:
-  1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#2,bank:copy_one
-"GOAL: i need you to i want a second copy of report.pdf under D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV_var,,bank:copy_one#2,bank:copy_one:prefix
-"GOAL: i need you to i want a second copy of report.pdf under D:\Kush\archive
-DONE:
-  1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#2,bank:copy_one:prefix
-"GOAL: pls i want a second copy of report.pdf under D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,copy_file,continue,step1,INV_var,,bank:copy_one#2,bank:copy_one:prefix
-"GOAL: pls i want a second copy of report.pdf under D:\Kush\archive
-DONE:
-  1. copy_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#2,bank:copy_one:prefix
-"GOAL: right click to get the menu when you get a sec?
-DONE: (nothing yet)
-NEXT:",interaction,right_click,continue,step1,INV_var,,bank:ctx_click#1,bank:ctx_click:question+suffix
-"GOAL: right click to get the menu when you get a sec?
-DONE:
-  1. right_click -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:ctx_click#1,bank:ctx_click:question+suffix
-"GOAL: hey right click to get the menu
-DONE: (nothing yet)
-NEXT:",interaction,right_click,continue,step1,INV_var,,bank:ctx_click#1,bank:ctx_click:prefix
-"GOAL: hey right click to get the menu
-DONE:
-  1. right_click -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:ctx_click#1,bank:ctx_click:prefix
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:copy_one#0,bank:copy_one:prefix+question
 "GOAL: double tap the icon
 DONE: (nothing yet)
 NEXT:",interaction,double_click,continue,step1,INV,,bank:dbl_click#5,bank:dbl_click
@@ -440,34 +360,160 @@ NEXT:",interaction,double_click,continue,step1,INV_var,,bank:dbl_click#5,bank:db
 DONE:
   1. double_click -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:dbl_click#5,bank:dbl_click:prefix
-"GOAL: could you remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp?
+"GOAL: wehn was report.pdf last changed
 DONE: (nothing yet)
-NEXT:",file_explorer,delete_item,continue,step1,INV_var,,bank:delete_one#1,bank:delete_one:prefix+question
-"GOAL: could you remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp?
-DONE:
-  1. delete_item -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:delete_one#1,bank:delete_one:prefix+question
-"GOAL: give me the details of report.pdf
-DONE: (nothing yet)
-NEXT:",file_explorer,get_file_metadata,continue,step1,INV,,bank:file_info#3,bank:file_info
-"GOAL: give me the details of report.pdf
+NEXT:",file_explorer,get_file_metadata,continue,step1,INV_var,,bank:file_info#1,bank:file_info:no_article+typo
+"GOAL: wehn was report.pdf last changed
 DONE:
   1. get_file_metadata -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:file_info#3,bank:file_info
-"GOAL: please give me the details of report.pdf
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:file_info#1,bank:file_info:no_article+typo
+"GOAL: could you when was report.pdf last changed
 DONE: (nothing yet)
-NEXT:",file_explorer,get_file_metadata,continue,step1,INV_var,,bank:file_info#3,bank:file_info:prefix
-"GOAL: please give me the details of report.pdf
+NEXT:",file_explorer,get_file_metadata,continue,step1,INV_var,,bank:file_info#1,bank:file_info:prefix
+"GOAL: could you when was report.pdf last changed
 DONE:
   1. get_file_metadata -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:file_info#3,bank:file_info:prefix
-"GOAL: give me the details of report.pdf?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:file_info#1,bank:file_info:prefix
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
 DONE: (nothing yet)
-NEXT:",file_explorer,get_file_metadata,continue,step1,INV_var,,bank:file_info#3,bank:file_info:question
-"GOAL: give me the details of report.pdf?
+NEXT:",file_explorer,get_all_file_names,continue,step1,INV,,bank:files_only#2,bank:files_only
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
 DONE:
-  1. get_file_metadata -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:file_info#3,bank:file_info:question
+  1. get_all_file_names -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:files_only#2,bank:files_only
+"GOAL: only files in D:\Kush\2nd Year\projects\IPD\temp please, skip directoriies
+DONE: (nothing yet)
+NEXT:",file_explorer,get_all_file_names,continue,step1,INV_var,,bank:files_only#2,bank:files_only:no_article+typo
+"GOAL: only files in D:\Kush\2nd Year\projects\IPD\temp please, skip directoriies
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:files_only#2,bank:files_only:no_article+typo
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories please
+DONE: (nothing yet)
+NEXT:",file_explorer,get_all_file_names,continue,step1,INV_var,,bank:files_only#2,bank:files_only:suffix
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories please
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:files_only#2,bank:files_only:suffix
+"GOAL: press ctrl s now
+DONE: (nothing yet)
+NEXT:",interaction,press_hotkey,continue,step1,INV_var,,bank:key_combo#0,bank:key_combo:suffix+typo
+"GOAL: press ctrl s now
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:key_combo#0,bank:key_combo:suffix+typo
+"GOAL: pls pess ctrl s
+DONE: (nothing yet)
+NEXT:",interaction,press_hotkey,continue,step1,INV_var,,bank:key_combo#0,bank:key_combo:prefix+typo
+"GOAL: pls pess ctrl s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:key_combo#0,bank:key_combo:prefix+typo
+"GOAL: hold ctrl and press v
+DONE: (nothing yet)
+NEXT:",interaction,press_hotkey,continue,step1,INV,,bank:key_combo#5,bank:key_combo
+"GOAL: hold ctrl and press v
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:key_combo#5,bank:key_combo
+"GOAL: hey hold ctrl and press v when you get a sec
+DONE: (nothing yet)
+NEXT:",interaction,press_hotkey,continue,step1,INV_var,,bank:key_combo#5,bank:key_combo:prefix+suffix
+"GOAL: hey hold ctrl and press v when you get a sec
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:key_combo#5,bank:key_combo:prefix+suffix
+"GOAL: hold ctrl and press v please
+DONE: (nothing yet)
+NEXT:",interaction,press_hotkey,continue,step1,INV_var,,bank:key_combo#5,bank:key_combo:suffix
+"GOAL: hold ctrl and press v please
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:key_combo#5,bank:key_combo:suffix
+"GOAL: bring up notepad
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#5,bank:launch_app
+"GOAL: bring up notepad
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app
+"GOAL: bring up calculator
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#5,bank:launch_app
+"GOAL: bring up calculator
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app
+"GOAL: Bring up notepad?
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#5,bank:launch_app:caps+question
+"GOAL: Bring up notepad?
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app:caps+question
+"GOAL: Bring up calculator?
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#5,bank:launch_app:caps+question
+"GOAL: Bring up calculator?
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app:caps+question
+"GOAL: pls bring up notepad now
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#5,bank:launch_app:prefix+suffix
+"GOAL: pls bring up notepad now
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app:prefix+suffix
+"GOAL: pls bring up calculator now
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#5,bank:launch_app:prefix+suffix
+"GOAL: pls bring up calculator now
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#5,bank:launch_app:prefix+suffix
+"GOAL: i need notepad
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#6,bank:launch_app
+"GOAL: i need notepad
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app
+"GOAL: i need calculator
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#6,bank:launch_app
+"GOAL: i need calculator
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app
+"GOAL: i nede notepad thanks
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#6,bank:launch_app:suffix+typo
+"GOAL: i nede notepad thanks
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app:suffix+typo
+"GOAL: i nede calculator thanks
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#6,bank:launch_app:suffix+typo
+"GOAL: i nede calculator thanks
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app:suffix+typo
+"GOAL: i neeed notepad
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#6,bank:launch_app:typo
+"GOAL: i neeed notepad
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app:typo
+"GOAL: i neeed calculator
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#6,bank:launch_app:typo
+"GOAL: i neeed calculator
+DONE:
+  1. open_app -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#6,bank:launch_app:typo
 "GOAL: notepad please
 DONE: (nothing yet)
 NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#7,bank:launch_app
@@ -479,13 +525,6 @@ NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:la
 DONE: (nothing yet)
 NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#7,bank:launch_app
 "GOAL: calculator please
-DONE:
-  1. open_app -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app
-"GOAL: paint please
-DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,INV,,bank:launch_app#7,bank:launch_app
-"GOAL: paint please
 DONE:
   1. open_app -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app
@@ -503,13 +542,6 @@ NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#7,bank:launc
 DONE:
   1. open_app -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app:no_article+question
-"GOAL: paint please?
-DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#7,bank:launch_app:no_article+question
-"GOAL: paint please?
-DONE:
-  1. open_app -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app:no_article+question
 "GOAL: notepad please thanks
 DONE: (nothing yet)
 NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#7,bank:launch_app:suffix
@@ -524,111 +556,48 @@ NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#7,bank:launc
 DONE:
   1. open_app -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app:suffix
-"GOAL: paint please thanks
+"GOAL: click there
 DONE: (nothing yet)
-NEXT:",application,open_app,continue,step1,INV_var,,bank:launch_app#7,bank:launch_app:suffix
-"GOAL: paint please thanks
+NEXT:",interaction,click,continue,step1,INV,,bank:left_click#3,bank:left_click
+"GOAL: click there
 DONE:
-  1. open_app -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_app#7,bank:launch_app:suffix
-"GOAL: run notepad via cmd
+  1. click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:left_click#3,bank:left_click
+"GOAL: would you mind click therre
 DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: run notepad via cmd
+NEXT:",interaction,click,continue,step1,INV_var,,bank:left_click#3,bank:left_click:prefix+typo
+"GOAL: would you mind click therre
 DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: run calculator via cmd
+  1. click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:left_click#3,bank:left_click:prefix+typo
+"GOAL: i want you to click there
 DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: run calculator via cmd
+NEXT:",interaction,click,continue,step1,INV_var,,bank:left_click#3,bank:left_click:prefix
+"GOAL: i want you to click there
 DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: run paint via cmd
+  1. click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:left_click#3,bank:left_click:prefix
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: run paint via cmd
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd
-"GOAL: can you run notepad via cmd
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: can you run notepad via cmd
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: can you run calculator via cmd
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: can you run calculator via cmd
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: can you run paint via cmd
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: can you run paint via cmd
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:prefix
-"GOAL: run notepad via cmd when you get sec
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: run notepad via cmd when you get sec
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: run calculator via cmd when you get sec
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: run calculator via cmd when you get sec
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: run paint via cmd when you get sec
-DONE: (nothing yet)
-NEXT:",application,open_application_cmd,continue,step1,INV_var,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: run paint via cmd when you get sec
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:launch_via_cmd#1,bank:launch_via_cmd:no_article+suffix
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,INV,,bank:list_folder#0,bank:list_folder
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",file_explorer,list_directory,continue,step1,INV,,bank:list_folder#6,bank:list_folder
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#0,bank:list_folder
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp for me
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#6,bank:list_folder
+"GOAL: hey contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#0,bank:list_folder:suffix
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp for me
+NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#6,bank:list_folder:prefix
+"GOAL: hey contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#0,bank:list_folder:suffix
-"GOAL: List the files in D:\Kush\2nd Year\projects\IPD\temp please
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#6,bank:list_folder:prefix
+"GOAL: Contents of D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#0,bank:list_folder:caps+suffix
-"GOAL: List the files in D:\Kush\2nd Year\projects\IPD\temp please
+NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#6,bank:list_folder:caps+question
+"GOAL: Contents of D:\Kush\2nd Year\projects\IPD\temp?
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#0,bank:list_folder:caps+suffix
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp thanks
-DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#1,bank:list_folder:suffix
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp thanks
-DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#1,bank:list_folder:suffix
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp? now
-DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,INV_var,,bank:list_folder#1,bank:list_folder:question+suffix
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp? now
-DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#1,bank:list_folder:question+suffix
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:list_folder#6,bank:list_folder:caps+question
 "GOAL: pencil in a call with the team on monday
 DONE: (nothing yet)
 NEXT:",browser,create_event,continue,step1,INV,,bank:make_event#4,bank:make_event
@@ -650,70 +619,69 @@ NEXT:",browser,create_event,continue,step1,INV_var,,bank:make_event#4,bank:make_
 DONE:
   1. create_event -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:make_event#4,bank:make_event:prefix+typo
-"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp?
+"GOAL: drag the pointer over to 800 400
 DONE: (nothing yet)
-NEXT:",file_explorer,create_folder,continue,step1,INV_var,,bank:make_folder#0,bank:make_folder:question
-"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",interaction,move_mouse,continue,step1,INV,,bank:move_pointer#2,bank:move_pointer
+"GOAL: drag the pointer over to 800 400
 DONE:
-  1. create_folder -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:make_folder#0,bank:make_folder:question
-"GOAL: Make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp thanks
+  1. move_mouse -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_pointer#2,bank:move_pointer
+"GOAL: i need you to drag the pointer over to 800 400
 DONE: (nothing yet)
-NEXT:",file_explorer,create_folder,continue,step1,INV_var,,bank:make_folder#0,bank:make_folder:caps+suffix
-"GOAL: Make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp thanks
+NEXT:",interaction,move_mouse,continue,step1,INV_var,,bank:move_pointer#2,bank:move_pointer:no_article+prefix
+"GOAL: i need you to drag the pointer over to 800 400
 DONE:
-  1. create_folder -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:make_folder#0,bank:make_folder:caps+suffix
-"GOAL: relocate report.pdf into D:\Kush\archive
+  1. move_mouse -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_pointer#2,bank:move_pointer:no_article+prefix
+"GOAL: please drg the pointer over to 800 400
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,INV,,bank:move_one#2,bank:move_one
-"GOAL: relocate report.pdf into D:\Kush\archive
+NEXT:",interaction,move_mouse,continue,step1,INV_var,,bank:move_pointer#2,bank:move_pointer:prefix+typo
+"GOAL: please drg the pointer over to 800 400
 DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_one#2,bank:move_one
-"GOAL: relocate report.pdf into D:\Kush\archive for me?
+  1. move_mouse -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_pointer#2,bank:move_pointer:prefix+typo
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,INV_var,,bank:move_one#2,bank:move_one:question+suffix
-"GOAL: relocate report.pdf into D:\Kush\archive for me?
-DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_one#2,bank:move_one:question+suffix
-"GOAL: relocate report.pdf into D:\Kush\archive?
-DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,INV_var,,bank:move_one#2,bank:move_one:question
-"GOAL: relocate report.pdf into D:\Kush\archive?
-DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:move_one#2,bank:move_one:question
-"GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
-DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#0,bank:organise_folder:caps+suffix
-"GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
+NEXT:",file_explorer,organize_files,continue,step1,INV,,bank:organise_folder#5,bank:organise_folder
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders
 DONE:
   1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#0,bank:organise_folder:caps+suffix
-"GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
-DONE:
-  1. read_research -> OK (unverified)
-NEXT:",file_explorer,organize_files,continue,recovery,REC,,bank:organise_folder#0,bank:organise_folder:caps+suffix
-"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#5,bank:organise_folder
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?
 DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#1,bank:organise_folder:question+typo
-"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#5,bank:organise_folder:question+suffix
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?
 DONE:
   1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#1,bank:organise_folder:question+typo
-"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#5,bank:organise_folder:question+suffix
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me
 DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#1,bank:organise_folder:prefix+question
-"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#5,bank:organise_folder:suffix
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me
 DONE:
   1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#1,bank:organise_folder:prefix+question
-"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#5,bank:organise_folder:suffix
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE: (nothing yet)
+NEXT:",file_explorer,organize_files,continue,step1,INV,,bank:organise_folder#6,bank:organise_folder
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
 DONE:
-  1. read_research -> OK (unverified)
-NEXT:",file_explorer,organize_files,continue,recovery,REC,,bank:organise_folder#1,bank:organise_folder:prefix+question
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#6,bank:organise_folder
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders now
+DONE: (nothing yet)
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#6,bank:organise_folder:suffix
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders now
+DONE:
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#6,bank:organise_folder:suffix
+"GOAL: put files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE: (nothing yet)
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#6,bank:organise_folder:no_article
+"GOAL: put files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE:
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#6,bank:organise_folder:no_article
 "GOAL: D:\Kush\2nd Year\projects\IPD\temp is a mess
 DONE: (nothing yet)
 NEXT:",file_explorer,organize_files,continue,step1,INV,,bank:organise_folder#7,bank:organise_folder
@@ -735,206 +703,146 @@ NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder
 DONE:
   1. organize_files -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#7,bank:organise_folder:suffix
-"GOAL: check my inbox?
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sorting
 DONE: (nothing yet)
-NEXT:",browser,get_unread_emails,continue,step1,INV_var,,bank:read_mail#0,bank:read_mail:question
-"GOAL: check my inbox?
+NEXT:",file_explorer,organize_files,continue,step1,INV,,bank:organise_folder#8,bank:organise_folder
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sorting
 DONE:
-  1. get_unread_emails -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:read_mail#0,bank:read_mail:question
-"GOAL: check my inbox?
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser,get_unread_emails,continue,recovery,REC,,bank:read_mail#0,bank:read_mail:question
-"GOAL: dig into quantum computing
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#8,bank:organise_folder
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortnig when you get a sec
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#4,bank:research_new
-"GOAL: dig into quantum computing
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#8,bank:organise_folder:suffix+typo
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortnig when you get a sec
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new
-"GOAL: dig into solar energy storage
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#8,bank:organise_folder:suffix+typo
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortting
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#4,bank:research_new
-"GOAL: dig into solar energy storage
+NEXT:",file_explorer,organize_files,continue,step1,INV_var,,bank:organise_folder#8,bank:organise_folder:typo
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortting
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new
-"GOAL: dig into transformer architectures
+  1. organize_files -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:organise_folder#8,bank:organise_folder:typo
+"GOAL: report.pdf should be named final.pdf instead
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#4,bank:research_new
-"GOAL: dig into transformer architectures
+NEXT:",file_explorer,rename_file,continue,step1,INV,,bank:rename_one#3,bank:rename_one
+"GOAL: report.pdf should be named final.pdf instead
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new
-"GOAL: Dig into quantum computing now
+  1. rename_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:rename_one#3,bank:rename_one
+"GOAL: report.pdf should be named final.pdf instead when you get a sec
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: Dig into quantum computing now
+NEXT:",file_explorer,rename_file,continue,step1,INV_var,,bank:rename_one#3,bank:rename_one:suffix
+"GOAL: report.pdf should be named final.pdf instead when you get a sec
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: Dig into solar energy storage now
+  1. rename_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:rename_one#3,bank:rename_one:suffix
+"GOAL: report.pdf should be naamed final.pdf instead
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: Dig into solar energy storage now
+NEXT:",file_explorer,rename_file,continue,step1,INV_var,,bank:rename_one#3,bank:rename_one:typo
+"GOAL: report.pdf should be naamed final.pdf instead
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: Dig into transformer architectures now
+  1. rename_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:rename_one#3,bank:rename_one:typo
+"GOAL: what toics have i researched so far?
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: Dig into transformer architectures now
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#0,bank:research_list:question+typo
+"GOAL: what toics have i researched so far?
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:caps+suffix
-"GOAL: dig into quantum computing?
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#0,bank:research_list:question+typo
+"GOAL: Would you mind what topics have i researched so far
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:question
-"GOAL: dig into quantum computing?
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#0,bank:research_list:caps+prefix
+"GOAL: Would you mind what topics have i researched so far
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:question
-"GOAL: dig into solar energy storage?
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#0,bank:research_list:caps+prefix
+"GOAL: have you already looked into quantum computing
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:question
-"GOAL: dig into solar energy storage?
+NEXT:",research,list_research,continue,step1,INV,,bank:research_list#3,bank:research_list
+"GOAL: have you already looked into quantum computing
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:question
-"GOAL: dig into transformer architectures?
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list
+"GOAL: have you already looked into solar energy storage
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#4,bank:research_new:question
-"GOAL: dig into transformer architectures?
+NEXT:",research,list_research,continue,step1,INV,,bank:research_list#3,bank:research_list
+"GOAL: have you already looked into solar energy storage
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#4,bank:research_new:question
-"GOAL: collect material about quantum computing
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list
+"GOAL: have you already looked into transformer architectures
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#8,bank:research_new
-"GOAL: collect material about quantum computing
+NEXT:",research,list_research,continue,step1,INV,,bank:research_list#3,bank:research_list
+"GOAL: have you already looked into transformer architectures
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new
-"GOAL: collect material about solar energy storage
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list
+"GOAL: have you already loooked into quantum computing thanks
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#8,bank:research_new
-"GOAL: collect material about solar energy storage
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already loooked into quantum computing thanks
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new
-"GOAL: collect material about transformer architectures
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already loooked into solar energy storage thanks
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV,,bank:research_new#8,bank:research_new
-"GOAL: collect material about transformer architectures
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already loooked into solar energy storage thanks
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new
-"GOAL: colleect material about quantum computing
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already loooked into transformer architectures thanks
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:typo
-"GOAL: colleect material about quantum computing
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already loooked into transformer architectures thanks
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:typo
-"GOAL: colleect material about solar energy storage
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:suffix+typo
+"GOAL: have you already looked into quantum computing?
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:typo
-"GOAL: colleect material about solar energy storage
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:question
+"GOAL: have you already looked into quantum computing?
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:typo
-"GOAL: colleect material about transformer architectures
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:question
+"GOAL: have you already looked into solar energy storage?
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:typo
-"GOAL: colleect material about transformer architectures
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:question
+"GOAL: have you already looked into solar energy storage?
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:typo
-"GOAL: Collect mtaerial about quantum computing
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:question
+"GOAL: have you already looked into transformer architectures?
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: Collect mtaerial about quantum computing
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#3,bank:research_list:question
+"GOAL: have you already looked into transformer architectures?
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: Collect mtaerial about solar energy storage
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#3,bank:research_list:question
+"GOAL: show me what has been gathered previously
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: Collect mtaerial about solar energy storage
+NEXT:",research,list_research,continue,step1,INV,,bank:research_list#4,bank:research_list
+"GOAL: show me what has been gathered previously
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: Collect mtaerial about transformer architectures
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#4,bank:research_list
+"GOAL: show me what has been gathered previously when you get a sec?
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,INV_var,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: Collect mtaerial about transformer architectures
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#4,bank:research_list:question+suffix
+"GOAL: show me what has been gathered previously when you get a sec?
 DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_new#8,bank:research_new:caps+typo
-"GOAL: show me more of what you stored on quantum computing
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#4,bank:research_list:question+suffix
+"GOAL: i want you to show me what has been gathered previously
 DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV,,bank:research_read#1,bank:research_read
-"GOAL: show me more of what you stored on quantum computing
+NEXT:",research,list_research,continue,step1,INV_var,,bank:research_list#4,bank:research_list:no_article+prefix
+"GOAL: i want you to show me what has been gathered previously
 DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read
-"GOAL: show me more of what you stored on solar energy storage
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV,,bank:research_read#1,bank:research_read
-"GOAL: show me more of what you stored on solar energy storage
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read
-"GOAL: show me more of what you stored on transformer architectures
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV,,bank:research_read#1,bank:research_read
-"GOAL: show me more of what you stored on transformer architectures
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read
-"GOAL: show me more of whaat you stored on quantum computing when you get a sec
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of whaat you stored on quantum computing when you get a sec
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of whaat you stored on solar energy storage when you get a sec
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of whaat you stored on solar energy storage when you get a sec
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of whaat you stored on transformer architectures when you get a sec
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of whaat you stored on transformer architectures when you get a sec
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:suffix+typo
-"GOAL: show me more of what you stored on quantum computing?
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:question
-"GOAL: show me more of what you stored on quantum computing?
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:question
-"GOAL: show me more of what you stored on solar energy storage?
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:question
-"GOAL: show me more of what you stored on solar energy storage?
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:question
-"GOAL: show me more of what you stored on transformer architectures?
-DONE: (nothing yet)
-NEXT:",research,read_research,continue,step1,INV_var,,bank:research_read#1,bank:research_read:question
-"GOAL: show me more of what you stored on transformer architectures?
-DONE:
-  1. read_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_read#1,bank:research_read:question
+  1. list_research -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:research_list#4,bank:research_list:no_article+prefix
 "GOAL: grab a screenshot
 DONE: (nothing yet)
 NEXT:",interaction,take_screenshot,continue,step1,INV,,bank:screenshot#1,bank:screenshot
@@ -956,90 +864,102 @@ NEXT:",interaction,take_screenshot,continue,step1,INV_var,,bank:screenshot#1,ban
 DONE:
   1. take_screenshot -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:screenshot#1,bank:screenshot:no_article
-"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer
+"GOAL: shoot an email over to the professor
 DONE: (nothing yet)
-NEXT:",file_explorer,open_folder,continue,step1,INV,,bank:show_folder#2,bank:show_folder
-"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer
+NEXT:",browser,send_email,continue,step1,INV,,bank:send_mail#3,bank:send_mail
+"GOAL: shoot an email over to the professor
 DONE:
-  1. open_folder -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:show_folder#2,bank:show_folder
-"GOAL: brring up D:\Kush\2nd Year\projects\IPD\temp in explorer
-DONE: (nothing yet)
-NEXT:",file_explorer,open_folder,continue,step1,INV_var,,bank:show_folder#2,bank:show_folder:typo
-"GOAL: brring up D:\Kush\2nd Year\projects\IPD\temp in explorer
+  1. send_email -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:send_mail#3,bank:send_mail
+"GOAL: shoot an email over to the professor
 DONE:
-  1. open_folder -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:show_folder#2,bank:show_folder:typo
-"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer thannks
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser,send_email,continue,recovery,REC,,bank:send_mail#3,bank:send_mail
+"GOAL: Shoot an email over to the professor for me
 DONE: (nothing yet)
-NEXT:",file_explorer,open_folder,continue,step1,INV_var,,bank:show_folder#2,bank:show_folder:suffix+typo
-"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer thannks
+NEXT:",browser,send_email,continue,step1,INV_var,,bank:send_mail#3,bank:send_mail:caps+suffix
+"GOAL: Shoot an email over to the professor for me
 DONE:
-  1. open_folder -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:show_folder#2,bank:show_folder:suffix+typo
-"GOAL: tap the tab key
-DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,INV,,bank:single_key#2,bank:single_key
-"GOAL: tap the tab key
+  1. send_email -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:send_mail#3,bank:send_mail:caps+suffix
+"GOAL: Shoot an email over to the professor for me
 DONE:
-  1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#2,bank:single_key
-"GOAL: tap the tab key? when you get a sec
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser,send_email,continue,recovery,REC,,bank:send_mail#3,bank:send_mail:caps+suffix
+"GOAL: shoot email over to the professor
 DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,INV_var,,bank:single_key#2,bank:single_key:question+suffix
-"GOAL: tap the tab key? when you get a sec
+NEXT:",browser,send_email,continue,step1,INV_var,,bank:send_mail#3,bank:send_mail:no_article
+"GOAL: shoot email over to the professor
 DONE:
-  1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#2,bank:single_key:question+suffix
-"GOAL: tap tab key
+  1. send_email -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:send_mail#3,bank:send_mail:no_article
+"GOAL: shoot email over to the professor
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser,send_email,continue,recovery,REC,,bank:send_mail#3,bank:send_mail:no_article
+"GOAL: push the down arrow
 DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,INV_var,,bank:single_key#2,bank:single_key:no_article
-"GOAL: tap tab key
+NEXT:",interaction,press_key,continue,step1,INV,,bank:single_key#4,bank:single_key
+"GOAL: push the down arrow
 DONE:
   1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#2,bank:single_key:no_article
-"GOAL: put hello world in
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#4,bank:single_key
+"GOAL: Push down arrow
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV,,bank:type_something#3,bank:type_something
-"GOAL: put hello world in
+NEXT:",interaction,press_key,continue,step1,INV_var,,bank:single_key#4,bank:single_key:caps+no_article
+"GOAL: Push down arrow
+DONE:
+  1. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#4,bank:single_key:caps+no_article
+"GOAL: push the down arrow?
+DONE: (nothing yet)
+NEXT:",interaction,press_key,continue,step1,INV_var,,bank:single_key#4,bank:single_key:question
+"GOAL: push the down arrow?
+DONE:
+  1. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:single_key#4,bank:single_key:question
+"GOAL: spell out hello world
+DONE: (nothing yet)
+NEXT:",interaction,type_text,continue,step1,INV,,bank:type_something#5,bank:type_something
+"GOAL: spell out hello world
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something
-"GOAL: put the meeting notes in
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something
+"GOAL: spell out the meeting notes
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV,,bank:type_something#3,bank:type_something
-"GOAL: put the meeting notes in
+NEXT:",interaction,type_text,continue,step1,INV,,bank:type_something#5,bank:type_something
+"GOAL: spell out the meeting notes
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something
-"GOAL: i need you to put hello world in?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something
+"GOAL: pls spell out hello world please
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#3,bank:type_something:prefix+question
-"GOAL: i need you to put hello world in?
+NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#5,bank:type_something:prefix+suffix
+"GOAL: pls spell out hello world please
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something:prefix+question
-"GOAL: i need you to put the meeting notes in?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something:prefix+suffix
+"GOAL: pls spell out the meeting notes please
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#3,bank:type_something:prefix+question
-"GOAL: i need you to put the meeting notes in?
+NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#5,bank:type_something:prefix+suffix
+"GOAL: pls spell out the meeting notes please
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something:prefix+question
-"GOAL: put hello world in?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something:prefix+suffix
+"GOAL: spell out hello world?
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#3,bank:type_something:question
-"GOAL: put hello world in?
+NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#5,bank:type_something:question
+"GOAL: spell out hello world?
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something:question
-"GOAL: put the meeting notes in?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something:question
+"GOAL: spell out the meeting notes?
 DONE: (nothing yet)
-NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#3,bank:type_something:question
-"GOAL: put the meeting notes in?
+NEXT:",interaction,type_text,continue,step1,INV_var,,bank:type_something#5,bank:type_something:question
+"GOAL: spell out the meeting notes?
 DONE:
   1. type_text -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#3,bank:type_something:question
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:type_something#5,bank:type_something:question
 "GOAL: take me to https://github.com
 DONE: (nothing yet)
 NEXT:",browser,open_url,continue,step1,INV,,bank:visit_site#2,bank:visit_site
@@ -1061,27 +981,6 @@ NEXT:",browser,open_url,continue,step1,INV_var,,bank:visit_site#2,bank:visit_sit
 DONE:
   1. open_url -> OK
 NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:visit_site#2,bank:visit_site:caps+prefix
-"GOAL: https://github.com please
-DONE: (nothing yet)
-NEXT:",browser,open_url,continue,step1,INV,,bank:visit_site#6,bank:visit_site
-"GOAL: https://github.com please
-DONE:
-  1. open_url -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:visit_site#6,bank:visit_site
-"GOAL: hey https://github.com please
-DONE: (nothing yet)
-NEXT:",browser,open_url,continue,step1,INV_var,,bank:visit_site#6,bank:visit_site:prefix
-"GOAL: hey https://github.com please
-DONE:
-  1. open_url -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:visit_site#6,bank:visit_site:prefix
-"GOAL: https://github.com please now
-DONE: (nothing yet)
-NEXT:",browser,open_url,continue,step1,INV_var,,bank:visit_site#6,bank:visit_site:suffix
-"GOAL: https://github.com please now
-DONE:
-  1. open_url -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:visit_site#6,bank:visit_site:suffix
 "GOAL: best laptops under 50000 on google
 DONE: (nothing yet)
 NEXT:",browser,search_browser,continue,step1,INV,,bank:web_search#7,bank:web_search
@@ -1115,426 +1014,960 @@ NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:web_search#7,bank:we
 DONE:
   1. research_topic -> OK (unverified)
 NEXT:",browser,search_browser,continue,recovery,REC,,bank:web_search#7,bank:web_search:suffix
-"GOAL: tell me the pointer position
+"GOAL: where is my mouse
 DONE: (nothing yet)
-NEXT:",interaction,get_mouse_position,continue,step1,INV,,bank:where_pointer#2,bank:where_pointer
-"GOAL: tell me the pointer position
+NEXT:",interaction,get_mouse_position,continue,step1,INV,,bank:where_pointer#0,bank:where_pointer
+"GOAL: where is my mouse
 DONE:
   1. get_mouse_position -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#2,bank:where_pointer
-"GOAL: can you tell me the poniter position
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#0,bank:where_pointer
+"GOAL: where is my muse
 DONE: (nothing yet)
-NEXT:",interaction,get_mouse_position,continue,step1,INV_var,,bank:where_pointer#2,bank:where_pointer:prefix+typo
-"GOAL: can you tell me the poniter position
+NEXT:",interaction,get_mouse_position,continue,step1,INV_var,,bank:where_pointer#0,bank:where_pointer:typo
+"GOAL: where is my muse
 DONE:
   1. get_mouse_position -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#2,bank:where_pointer:prefix+typo
-"GOAL: tell me the pointer position please?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#0,bank:where_pointer:typo
+"GOAL: where is my mouse now?
 DONE: (nothing yet)
-NEXT:",interaction,get_mouse_position,continue,step1,INV_var,,bank:where_pointer#2,bank:where_pointer:question+suffix
-"GOAL: tell me the pointer position please?
+NEXT:",interaction,get_mouse_position,continue,step1,INV_var,,bank:where_pointer#0,bank:where_pointer:question+suffix
+"GOAL: where is my mouse now?
 DONE:
   1. get_mouse_position -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#2,bank:where_pointer:question+suffix
-"GOAL: search for cheap flights to goa?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,bank:where_pointer#0,bank:where_pointer:question+suffix
+"GOAL: look up python tutorials online
 DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:no_article+question
-"GOAL: search for cheap flights to goa?
+NEXT:",browser,search_browser,continue,step1,DIR,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a
+"GOAL: look up python tutorials online
 DONE:
   1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:no_article+question
-"GOAL: search for cheap flights to goa?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:no_article+question
-"GOAL: pls search for cheap flighst to goa
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a
+"GOAL: look up python tutorials online now
 DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:prefix+typo
-"GOAL: pls search for cheap flighst to goa
+NEXT:",browser,search_browser,continue,step1,DIR_var,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a:suffix
+"GOAL: look up python tutorials online now
 DONE:
   1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:prefix+typo
-"GOAL: pls search for cheap flighst to goa
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0a:prefix+typo
-"GOAL: research cheap flights to goa
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a:suffix
+"GOAL: look up python tutorials online? when you get a sec
 DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b
-"GOAL: research cheap flights to goa
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b
-"GOAL: i want you to research cheap flights to goa when you get a sec
-DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b:prefix+suffix
-"GOAL: i want you to research cheap flights to goa when you get a sec
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b:prefix+suffix
-"GOAL: research cheap flights to goa please
-DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b:no_article+suffix
-"GOAL: research cheap flights to goa please
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#0,neg:search_vs_research#0b:no_article+suffix
-"GOAL: search the web for rtx 4090 prices
-DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a
-"GOAL: search the web for rtx 4090 prices
+NEXT:",browser,search_browser,continue,step1,DIR_var,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a:question+suffix
+"GOAL: look up python tutorials online? when you get a sec
 DONE:
   1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a
-"GOAL: search the web for rtx 4090 prices
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a
-"GOAL: search the web for rtx 4090 prices?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2a:question+suffix
+"GOAL: look up python_notes.txt on this machine
 DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:question
-"GOAL: search the web for rtx 4090 prices?
-DONE:
-  1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:question
-"GOAL: search the web for rtx 4090 prices?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:question
-"GOAL: i want you to search the web for rtx 4090 prices
-DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:prefix
-"GOAL: i want you to search the web for rtx 4090 prices
-DONE:
-  1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:prefix
-"GOAL: i want you to search the web for rtx 4090 prices
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3a:prefix
-"GOAL: research rtx 4090 prices
-DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b
-"GOAL: research rtx 4090 prices
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b
-"GOAL: please research rtx 4090 prices
-DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b:no_article+prefix
-"GOAL: please research rtx 4090 prices
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b:no_article+prefix
-"GOAL: Research rtx 4090 pricees
-DONE: (nothing yet)
-NEXT:",research,research_topic,continue,step1,DIR_var,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b:caps+typo
-"GOAL: Research rtx 4090 pricees
-DONE:
-  1. research_topic -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,search_vs_research,neg:search_vs_research#3,neg:search_vs_research#3b:caps+typo
-"GOAL: can you search for cheap flights to goa?
-DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:prefix+question
-"GOAL: can you search for cheap flights to goa?
-DONE:
-  1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:prefix+question
-"GOAL: can you search for cheap flights to goa?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:prefix+question
-"GOAL: Search for chep flights to goa
-DONE: (nothing yet)
-NEXT:",browser,search_browser,continue,step1,DIR_var,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:caps+typo
-"GOAL: Search for chep flights to goa
-DONE:
-  1. search_browser -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:caps+typo
-"GOAL: Search for chep flights to goa
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,search_browser,continue,recovery,REC,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0a:caps+typo
-"GOAL: search for report.pdf on the d drive
-DONE: (nothing yet)
-NEXT:",file_explorer,search_files,continue,step1,DIR,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b
-"GOAL: search for report.pdf on the d drive
+NEXT:",file_explorer,search_files,continue,step1,DIR,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b
+"GOAL: look up python_notes.txt on this machine
 DONE:
   1. search_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b
-"GOAL: search for report.pdf on the d drive
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",file_explorer,search_files,continue,recovery,REC,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b
-"GOAL: search for report.pdf on the d drive?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b
+"GOAL: Hey look up python_notes.txt on this machine
 DONE: (nothing yet)
-NEXT:",file_explorer,search_files,continue,step1,DIR_var,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:no_article+question
-"GOAL: search for report.pdf on the d drive?
+NEXT:",file_explorer,search_files,continue,step1,DIR_var,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b:caps+prefix
+"GOAL: Hey look up python_notes.txt on this machine
 DONE:
   1. search_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:no_article+question
-"GOAL: search for report.pdf on the d drive?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",file_explorer,search_files,continue,recovery,REC,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:no_article+question
-"GOAL: i want you to search for report.pdf on the d drive?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b:caps+prefix
+"GOAL: look up python_notes.txt on this mahine
 DONE: (nothing yet)
-NEXT:",file_explorer,search_files,continue,step1,DIR_var,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:prefix+question
-"GOAL: i want you to search for report.pdf on the d drive?
+NEXT:",file_explorer,search_files,continue,step1,DIR_var,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b:typo
+"GOAL: look up python_notes.txt on this mahine
 DONE:
   1. search_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:prefix+question
-"GOAL: i want you to search for report.pdf on the d drive?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",file_explorer,search_files,continue,recovery,REC,web_vs_disk,neg:search_vs_research#0,neg:web_vs_disk#0b:prefix+question
-"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,web_vs_disk,neg:web_vs_disk#2,neg:web_vs_disk#2b:typo
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a
-"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",file_explorer,list_directory,continue,step1,DIR,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a
-"GOAL: pls what is in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a
+"GOAL: show me contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a:no_article+prefix
-"GOAL: pls what is in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a:no_article
+"GOAL: show me contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a:no_article+prefix
-"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp for me?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a:no_article
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a:question+suffix
-"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp for me?
+NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a:question
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp?
 DONE:
   1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0a:question+suffix
-"GOAL: what is on my calendar
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3a:question
+"GOAL: show me my schedule
 DONE: (nothing yet)
-NEXT:",browser,get_upcoming_events,continue,step1,DIR,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b
-"GOAL: what is on my calendar
+NEXT:",browser,get_upcoming_events,continue,step1,DIR,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b
+"GOAL: show me my schedule
 DONE:
   1. get_upcoming_events -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b
-"GOAL: what is on my calendar
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,get_upcoming_events,continue,recovery,REC,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b
-"GOAL: waht is on my calendar?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b
+"GOAL: show me my schedule?
 DONE: (nothing yet)
-NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+typo
-"GOAL: waht is on my calendar?
+NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b:question
+"GOAL: show me my schedule?
 DONE:
   1. get_upcoming_events -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+typo
-"GOAL: waht is on my calendar?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,get_upcoming_events,continue,recovery,REC,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+typo
-"GOAL: what is on my calendar now?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b:question
+"GOAL: show me my schedule thanks
 DONE: (nothing yet)
-NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+suffix
-"GOAL: what is on my calendar now?
+NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b:suffix
+"GOAL: show me my schedule thanks
 DONE:
   1. get_upcoming_events -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+suffix
-"GOAL: what is on my calendar now?
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser,get_upcoming_events,continue,recovery,REC,whats_in_what,neg:whats_in_what#0,neg:whats_in_what#0b:question+suffix
-"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#3,neg:whats_in_what#3b:suffix
+"GOAL: press the tab key
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a
-"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp
-DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a
-"GOAL: would you mind whats stored in D:\Kush\2nd Year\projects\IPD\temp?
-DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a:prefix+question
-"GOAL: would you mind whats stored in D:\Kush\2nd Year\projects\IPD\temp?
-DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a:prefix+question
-"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
-DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a:suffix
-"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
-DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2a:suffix
-"GOAL: whats stored in the research folder
-DONE: (nothing yet)
-NEXT:",research,list_research,continue,step1,DIR,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b
-"GOAL: whats stored in the research folder
-DONE:
-  1. list_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b
-"GOAL: whhats stored in the research folder for me
-DONE: (nothing yet)
-NEXT:",research,list_research,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b:suffix+typo
-"GOAL: whhats stored in the research folder for me
-DONE:
-  1. list_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b:suffix+typo
-"GOAL: Whats stored in the research folder when you get a sec
-DONE: (nothing yet)
-NEXT:",research,list_research,continue,step1,DIR_var,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b:caps+suffix
-"GOAL: Whats stored in the research folder when you get a sec
-DONE:
-  1. list_research -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,whats_in_what,neg:whats_in_what#2,neg:whats_in_what#2b:caps+suffix
-"GOAL: take a screenshot now?
-DONE: (nothing yet)
-NEXT:",interaction,take_screenshot,continue,step1,DIR_var,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0a:question+suffix
-"GOAL: take a screenshot now?
-DONE:
-  1. take_screenshot -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0a:question+suffix
-"GOAL: take a screenshot for me
-DONE: (nothing yet)
-NEXT:",interaction,take_screenshot,continue,step1,DIR_var,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0a:no_article+suffix
-"GOAL: take a screenshot for me
-DONE:
-  1. take_screenshot -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0a:no_article+suffix
-"GOAL: Press the printscreen key when you get a sec
-DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,DIR_var,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0b:caps+suffix
-"GOAL: Press the printscreen key when you get a sec
+NEXT:",interaction,press_key,continue,step1,DIR,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a
+"GOAL: press the tab key
 DONE:
   1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0b:caps+suffix
-"GOAL: press the printscreen key for me
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a
+"GOAL: press the tab key please
 DONE: (nothing yet)
-NEXT:",interaction,press_key,continue,step1,DIR_var,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0b:suffix
-"GOAL: press the printscreen key for me
+NEXT:",interaction,press_key,continue,step1,DIR_var,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a:suffix
+"GOAL: press the tab key please
 DONE:
   1. press_key -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,key_vs_capture,neg:key_vs_capture#0,neg:key_vs_capture#0b:suffix
-"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a:suffix
+"GOAL: please press the tab key
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a
-"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",interaction,press_key,continue,step1,DIR_var,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a:no_article+prefix
+"GOAL: please press the tab key
 DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a
-"GOAL: would you mind whats in D:\Kush\2nd Year\projects\IPD\temp
+  1. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2a:no_article+prefix
+"GOAL: press alt and tab together
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a:prefix
-"GOAL: would you mind whats in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",interaction,press_hotkey,continue,step1,DIR,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b
+"GOAL: press alt and tab together
 DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a:prefix
-"GOAL: whatts in D:\Kush\2nd Year\projects\IPD\temp
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b
+"GOAL: press alt and tab together now
 DONE: (nothing yet)
-NEXT:",file_explorer,list_directory,continue,step1,DIR_var,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a:typo
-"GOAL: whatts in D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",interaction,press_hotkey,continue,step1,DIR_var,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b:suffix
+"GOAL: press alt and tab together now
 DONE:
-  1. list_directory -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1a:typo
-"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b:suffix
+"GOAL: perss alt and tab together
 DONE: (nothing yet)
-NEXT:",file_explorer,get_all_file_names,continue,step1,DIR,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b
-"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+NEXT:",interaction,press_hotkey,continue,step1,DIR_var,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b:typo
+"GOAL: perss alt and tab together
+DONE:
+  1. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,one_key_vs_combo,neg:one_key_vs_combo#2,neg:one_key_vs_combo#2b:typo
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE: (nothing yet)
+NEXT:",file_explorer,open_folder,continue,step1,DIR,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE:
+  1. open_folder -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer?
+DONE: (nothing yet)
+NEXT:",file_explorer,open_folder,continue,step1,DIR_var,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a:question
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer?
+DONE:
+  1. open_folder -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a:question
+"GOAL: Pull up D:\Kush\2nd Year\projects\IPD\temp in explorer now
+DONE: (nothing yet)
+NEXT:",file_explorer,open_folder,continue,step1,DIR_var,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a:caps+suffix
+"GOAL: Pull up D:\Kush\2nd Year\projects\IPD\temp in explorer now
+DONE:
+  1. open_folder -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2a:caps+suffix
+"GOAL: read out the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer,get_all_file_names,continue,step1,DIR,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b
+"GOAL: read out the files in D:\Kush\2nd Year\projects\IPD\temp
 DONE:
   1. get_all_file_names -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b
-"GOAL: please just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b
+"GOAL: please read out the files in D:\Kush\2nd Year\projects\IPD\temp for me
 DONE: (nothing yet)
-NEXT:",file_explorer,get_all_file_names,continue,step1,DIR_var,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b:prefix
-"GOAL: please just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+NEXT:",file_explorer,get_all_file_names,continue,step1,DIR_var,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b:prefix+suffix
+"GOAL: please read out the files in D:\Kush\2nd Year\projects\IPD\temp for me
 DONE:
   1. get_all_file_names -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b:prefix
-"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b:prefix+suffix
+"GOAL: can you read out the files in D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
-NEXT:",file_explorer,get_all_file_names,continue,step1,DIR_var,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b:question
-"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please?
+NEXT:",file_explorer,get_all_file_names,continue,step1,DIR_var,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b:prefix+question
+"GOAL: can you read out the files in D:\Kush\2nd Year\projects\IPD\temp?
 DONE:
   1. get_all_file_names -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,all_vs_files_only,neg:all_vs_files_only#1,neg:all_vs_files_only#1b:question
-"GOAL: sort out D:\Kush\2nd Year\projects\IPD\temp
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,show_vs_read,neg:show_vs_read#2,neg:show_vs_read#2b:prefix+question
+"GOAL: move report.pdf to D:\Kush\archive
 DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,DIR,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a
-"GOAL: sort out D:\Kush\2nd Year\projects\IPD\temp
-DONE:
-  1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a
-"GOAL: srot out D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,DIR_var,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a:typo
-"GOAL: srot out D:\Kush\2nd Year\projects\IPD\temp
-DONE:
-  1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a:typo
-"GOAL: sotr out D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer,organize_files,continue,step1,DIR_var,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a:typo
-"GOAL: sotr out D:\Kush\2nd Year\projects\IPD\temp
-DONE:
-  1. organize_files -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2a:typo
-"GOAL: sort report.pdf into D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b
-"GOAL: sort report.pdf into D:\Kush\archive
+NEXT:",file_explorer,move_file,continue,step1,DIR,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a
+"GOAL: move report.pdf to D:\Kush\archive
 DONE:
   1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b
-"GOAL: sort report.pdf into D:\Kush\archive?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a
+"GOAL: could you move report.pdf to D:\Kush\archive
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR_var,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b:question
-"GOAL: sort report.pdf into D:\Kush\archive?
+NEXT:",file_explorer,move_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a:prefix
+"GOAL: could you move report.pdf to D:\Kush\archive
 DONE:
   1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b:question
-"GOAL: i need you to sort report.pdf into D:\Kush\archive?
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a:prefix
+"GOAL: moove report.pdf to D:\Kush\archive
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR_var,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b:prefix+question
-"GOAL: i need you to sort report.pdf into D:\Kush\archive?
+NEXT:",file_explorer,move_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a:typo
+"GOAL: moove report.pdf to D:\Kush\archive
 DONE:
   1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,bulk_vs_single,neg:bulk_vs_single#2,neg:bulk_vs_single#2b:prefix+question
-"GOAL: relocate report.pdf to D:\Kush\archive
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0a:typo
+"GOAL: copy report.pdf to D:\Kush\archive
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a
-"GOAL: relocate report.pdf to D:\Kush\archive
+NEXT:",file_explorer,copy_file,continue,step1,DIR,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b
+"GOAL: copy report.pdf to D:\Kush\archive
 DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a
-"GOAL: pls relocaet report.pdf to D:\Kush\archive
+  1. copy_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b
+"GOAL: Coopy report.pdf to D:\Kush\archive
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a:prefix+typo
-"GOAL: pls relocaet report.pdf to D:\Kush\archive
+NEXT:",file_explorer,copy_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b:caps+typo
+"GOAL: Coopy report.pdf to D:\Kush\archive
 DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a:prefix+typo
-"GOAL: reloccate report.pdf to D:\Kush\archive thanks
+  1. copy_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b:caps+typo
+"GOAL: copy report.pdf to D:\Kush\archive?
 DONE: (nothing yet)
-NEXT:",file_explorer,move_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a:suffix+typo
-"GOAL: reloccate report.pdf to D:\Kush\archive thanks
+NEXT:",file_explorer,copy_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b:question
+"GOAL: copy report.pdf to D:\Kush\archive?
 DONE:
-  1. move_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2a:suffix+typo
-"GOAL: rename report.pdf to report_final.pdf
+  1. copy_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#0,neg:move_copy_rename#0b:question
+"GOAL: what meetings do i have tomorrow
 DONE: (nothing yet)
-NEXT:",file_explorer,rename_file,continue,step1,DIR,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b
-"GOAL: rename report.pdf to report_final.pdf
+NEXT:",browser,get_upcoming_events,continue,step1,DIR,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a
+"GOAL: what meetings do i have tomorrow
 DONE:
-  1. rename_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b
-"GOAL: rename report.pdf to report_final.pdf now
+  1. get_upcoming_events -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a
+"GOAL: what meetings do i have tomorrow
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,get_upcoming_events,continue,recovery,REC,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a
+"GOAL: what meetings do i have tomorrow?
 DONE: (nothing yet)
-NEXT:",file_explorer,rename_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b:suffix
-"GOAL: rename report.pdf to report_final.pdf now
+NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:question
+"GOAL: what meetings do i have tomorrow?
 DONE:
-  1. rename_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b:suffix
-"GOAL: rename report.pdf to report_final.pdf please
+  1. get_upcoming_events -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:question
+"GOAL: what meetings do i have tomorrow?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,get_upcoming_events,continue,recovery,REC,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:question
+"GOAL: I want you to what meetings do i have tomorrow
 DONE: (nothing yet)
-NEXT:",file_explorer,rename_file,continue,step1,DIR_var,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b:suffix
-"GOAL: rename report.pdf to report_final.pdf please
+NEXT:",browser,get_upcoming_events,continue,step1,DIR_var,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:caps+prefix
+"GOAL: I want you to what meetings do i have tomorrow
 DONE:
-  1. rename_file -> OK
-NEXT:",goal_complete,goal_complete,stop,terminal,TERM,move_copy_rename,neg:move_copy_rename#2,neg:move_copy_rename#2b:suffix
+  1. get_upcoming_events -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:caps+prefix
+"GOAL: I want you to what meetings do i have tomorrow
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,get_upcoming_events,continue,recovery,REC,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1a:caps+prefix
+"GOAL: add a meeting tomorrow at 4pm
+DONE: (nothing yet)
+NEXT:",browser,create_event,continue,step1,DIR,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b
+"GOAL: add a meeting tomorrow at 4pm
+DONE:
+  1. create_event -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b
+"GOAL: add a meeting tomorrow at 4pm?
+DONE: (nothing yet)
+NEXT:",browser,create_event,continue,step1,DIR_var,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b:question
+"GOAL: add a meeting tomorrow at 4pm?
+DONE:
+  1. create_event -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b:question
+"GOAL: add a meeting tomorrow at 4pm now?
+DONE: (nothing yet)
+NEXT:",browser,create_event,continue,step1,DIR_var,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b:question+suffix
+"GOAL: add a meeting tomorrow at 4pm now?
+DONE:
+  1. create_event -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,read_vs_write,neg:read_vs_write#1,neg:read_vs_write#1b:question+suffix
+"GOAL: open notepad after that open https://github.com
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,MFT,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: open notepad after that open https://github.com
+DONE:
+  1. open_app -> OK
+NEXT:",browser,open_url,continue,step2,STEP,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: open notepad after that open https://github.com
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: open calculator after that open https://en.wikipedia.org
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,MFT,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: open calculator after that open https://en.wikipedia.org
+DONE:
+  1. open_app -> OK
+NEXT:",browser,open_url,continue,step2,STEP,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: open calculator after that open https://en.wikipedia.org
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch notepad, and then go to https://github.com
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,MFT,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch notepad, and then go to https://github.com
+DONE:
+  1. open_app -> OK
+NEXT:",browser,open_url,continue,step2,STEP,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch notepad, and then go to https://github.com
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch calculator, and then go to https://en.wikipedia.org
+DONE: (nothing yet)
+NEXT:",application,open_app,continue,step1,MFT,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch calculator, and then go to https://en.wikipedia.org
+DONE:
+  1. open_app -> OK
+NEXT:",browser,open_url,continue,step2,STEP,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: launch calculator, and then go to https://en.wikipedia.org
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_app>visit_site,compose:launch_app>visit_site
+"GOAL: add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp and move report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp and move report.pdf into D:\Kush\archive
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,move_file,continue,step2,STEP,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp and move report.pdf into D:\Kush\archive
+DONE:
+  1. create_folder -> OK
+  2. move_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts then shift report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts then shift report.pdf to D:\Kush\archive
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,move_file,continue,step2,STEP,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts then shift report.pdf to D:\Kush\archive
+DONE:
+  1. create_folder -> OK
+  2. move_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>move_one,compose:make_folder>move_one
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp and then relocate report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer,list_directory,continue,step1,MFT,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp and then relocate report.pdf into D:\Kush\archive
+DONE:
+  1. list_directory -> OK
+NEXT:",file_explorer,move_file,continue,step2,STEP,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp and then relocate report.pdf into D:\Kush\archive
+DONE:
+  1. list_directory -> OK
+  2. move_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp, then put report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer,list_directory,continue,step1,MFT,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp, then put report.pdf in D:\Kush\archive
+DONE:
+  1. list_directory -> OK
+NEXT:",file_explorer,move_file,continue,step2,STEP,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp, then put report.pdf in D:\Kush\archive
+DONE:
+  1. list_directory -> OK
+  2. move_file -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_folder>move_one,compose:list_folder>move_one
+"GOAL: web search best laptops under 50000 and ctrl shift escape
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: web search best laptops under 50000 and ctrl shift escape
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: web search best laptops under 50000 and ctrl shift escape
+DONE:
+  1. search_browser -> OK
+  2. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: what does the internet say about best laptops under 50000, once that is done hold ctrl and press v
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: what does the internet say about best laptops under 50000, once that is done hold ctrl and press v
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: what does the internet say about best laptops under 50000, once that is done hold ctrl and press v
+DONE:
+  1. search_browser -> OK
+  2. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>key_combo,compose:web_search>key_combo
+"GOAL: take a screenshot after that launch notepad through the terminal
+DONE: (nothing yet)
+NEXT:",interaction,take_screenshot,continue,step1,MFT,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: take a screenshot after that launch notepad through the terminal
+DONE:
+  1. take_screenshot -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: take a screenshot after that launch notepad through the terminal
+DONE:
+  1. take_screenshot -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: take a screenshot after that launch calculator through the terminal
+DONE: (nothing yet)
+NEXT:",interaction,take_screenshot,continue,step1,MFT,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: take a screenshot after that launch calculator through the terminal
+DONE:
+  1. take_screenshot -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: take a screenshot after that launch calculator through the terminal
+DONE:
+  1. take_screenshot -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open notepad using the command prompt
+DONE: (nothing yet)
+NEXT:",interaction,take_screenshot,continue,step1,MFT,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open notepad using the command prompt
+DONE:
+  1. take_screenshot -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open notepad using the command prompt
+DONE:
+  1. take_screenshot -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open calculator using the command prompt
+DONE: (nothing yet)
+NEXT:",interaction,take_screenshot,continue,step1,MFT,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open calculator using the command prompt
+DONE:
+  1. take_screenshot -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: grab a screenshot and then open calculator using the command prompt
+DONE:
+  1. take_screenshot -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:screenshot>launch_via_cmd,compose:screenshot>launch_via_cmd
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp after that get rid of report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer,list_directory,continue,step1,MFT,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp after that get rid of report.pdf
+DONE:
+  1. list_directory -> OK
+NEXT:",file_explorer,delete_item,continue,step2,STEP,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp after that get rid of report.pdf
+DONE:
+  1. list_directory -> OK
+  2. delete_item -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp after that bin report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer,list_directory,continue,step1,MFT,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp after that bin report.pdf
+DONE:
+  1. list_directory -> OK
+NEXT:",file_explorer,delete_item,continue,step2,STEP,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp after that bin report.pdf
+DONE:
+  1. list_directory -> OK
+  2. delete_item -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_folder>delete_one,compose:list_folder>delete_one
+"GOAL: show my next few meetings, followed by launch notepad through the terminal
+DONE: (nothing yet)
+NEXT:",browser,get_upcoming_events,continue,step1,MFT,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: show my next few meetings, followed by launch notepad through the terminal
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: show my next few meetings, followed by launch notepad through the terminal
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: show my next few meetings, followed by launch notepad through the terminal
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,get_upcoming_events,continue,recovery,REC,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: am i busy later, once that is done open notepad using the command prompt
+DONE: (nothing yet)
+NEXT:",browser,get_upcoming_events,continue,step1,MFT,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: am i busy later, once that is done open notepad using the command prompt
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: am i busy later, once that is done open notepad using the command prompt
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_events>launch_via_cmd,compose:list_events>launch_via_cmd
+"GOAL: pull up search results for best laptops under 50000 then start notepad from the command line
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: pull up search results for best laptops under 50000 then start notepad from the command line
+DONE:
+  1. search_browser -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: pull up search results for best laptops under 50000 then start notepad from the command line
+DONE:
+  1. search_browser -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: best laptops under 50000 on google, then run notepad via cmd
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: best laptops under 50000 on google, then run notepad via cmd
+DONE:
+  1. search_browser -> OK
+NEXT:",application,open_application_cmd,continue,step2,STEP,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: best laptops under 50000 on google, then run notepad via cmd
+DONE:
+  1. search_browser -> OK
+  2. open_application_cmd -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: best laptops under 50000 on google, then run notepad via cmd
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,search_browser,continue,recovery,REC,,ms:web_search>launch_via_cmd,compose:web_search>launch_via_cmd
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp then whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp then whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,list_directory,continue,step2,STEP,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp then whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+  2. list_directory -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp, followed by show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp, followed by show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,list_directory,continue,step2,STEP,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp, followed by show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+  2. list_directory -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>list_folder,compose:make_folder>list_folder
+"GOAL: look best laptops under 50000 up on the web, and then open notepad, and then open the context menu
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: look best laptops under 50000 up on the web, and then open notepad, and then open the context menu
+DONE:
+  1. search_browser -> OK
+NEXT:",application,open_app,continue,step2,STEP,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: look best laptops under 50000 up on the web, and then open notepad, and then open the context menu
+DONE:
+  1. search_browser -> OK
+  2. open_app -> OK
+NEXT:",interaction,right_click,continue,step3,STEP,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: look best laptops under 50000 up on the web, and then open notepad, and then open the context menu
+DONE:
+  1. search_browser -> OK
+  2. open_app -> OK
+  3. right_click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: find me results for best laptops under 50000 then launch notepad and secondary click
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: find me results for best laptops under 50000 then launch notepad and secondary click
+DONE:
+  1. search_browser -> OK
+NEXT:",application,open_app,continue,step2,STEP,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: find me results for best laptops under 50000 then launch notepad and secondary click
+DONE:
+  1. search_browser -> OK
+  2. open_app -> OK
+NEXT:",interaction,right_click,continue,step3,STEP,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: find me results for best laptops under 50000 then launch notepad and secondary click
+DONE:
+  1. search_browser -> OK
+  2. open_app -> OK
+  3. right_click -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>launch_app>ctx_click,compose:web_search>launch_app>ctx_click
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and delete report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and delete report.pdf
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,get_all_file_names,continue,step2,STEP,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and delete report.pdf
+DONE:
+  1. create_folder -> OK
+  2. get_all_file_names -> OK
+NEXT:",file_explorer,delete_item,continue,step3,STEP,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and delete report.pdf
+DONE:
+  1. create_folder -> OK
+  2. get_all_file_names -> OK
+  3. delete_item -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp and give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp after that remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer,create_folder,continue,step1,MFT,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp and give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp after that remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer,get_all_file_names,continue,step2,STEP,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp and give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp after that remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+  2. get_all_file_names -> OK
+NEXT:",file_explorer,delete_item,continue,step3,STEP,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp and give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp after that remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+  2. get_all_file_names -> OK
+  3. delete_item -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:make_folder>files_only>delete_one,compose:make_folder>files_only>delete_one
+"GOAL: any appointments today, then open notepad using the start menu after that the save shortcut
+DONE: (nothing yet)
+NEXT:",browser,get_upcoming_events,continue,step1,MFT,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: any appointments today, then open notepad using the start menu after that the save shortcut
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",application,open_application_gui,continue,step2,STEP,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: any appointments today, then open notepad using the start menu after that the save shortcut
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_gui -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: any appointments today, then open notepad using the start menu after that the save shortcut
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_gui -> OK
+  3. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: what is on my calendar this week, once that is done launch notepad by typing it in windows search, then press ctrl s
+DONE: (nothing yet)
+NEXT:",browser,get_upcoming_events,continue,step1,MFT,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: what is on my calendar this week, once that is done launch notepad by typing it in windows search, then press ctrl s
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",application,open_application_gui,continue,step2,STEP,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: what is on my calendar this week, once that is done launch notepad by typing it in windows search, then press ctrl s
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_gui -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: what is on my calendar this week, once that is done launch notepad by typing it in windows search, then press ctrl s
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_application_gui -> OK
+  3. press_hotkey -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: what is on my calendar this week, once that is done launch notepad by typing it in windows search, then press ctrl s
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser,get_upcoming_events,continue,recovery,REC,,ms:list_events>launch_via_menu>key_combo,compose:list_events>launch_via_menu>key_combo
+"GOAL: start notepad from the command line, once that is done hit ctrl c and press enter
+DONE: (nothing yet)
+NEXT:",application,open_application_cmd,continue,step1,MFT,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start notepad from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start notepad from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step3,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start notepad from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+  3. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start calculator from the command line, once that is done hit ctrl c and press enter
+DONE: (nothing yet)
+NEXT:",application,open_application_cmd,continue,step1,MFT,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start calculator from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start calculator from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step3,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: start calculator from the command line, once that is done hit ctrl c and press enter
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+  3. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run notepad via cmd then do alt tab then hit escape
+DONE: (nothing yet)
+NEXT:",application,open_application_cmd,continue,step1,MFT,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run notepad via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run notepad via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step3,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run notepad via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+  3. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run calculator via cmd then do alt tab then hit escape
+DONE: (nothing yet)
+NEXT:",application,open_application_cmd,continue,step1,MFT,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run calculator via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",interaction,press_hotkey,continue,step2,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run calculator via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step3,STEP,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: run calculator via cmd then do alt tab then hit escape
+DONE:
+  1. open_application_cmd -> OK
+  2. press_hotkey -> OK
+  3. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_cmd>key_combo>single_key,compose:launch_via_cmd>key_combo>single_key
+"GOAL: visit https://github.com then capture the screen then get notepad running, once that is done just hit space
+DONE: (nothing yet)
+NEXT:",browser,open_url,continue,step1,MFT,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: visit https://github.com then capture the screen then get notepad running, once that is done just hit space
+DONE:
+  1. open_url -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: visit https://github.com then capture the screen then get notepad running, once that is done just hit space
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: visit https://github.com then capture the screen then get notepad running, once that is done just hit space
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: visit https://github.com then capture the screen then get notepad running, once that is done just hit space
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: load https://github.com in the browser and then snap what is on screen and then bring up notepad then backspace once
+DONE: (nothing yet)
+NEXT:",browser,open_url,continue,step1,MFT,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: load https://github.com in the browser and then snap what is on screen and then bring up notepad then backspace once
+DONE:
+  1. open_url -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: load https://github.com in the browser and then snap what is on screen and then bring up notepad then backspace once
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: load https://github.com in the browser and then snap what is on screen and then bring up notepad then backspace once
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: load https://github.com in the browser and then snap what is on screen and then bring up notepad then backspace once
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:visit_site>screenshot>launch_app>single_key,compose:visit_site>screenshot>launch_app>single_key
+"GOAL: launch notepad by typing it in windows search after that enter hello world then ctrl shift escape and then hit escape
+DONE: (nothing yet)
+NEXT:",application,open_application_gui,continue,step1,MFT,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch notepad by typing it in windows search after that enter hello world then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+NEXT:",interaction,type_text,continue,step2,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch notepad by typing it in windows search after that enter hello world then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch notepad by typing it in windows search after that enter hello world then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch notepad by typing it in windows search after that enter hello world then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch calculator by typing it in windows search after that enter the meeting notes then ctrl shift escape and then hit escape
+DONE: (nothing yet)
+NEXT:",application,open_application_gui,continue,step1,MFT,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch calculator by typing it in windows search after that enter the meeting notes then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+NEXT:",interaction,type_text,continue,step2,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch calculator by typing it in windows search after that enter the meeting notes then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch calculator by typing it in windows search after that enter the meeting notes then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: launch calculator by typing it in windows search after that enter the meeting notes then ctrl shift escape and then hit escape
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open notepad then put hello world in and then hold ctrl and press v, and then tap the tab key
+DONE: (nothing yet)
+NEXT:",application,open_application_gui,continue,step1,MFT,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open notepad then put hello world in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+NEXT:",interaction,type_text,continue,step2,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open notepad then put hello world in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open notepad then put hello world in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open notepad then put hello world in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open calculator then put the meeting notes in and then hold ctrl and press v, and then tap the tab key
+DONE: (nothing yet)
+NEXT:",application,open_application_gui,continue,step1,MFT,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open calculator then put the meeting notes in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+NEXT:",interaction,type_text,continue,step2,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open calculator then put the meeting notes in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+NEXT:",interaction,press_hotkey,continue,step3,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open calculator then put the meeting notes in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",interaction,press_key,continue,step4,STEP,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: hit the windows key and open calculator then put the meeting notes in and then hold ctrl and press v, and then tap the tab key
+DONE:
+  1. open_application_gui -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+  4. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:launch_via_menu>type_something>key_combo>single_key,compose:launch_via_menu>type_something>key_combo>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction,type_text,continue,step4,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",interaction,press_key,continue,step5,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: web search best laptops under 50000 and then screenshot please, then i need notepad, followed by type hello world after that tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE: (nothing yet)
+NEXT:",browser,search_browser,continue,step1,MFT,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction,take_screenshot,continue,step2,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application,open_app,continue,step3,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction,type_text,continue,step4,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",interaction,press_key,continue,step5,STEP,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key
+"GOAL: what does the internet say about best laptops under 50000, once that is done get a picture of the display after that notepad please after that write hello world, and then press the printscreen key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_key -> OK
+NEXT:",goal_complete,goal_complete,stop,terminal,TERM,,ms:web_search>screenshot>launch_app>type_something>single_key,compose:web_search>screenshot>launch_app>type_something>single_key

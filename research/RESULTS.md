@@ -346,3 +346,120 @@ Re-ordered by what the evidence now supports:
 ```
 Writes `research/verify_local.txt` and `research/verify_local.json` (all 14 errors with
 confidences). Needs `models/laya-router-cat/` — git-ignored, 808 MB.
+
+---
+
+# Multi-step data: built, and it exposes a much bigger gap than 0.828 suggested
+
+`research/dataset/compose_multistep.py` composes multi-step goals from material that
+already existed — 33 intents, each with a tool anchor and 4–12 authored phrasings.
+
+## What the composition is allowed to do
+
+Chains are **walks over the 29 tool-to-tool transitions the owner actually authored**,
+mined from the 53 real multi-step goals in `gold_sequences.py` and `seeds.py`, closed
+under substitution within classes of interchangeable intents (the three `launch_*`
+intents, `move/copy/rename/delete`, and so on). 78 transitions after closure.
+
+Depth 2–3 is composed freely over that graph. **Depth 4+ re-phrases the owner's real
+sequences whole**, because coherence turned out not to be an edge-local property: a
+walk whose every single edge is authored still drifts across unrelated workflows once
+it gets long. Two discarded versions are worth recording, since both looked fine in
+code and only failed on reading the output:
+
+| version | sample output | why discarded |
+|---|---|---|
+| maximise transition coverage | *"wait until a new email arrives and copy `<FILE>` to `<DIR2>`"* | maximising coverage selects, by construction, the least natural chains |
+| 4 listing intents as one "interchangeable" class | *"list only the files in `<DIR>` then list the files in `<DIR>` then find `<FILE>`"* | search-by-name / enumerate / reveal-in-explorer / filenames-only are four different actions, not alternatives; treating them as one class closed the graph into a complete subgraph |
+| free walks at depth 4–5 | *"do i have anything scheduled tomorrow and open `<APP>`, once that is done push the down arrow and look `<QUERY>` up on the web"* | five real transitions, one incoherent instruction |
+
+Known residual defect: substituting within the hotkey class can pick a hotkey that
+does not fit the workflow (*"key in `<TEXT>` then press alt f4"*). The **label** is
+still correct (`press_hotkey` → interaction) and the sentence is still sayable, so it
+is documented rather than filtered.
+
+## The split now stratifies on depth
+
+`split_families` keys on `(first category, chain depth)`. Previously it keyed on
+category alone, which is how bench ended up with 11.3% state-conditioned rows against
+train's 18.4% — the headline was measured on an easier distribution than the one
+trained on, by luck rather than design.
+
+| split | rows | non-empty `DONE:` before | after |
+|---|---|---|---|
+| cat_train | 1,045 → 1,722 | 18.4% | **36.9%** |
+| cat_eval | 237 → 308 | 20.7% | **34.1%** |
+| cat_bench | 257 → 417 | **11.3%** | **36.5%** |
+
+Bench state-conditioned rows: **29 → 152**, comfortably past the project's own
+`MIN_CLASS_ROWS = 30` floor. Bench depth coverage is 99 / 30 / 21 / 2 at depths
+1 / 2 / 3 / 4 — depth 4 is still thin and should be read as indicative only.
+
+Zero family overlap, zero identical-text overlap, 520 families (was 400), no bench
+class below the 30-row floor.
+
+### New `STEP` CheckList type
+
+Any step row past the first is now tagged `STEP`, so the slice the thesis rests on is
+reportable on its own instead of being pooled into `MFT`. Train 496 / eval 85 /
+bench 115. The tag is deliberately **provenance-independent** — an earlier version
+conditioned it on `status == "composed"`, which left the owner's own 53 multi-step
+goals tagged `MFT`, understating the slice and overstating `MFT`. `MFT` now means what
+CheckList means by it: one capability, no state.
+
+---
+
+## The result that matters: 0.530, not 0.828
+
+The composed rows **did not exist when the checkpoint was trained**, so they are
+guaranteed unseen however the re-split moved families. That makes them a clean
+held-out measurement. (Scoring the old checkpoint on the *new* `cat_bench.csv` would
+not be — those families may have been in the old train split. Not reported.)
+
+Existing checkpoint, 300 composed `STEP` rows:
+
+| slice | accuracy | n |
+|---|---|---|
+| empty `DONE:` bench rows | 0.961 | 228 |
+| old state-conditioned slice | 0.828 | 29 |
+| **new composed `STEP` rows** | **0.530** | **300** |
+
+**The majority class in that sample is `interaction` at 153/300 = 0.510.** So 0.530 is
+within two points of simply always guessing the most common label. On
+state-conditioned continuations this checkpoint has **essentially no skill** — and the
+29-row slice, at 0.828, was far too small to show it.
+
+By depth: 0.556 (n=171) / 0.469 (n=81) / 0.488 (n=41) / 0.857 (n=7) at depths 1–4.
+
+The `application` collapse is back, exactly as in the pre-training baseline: it
+predicted `application` **138** times against a gold count of **68**, while predicting
+`interaction` 61 times against a gold count of 153. That is the goal-anchored,
+state-blind failure from Finding 2 reproduced at scale.
+
+Confidence separates almost nothing here either: mean 0.742 when right, 0.683 when
+wrong. Finding 1 holds on this slice too.
+
+### The honest caveat
+
+Composed goals are not only state-conditioned, they are also **longer and
+multi-clause** than anything in the checkpoint's training set, so some of the drop is
+distribution shift rather than state-blindness as such. Two things argue the state
+component is real and large: accuracy *falls* as depth increases (0.556 → 0.469), and
+the error is specifically over-prediction of the goal's first action. Either way the
+remedy is the same — train on this material — so the distinction changes the
+explanation, not the next step.
+
+## What this means for the headline
+
+**The 0.943 should not be reported on its own again.** It pools a slice where the
+model is near-perfect with one where it has no skill, and the under-tested slice was
+11% of bench. The honest report is three numbers: overall, empty-`DONE:`, and `STEP`.
+
+### Reproduce
+
+```bash
+./venv/Scripts/python.exe research/dataset/compose_multistep.py   # -> out/multistep.json
+./venv/Scripts/python.exe research/dataset/build_dataset.py       # -> out/*.csv
+```
+Both exit non-zero on any leakage, contradiction or unknown-tool condition, so a clean
+exit is itself a check.

@@ -28,6 +28,9 @@ status      "ok"        gold matches what the agent did
             "corrected" the agent did something wrong; gold differs
             "ambiguous" two defensible readings -> excluded from eval by default
             "seed"      hand-written in seeds.py; never run, so no observed sequence
+            "composed"  built by compose_multistep.py from authored phrasings over
+                        authored transitions; never run. Kept distinguishable from
+                        "seed" so a result can be reported with and without it.
 note        why, when it is not obvious
 
 REVIEW CHECKLIST for a human:
@@ -422,7 +425,8 @@ def validate(gold=None):
                 errors.append("%r: tool %r has no callable schema in this repo -- "
                               "port the tool or change the label" % (g[:50], t))
 
-        if e.get("status") not in ("ok", "corrected", "ambiguous", "seed"):
+        if e.get("status") not in ("ok", "corrected", "ambiguous", "seed",
+                                   "composed"):
             errors.append("%r: bad status %r" % (g[:50], e.get("status")))
 
         for idx, alts in (e.get("alternates") or {}).items():

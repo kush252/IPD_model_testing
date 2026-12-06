@@ -1,0 +1,388 @@
+# -*- coding: utf-8 -*-
+"""Compose multi-step goals from the single-tool paraphrase bank.
+
+WHY THIS EXISTS
+---------------
+The trained router scores 0.961 when `DONE:` is empty and 0.828 when it is not, and
+only 11.3% of bench rows carry any execution history (RESULTS.md, Finding 2). State
+conditioning is the project's thesis and it was the least-tested thing in the dataset.
+
+The cause was structural. `build_dataset.py` already emits one row per step with
+cumulative history -- but all 888 augmented entries are single-tool, so they can only
+ever produce empty-DONE rows. Every multi-step row in the dataset descended from 53
+hand-written goals.
+
+This composes new multi-step goals from material that already exists: 33 intents, each
+with a tool anchor and 4-12 authored phrasings.
+
+WHERE THE CHAINS COME FROM, AND WHY NOT FROM FREE COMPOSITION
+-------------------------------------------------------------
+The first version of this script enumerated all valid intent chains and selected them
+to maximise transition coverage. It produced sentences like
+
+    "wait until a new email arrives and copy <FILE> to <DIR2>"
+    "list only the files in <DIR>, not the folders then where is my mouse"
+
+which no user would ever say. Maximising coverage selects, by construction, the
+*least* natural chains -- and a router trained on arbitrary concatenations learns to
+route arbitrary concatenations. That version was discarded.
+
+Chains here are **walks over the transition graph the owner actually authored** -- the
+29 tool-to-tool transitions mined from the 53 real multi-step goals in
+`gold_sequences.py` and `seeds.py`. Those 53 goals are evidence of what a real desktop
+instruction looks like; the phrasings are what get varied, not the workflow shape.
+
+The authored set is closed under **within-class substitution**: where the owner wrote
+`open_app -> type_text`, `open_application_cmd -> type_text` is equally coherent,
+because the three launch intents are alternatives for the same action -- that is
+precisely what the `launch_method` minimal-pair axis asserts. Classes are listed in
+`INTERCHANGEABLE` below. Nothing outside those classes is invented.
+
+THE FAMILY / LEAKAGE RULE, STATED HONESTLY
+------------------------------------------
+A family is one intent chain, so every row of a composed goal -- all its step
+prefixes, its terminal row, and all its placeholder variants -- stays in one split.
+No composed sentence can appear in two splits.
+
+**Transitions do recur across splits, and that is a real limitation.** Only ~29
+coherent desktop transitions exist, so holding each one out would cap the dataset at
+29 families and leave most of them untrained. The held-out unit is therefore the goal
+family and its phrasings, not the transition.
+
+What that does and does not support:
+  * supported: "the router handles execution history it has not seen for this goal"
+  * NOT supported: "the router generalises to unseen tool transitions"
+The second claim needs a transition-level holdout, which `--holdout-transitions`
+builds as a separate small probe set rather than pretending the main split provides it.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import random
+import sys
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from paraphrase_bank import ANCHORS, BANK                             # noqa: E402
+from gold_sequences import GOLD, TOOL_CATEGORY                        # noqa: E402
+from seeds import SEEDS                                               # noqa: E402
+
+SEED = 20261206
+
+# Intents the owner treats as alternatives for the same action. Substituting within a
+# class preserves coherence; this is the same claim the launch_method axis makes.
+INTERCHANGEABLE = [
+    # Genuine alternatives for one action: substituting preserves coherence.
+    {"launch_app", "launch_via_cmd", "launch_via_menu"},    # the launch_method axis
+    {"move_one", "copy_one", "rename_one", "delete_one"},   # do-something-to-this-file
+    {"list_folder", "files_only"},                          # the all_vs_files_only axis
+    {"key_combo", "single_key"},
+    {"left_click", "dbl_click", "ctx_click"},
+    {"read_mail", "await_mail"},
+    {"send_mail", "make_event"},                            # alternative continuations
+]
+# NOT a class, though an earlier version had it as one: find_file / list_folder /
+# show_folder / files_only are four DIFFERENT actions (search by name, enumerate,
+# reveal in explorer, filenames only), not alternatives. Treating them as one class
+# closed the graph into a complete subgraph and produced chains like
+#   "list only the files in <DIR> then list the files in <DIR> then find <FILE> ..."
+# -- four listing operations in a row, which nobody says.
+
+# Never in one chain, with the reason.
+MUTEX = [
+    ({"web_search", "research_new"},
+     "search_vs_research is the trained model's weakest axis (0.500) and an unsettled "
+     "labelling convention; composite sentences would blur it further"),
+]
+
+# Beyond MUTEX: two intents from the SAME interchangeable class may not co-occur,
+# because they are alternatives and doing both in sequence is redundant -- with one
+# exception. If the owner actually authored that within-class transition it stays
+# legal, because a real instruction beats a general rule. That exception is what keeps
+#   press_hotkey -> press_key   ("press ctrl s, then press enter" -- save, confirm)
+#   search_files -> list_directory  ("what all is there inside the KUSH folder in D")
+# while still killing the synthetic near-synonym chains.
+
+# An intent that presupposes a focused window cannot OPEN a chain: "press ctrl s,
+# then press enter, then open <APP>" is not an instruction anyone gives. An earlier
+# version dropped this check and generated exactly that.
+NEEDS_WINDOW = {"type_something", "key_combo", "single_key", "left_click",
+                "dbl_click", "ctx_click"}
+NEEDS_PRIOR = {"research_read": {"research_new"}}
+
+
+def can_open(intent):
+    return intent not in NEEDS_WINDOW and intent not in NEEDS_PRIOR
+
+
+def prereq_ok(chain):
+    """Every NEEDS_PRIOR intent has its prerequisite earlier in the chain."""
+    for i, c in enumerate(chain):
+        need = NEEDS_PRIOR.get(c)
+        if need and not (need & set(chain[:i])):
+            return False
+    return True
+
+
+CONNECTORS = [" then ", ", then ", " and then ", ", and then ", " after that ",
+              ", followed by ", " and ", ", once that is done "]
+
+
+def tool_to_intent():
+    m = {}
+    for intent, seq in ANCHORS.items():
+        if len(seq) == 1:
+            m.setdefault(seq[0], intent)
+    return m
+
+
+def class_of(intent):
+    for c in INTERCHANGEABLE:
+        if intent in c:
+            return c
+    return {intent}
+
+
+def authored_transitions():
+    """The tool-level transitions the owner actually wrote, as intent pairs."""
+    t2i = tool_to_intent()
+    raw = Counter()
+    for e in list(GOLD) + list(SEEDS):
+        g = e["gold"]
+        for i in range(len(g) - 1):
+            raw[(g[i], g[i + 1])] += 1
+    pairs, skipped = set(), []
+    for (a, b), _ in raw.items():
+        ia, ib = t2i.get(a), t2i.get(b)
+        if ia and ib:
+            pairs.add((ia, ib))
+        else:
+            skipped.append((a, b))
+    return pairs, raw, skipped
+
+
+def close_under_substitution(pairs):
+    out = set()
+    for a, b in pairs:
+        for aa in class_of(a):
+            for bb in class_of(b):
+                if aa != bb:
+                    out.add((aa, bb))
+    return out
+
+
+def mutex_ok(chain, authored=frozenset()):
+    for group, _ in MUTEX:
+        if sum(1 for c in chain if c in group) > 1:
+            return False
+    for i in range(len(chain)):
+        for j in range(i + 1, len(chain)):
+            a, b = chain[i], chain[j]
+            if class_of(a) is not class_of(b) and class_of(a) != class_of(b):
+                continue
+            if len(class_of(a)) == 1:
+                continue
+            # same interchangeable class: legal only as an authored adjacent pair
+            if not (j == i + 1 and (a, b) in authored):
+                return False
+    return True
+
+
+def walks(edges, max_len, authored=frozenset()):
+    """Every walk of length 2..max_len over the transition graph, no repeated intent."""
+    nxt = defaultdict(set)
+    for a, b in edges:
+        nxt[a].add(b)
+    out = []
+
+    def rec(chain):
+        if len(chain) >= 2 and prereq_ok(chain):
+            out.append(tuple(chain))
+        if len(chain) == max_len:
+            return
+        for b in sorted(nxt[chain[-1]]):
+            if b in chain:
+                continue
+            cand = chain + [b]
+            if mutex_ok(cand, authored):
+                rec(cand)
+
+    for a in sorted(nxt):
+        if can_open(a):
+            rec([a])
+    return out
+
+
+def authored_sequences(min_len, authored_pairs):
+    """Intent chains taken WHOLE from the owner's real goals, length >= min_len.
+
+    Why depth is not synthesised: a walk whose every edge is authored can still drift
+    across unrelated workflows once it gets long. An earlier version produced
+
+      "do i have anything scheduled tomorrow and open <APP>, once that is done push
+       the down arrow and look <QUERY> up on the web, then open <URL>"
+
+    -- five real transitions, one incoherent instruction. Coherence is a property of
+    the whole walk, not of its edges, and the only reliable source of coherent deep
+    sequences is the 53 goals a person actually wrote. So depth 2-3 is composed freely
+    and depth 4+ re-phrases real sequences, closed under within-class substitution.
+    """
+    t2i = tool_to_intent()
+    out = set()
+    for e in list(GOLD) + list(SEEDS):
+        seq = e["gold"]
+        if len(seq) < min_len:
+            continue
+        chain = [t2i.get(t) for t in seq]
+        if any(c is None for c in chain):
+            continue
+        if len(set(chain)) != len(chain):
+            continue                       # repeats a tool; our no-repeat rule
+        # close under within-class substitution, position by position
+        opts = [sorted(class_of(c)) for c in chain]
+        def rec(i, acc):
+            if i == len(opts):
+                t = tuple(acc)
+                if len(set(t)) == len(t) and mutex_ok(t, authored_pairs)                         and can_open(t[0]) and prereq_ok(t):
+                    out.add(t)
+                return
+            for o in opts[i]:
+                rec(i + 1, acc + [o])
+        rec(0, [])
+    return sorted(out)
+
+
+def compose_goal(chain, rng, phrase_idx):
+    parts = []
+    for intent in chain:
+        opts = BANK[intent]
+        parts.append(opts[phrase_idx[intent] % len(opts)])
+        phrase_idx[intent] += 1
+    text = parts[0]
+    for p in parts[1:]:
+        text += rng.choice(CONNECTORS) + p
+    return text
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--per-family", type=int, default=2)
+    ap.add_argument("--max-len", type=int, default=5,
+                    help="longest chain (default 5, matching the authored goals)")
+    ap.add_argument("--max-families", type=int, default=160)
+    ap.add_argument("--holdout-transitions", default="",
+                    help="comma-separated intent pairs like 'launch_app>type_something' "
+                         "to EXCLUDE from the main set and emit as a probe file")
+    ap.add_argument("--out", default=os.path.join(HERE, "out", "multistep.json"))
+    args = ap.parse_args()
+
+    rng = random.Random(SEED)
+    authored, raw, skipped = authored_transitions()
+    print("authored tool transitions   : %d" % len(raw))
+    print("   as intent pairs          : %d" % len(authored))
+    if skipped:
+        print("   unmapped (multi-tool anchor): %s" % skipped[:4])
+    edges = close_under_substitution(authored)
+    print("after within-class closure  : %d transitions" % len(edges))
+
+    held = set()
+    for s in filter(None, (x.strip() for x in args.holdout_transitions.split(","))):
+        a, _, b = s.partition(">")
+        held.add((a, b))
+    if held:
+        missing = held - edges
+        if missing:
+            print("FATAL: holdout transitions not in the graph: %s" % sorted(missing))
+            return 1
+        edges = edges - held
+        print("held out for the probe set  : %s" % sorted(held))
+
+    # Depth 2-3: composed freely over the authored transition graph.
+    # Depth 4+:  taken whole from real authored sequences (see authored_sequences).
+    shallow = [c for c in walks(edges, 3, authored) if mutex_ok(c, authored)]
+    deep = [c for c in authored_sequences(4, authored) if len(c) <= args.max_len]
+    print("shallow chains (len 2-3) composed : %d" % len(shallow))
+    print("deep chains (len 4+) from authored sequences: %d" % len(deep))
+    chains = shallow + deep
+    rng.shuffle(chains)
+
+    # Match the LENGTH DISTRIBUTION of the owner's own authored multi-step goals
+    # rather than taking the longest N. An all-4-step set would be unrepresentative:
+    # real instructions are mostly two actions. Depth is still covered, because a
+    # single 4-chain already yields DONE depths 0,1,2,3 plus its terminal row.
+    want = Counter(len(e["gold"]) for e in list(GOLD) + list(SEEDS)
+                   if len(e["gold"]) > 1)
+    tot = float(sum(want.values()))
+    by_len = defaultdict(list)
+    for c in chains:
+        by_len[len(c)].append(c)
+    chains, shortfall = [], {}
+    for L in sorted(want):
+        if L > args.max_len:
+            continue
+        quota = int(round(args.max_families * want[L] / tot))
+        got = by_len[L][:quota]
+        chains.extend(got)
+        if len(got) < quota:
+            shortfall[L] = (len(got), quota)
+    print("authored length mix        : %s (target for the composed set)"
+          % dict(sorted(want.items())))
+    if shortfall:
+        print("   shortfall (graph has no more chains of that length): %s" % shortfall)
+
+    print("chains kept                 : %d   (by length: %s)"
+          % (len(chains), dict(sorted(Counter(len(c) for c in chains).items()))))
+
+    phrase_idx = Counter()
+    entries, seen = [], set()
+    for ch in chains:
+        fam = "ms:" + ">".join(ch)
+        gold = [ANCHORS[i][0] for i in ch]
+        for _ in range(args.per_family):
+            goal = compose_goal(ch, rng, phrase_idx)
+            if goal in seen:
+                continue
+            seen.add(goal)
+            entries.append({
+                "goal": goal,
+                "gold": gold,
+                "family": fam,
+                "status": "composed",
+                "origin": "compose:" + ">".join(ch),
+                "note": "multi-step composition over authored transitions; family is "
+                        "the chain so all step prefixes stay in one split",
+            })
+
+    rows = sum(len(e["gold"]) + 1 for e in entries)
+    ne = sum(len(e["gold"]) for e in entries)       # steps 2..n plus the terminal row
+    print("goals composed              : %d" % len(entries))
+    print("rows before placeholder expansion: %d, non-empty DONE %d (%.0f%%)"
+          % (rows, ne, 100.0 * ne / rows))
+    cats = Counter()
+    for e in entries:
+        for t in e["gold"]:
+            cats[TOOL_CATEGORY[t]] += 1
+    print("category mix of the steps   : %s" % dict(cats.most_common()))
+
+    outdir = os.path.dirname(args.out)
+    if not os.path.isdir(outdir):
+        os.makedirs(outdir)
+    with io.open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(entries, fh, indent=1, ensure_ascii=False, sort_keys=True)
+    print("\nwrote %s" % args.out)
+
+    print("\nsample composed goals (read these -- if any is not something a person "
+          "would say, the transition set is wrong):")
+    for e in entries[:10]:
+        print("   %s" % e["goal"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

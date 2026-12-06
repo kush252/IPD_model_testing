@@ -1,0 +1,2828 @@
+[
+ {
+  "family": "ms:launch_app>visit_site",
+  "goal": "open <APP> after that open <URL>",
+  "gold": [
+   "open_app",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>visit_site",
+  "goal": "launch <APP>, and then go to <URL>",
+  "gold": [
+   "open_app",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>left_click",
+  "goal": "open <APP> using the start menu, once that is done click",
+  "gold": [
+   "open_application_gui",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>left_click",
+  "goal": "launch <APP> by typing it in windows search then left click the mouse",
+  "gold": [
+   "open_application_gui",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>key_combo",
+  "goal": "start <APP> then press ctrl s",
+  "gold": [
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>key_combo",
+  "goal": "fire up <APP> and then hit ctrl c",
+  "gold": [
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>files_only",
+  "goal": "make a new folder called Reports in <DIR>, once that is done list only the files in <DIR>, not the folders",
+  "gold": [
+   "create_folder",
+   "get_all_file_names"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>files_only",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>files_only",
+  "goal": "create a directory named Archive inside <DIR> then give me just the filenames in <DIR>",
+  "gold": [
+   "create_folder",
+   "get_all_file_names"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>files_only",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only",
+  "goal": "find <FILE> on the d drive and then only the files in <DIR> please, skip directories",
+  "gold": [
+   "search_files",
+   "get_all_file_names"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only",
+  "goal": "where is <FILE>, followed by filenames in <DIR> without the subfolders",
+  "gold": [
+   "search_files",
+   "get_all_file_names"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>copy_one",
+  "goal": "list the files in <DIR> after that copy <FILE> to <DIR2>",
+  "gold": [
+   "list_directory",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>copy_one",
+  "goal": "what is inside <DIR> after that make a duplicate of <FILE> in <DIR2>",
+  "gold": [
+   "list_directory",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>single_key",
+  "goal": "hit the windows key and open <APP> and then press enter",
+  "gold": [
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>single_key",
+  "goal": "find <APP> through the start menu, then hit escape",
+  "gold": [
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>copy_one",
+  "goal": "list only the files in <DIR>, not the folders after that i want a second copy of <FILE> under <DIR2>",
+  "gold": [
+   "get_all_file_names",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>copy_one",
+  "goal": "give me just the filenames in <DIR>, followed by back up <FILE> to <DIR2>",
+  "gold": [
+   "get_all_file_names",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>ctx_click",
+  "goal": "use windows search to start <APP>, followed by right click",
+  "gold": [
+   "open_application_gui",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>ctx_click",
+  "goal": "open <APP> using the start menu, then right click to get the menu",
+  "gold": [
+   "open_application_gui",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu",
+  "goal": "what is on my calendar this week, then launch <APP> by typing it in windows search",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu",
+  "goal": "do i have anything scheduled tomorrow, followed by hit the windows key and open <APP>",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>delete_one",
+  "goal": "only the files in <DIR> please, skip directories, then delete <FILE>",
+  "gold": [
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>delete_one",
+  "goal": "filenames in <DIR> without the subfolders, then remove <FILE> from <DIR>",
+  "gold": [
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something",
+  "goal": "get <APP> running, then type <TEXT>",
+  "gold": [
+   "open_app",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something",
+  "goal": "bring up <APP> after that write <TEXT>",
+  "gold": [
+   "open_app",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>visit_site",
+  "goal": "start <APP> from the command line, and then take me to <URL>",
+  "gold": [
+   "open_application_cmd",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>visit_site",
+  "goal": "run <APP> via cmd, and then visit <URL>",
+  "gold": [
+   "open_application_cmd",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>single_key",
+  "goal": "i need <APP>, then tap the tab key",
+  "gold": [
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>single_key",
+  "goal": "<APP> please, followed by press the printscreen key",
+  "gold": [
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:read_mail>make_event",
+  "goal": "check my inbox after that add a meeting to my calendar tomorrow at 4pm",
+  "gold": [
+   "get_unread_emails",
+   "create_event"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:read_mail>make_event",
+  "status": "composed"
+ },
+ {
+  "family": "ms:read_mail>make_event",
+  "goal": "any new mail, followed by schedule a dentist appointment for friday morning",
+  "gold": [
+   "get_unread_emails",
+   "create_event"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:read_mail>make_event",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>move_one",
+  "goal": "add a folder called Invoices to <DIR> and move <FILE> into <DIR2>",
+  "gold": [
+   "create_folder",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>move_one",
+  "goal": "i need a new subfolder in <DIR> named Drafts then shift <FILE> to <DIR2>",
+  "gold": [
+   "create_folder",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot",
+  "goal": "load <URL> in the browser, then take a screenshot",
+  "gold": [
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot",
+  "goal": "navigate to <URL>, followed by grab a screenshot",
+  "gold": [
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>move_one",
+  "goal": "whats in <DIR> and then relocate <FILE> into <DIR2>",
+  "gold": [
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>move_one",
+  "goal": "show the contents of <DIR>, then put <FILE> in <DIR2>",
+  "gold": [
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>key_combo",
+  "goal": "find <APP> through the start menu then do alt tab",
+  "gold": [
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>key_combo",
+  "goal": "use windows search to start <APP>, then press alt f4",
+  "gold": [
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>single_key",
+  "goal": "launch <APP> through the terminal after that push the down arrow",
+  "gold": [
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>single_key",
+  "goal": "open <APP> using the command prompt, and then just hit space",
+  "gold": [
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot",
+  "goal": "search for <QUERY>, and then capture the screen",
+  "gold": [
+   "search_browser",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot",
+  "goal": "google <QUERY> after that snap what is on screen",
+  "gold": [
+   "search_browser",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>visit_site",
+  "goal": "open <APP> using the start menu, followed by <URL> please",
+  "gold": [
+   "open_application_gui",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>visit_site",
+  "goal": "launch <APP> by typing it in windows search, and then open <URL>",
+  "gold": [
+   "open_application_gui",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>rename_one",
+  "goal": "how many items are in <DIR>, and then rename <FILE> to <FILE2>",
+  "gold": [
+   "list_directory",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>rename_one",
+  "goal": "tell me what <DIR> contains then change the name of <FILE> to <FILE2>",
+  "gold": [
+   "list_directory",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_via_menu",
+  "goal": "look <QUERY> up on the web, and then hit the windows key and open <APP>",
+  "gold": [
+   "search_browser",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_via_menu",
+  "goal": "find me results for <QUERY>, followed by find <APP> through the start menu",
+  "gold": [
+   "search_browser",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>show_folder",
+  "goal": "locate <FILE> for me, followed by open the folder <DIR>",
+  "gold": [
+   "search_files",
+   "open_folder"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>show_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>show_folder",
+  "goal": "hunt down <FILE>, and then show me <DIR>",
+  "gold": [
+   "search_files",
+   "open_folder"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>show_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read",
+  "goal": "research <TOPIC> then read the research i saved about <TOPIC>",
+  "gold": [
+   "research_topic",
+   "read_research"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read",
+  "goal": "look into <TOPIC> and gather what you find and then show me more of what you stored on <TOPIC>",
+  "gold": [
+   "research_topic",
+   "read_research"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_menu",
+  "goal": "screenshot please then use windows search to start <APP>",
+  "gold": [
+   "take_screenshot",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_menu",
+  "goal": "get a picture of the display then open <APP> using the start menu",
+  "gold": [
+   "take_screenshot",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>type_something",
+  "goal": "launch <APP> by typing it in windows search, then enter <TEXT>",
+  "gold": [
+   "open_application_gui",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>type_something",
+  "goal": "hit the windows key and open <APP>, and then put <TEXT> in",
+  "gold": [
+   "open_application_gui",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>dbl_click",
+  "goal": "start <APP> from the command line, then double click",
+  "gold": [
+   "open_application_cmd",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>dbl_click",
+  "goal": "run <APP> via cmd and then click twice quickly",
+  "gold": [
+   "open_application_cmd",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>copy_one",
+  "goal": "set up a folder called Scans under <DIR> after that duplicate <FILE> into <DIR2>",
+  "gold": [
+   "create_folder",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>copy_one",
+  "goal": "new folder Backups in <DIR>, followed by copy <FILE> to <DIR2>",
+  "gold": [
+   "create_folder",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo",
+  "goal": "web search <QUERY> and ctrl shift escape",
+  "gold": [
+   "search_browser",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo",
+  "goal": "what does the internet say about <QUERY>, once that is done hold ctrl and press v",
+  "gold": [
+   "search_browser",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:read_mail>send_mail",
+  "goal": "read my latest emails, and then email my teammate that the build is fixed",
+  "gold": [
+   "get_unread_emails",
+   "send_email"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:read_mail>send_mail",
+  "status": "composed"
+ },
+ {
+  "family": "ms:read_mail>send_mail",
+  "goal": "do i have unread messages, then send a mail saying i will be late",
+  "gold": [
+   "get_unread_emails",
+   "send_email"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:read_mail>send_mail",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>dbl_click",
+  "goal": "find <APP> through the start menu and then open it with two quick clicks",
+  "gold": [
+   "open_application_gui",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>dbl_click",
+  "goal": "use windows search to start <APP>, then dbl click to launch it",
+  "gold": [
+   "open_application_gui",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:await_mail>send_mail",
+  "goal": "wait until a new email arrives and drop my partner a message about the report",
+  "gold": [
+   "wait_for_new_email",
+   "send_email"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:await_mail>send_mail",
+  "status": "composed"
+ },
+ {
+  "family": "ms:await_mail>send_mail",
+  "goal": "watch my inbox and tell me when something lands, and then shoot an email over to the professor",
+  "gold": [
+   "wait_for_new_email",
+   "send_email"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:await_mail>send_mail",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_cmd",
+  "goal": "take a screenshot after that launch <APP> through the terminal",
+  "gold": [
+   "take_screenshot",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_cmd",
+  "goal": "grab a screenshot and then open <APP> using the command prompt",
+  "gold": [
+   "take_screenshot",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>delete_one",
+  "goal": "contents of <DIR> after that get rid of <FILE>",
+  "gold": [
+   "list_directory",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_folder>delete_one",
+  "goal": "read out everything under <DIR> after that bin <FILE>",
+  "gold": [
+   "list_directory",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_folder>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>ctx_click",
+  "goal": "open <APP>, and then open the context menu",
+  "gold": [
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>ctx_click",
+  "goal": "launch <APP> and then secondary click",
+  "gold": [
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>move_one",
+  "goal": "do i have <FILE> anywhere after that take <FILE> out of here and into <DIR2>",
+  "gold": [
+   "search_files",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>move_one",
+  "goal": "track down any file called <FILE>, then <FILE> belongs in <DIR2>",
+  "gold": [
+   "search_files",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>list_folder",
+  "goal": "which folder is <FILE> in, followed by list the files in <DIR>",
+  "gold": [
+   "search_files",
+   "list_directory"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>list_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>list_folder",
+  "goal": "is <FILE> on this machine and then what is inside <DIR>",
+  "gold": [
+   "search_files",
+   "list_directory"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>list_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>copy_one",
+  "goal": "find <FILE> on the d drive and make a duplicate of <FILE> in <DIR2>",
+  "gold": [
+   "search_files",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>copy_one",
+  "goal": "where is <FILE>, and then i want a second copy of <FILE> under <DIR2>",
+  "gold": [
+   "search_files",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>delete_one",
+  "goal": "locate <FILE> for me then i dont need <FILE> any more",
+  "gold": [
+   "search_files",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>delete_one",
+  "goal": "hunt down <FILE>, and then delete <FILE>",
+  "gold": [
+   "search_files",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>move_one",
+  "goal": "list only the files in <DIR>, not the folders, once that is done move <FILE> into <DIR2>",
+  "gold": [
+   "get_all_file_names",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>move_one",
+  "goal": "give me just the filenames in <DIR> and then shift <FILE> to <DIR2>",
+  "gold": [
+   "get_all_file_names",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo",
+  "goal": "start <APP> from the command line, once that is done the save shortcut",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo",
+  "goal": "run <APP> via cmd and press ctrl s",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>delete_one",
+  "goal": "make a new folder called Reports in <DIR> after that remove <FILE> from <DIR>",
+  "gold": [
+   "create_folder",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>delete_one",
+  "goal": "create a directory named Archive inside <DIR> and get rid of <FILE>",
+  "gold": [
+   "create_folder",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd",
+  "goal": "show my next few meetings, followed by launch <APP> through the terminal",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd",
+  "goal": "am i busy later, once that is done open <APP> using the command prompt",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>rename_one",
+  "goal": "do i have <FILE> anywhere after that call <FILE> something else, <FILE2>",
+  "gold": [
+   "search_files",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>rename_one",
+  "goal": "track down any file called <FILE> then <FILE> should be named <FILE2> instead",
+  "gold": [
+   "search_files",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>rename_one",
+  "goal": "add a folder called Invoices to <DIR> then rename <FILE> to <FILE2>",
+  "gold": [
+   "create_folder",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>rename_one",
+  "goal": "i need a new subfolder in <DIR> named Drafts, followed by change the name of <FILE> to <FILE2>",
+  "gold": [
+   "create_folder",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>dbl_click",
+  "goal": "start <APP>, once that is done two clicks in a row",
+  "gold": [
+   "open_app",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>dbl_click",
+  "goal": "fire up <APP>, once that is done double tap the icon",
+  "gold": [
+   "open_app",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:show_folder>organise_folder",
+  "goal": "bring up <DIR> in explorer, then organise the files in <DIR>",
+  "gold": [
+   "open_folder",
+   "organize_files"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:show_folder>organise_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:show_folder>organise_folder",
+  "goal": "pull up <DIR>, and then tidy up <DIR>",
+  "gold": [
+   "open_folder",
+   "organize_files"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:show_folder>organise_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_via_cmd",
+  "goal": "pull up search results for <QUERY> then start <APP> from the command line",
+  "gold": [
+   "search_browser",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_via_cmd",
+  "goal": "<QUERY> on google, then run <APP> via cmd",
+  "gold": [
+   "search_browser",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>make_folder",
+  "goal": "which folder is <FILE> in, then set up a folder called Scans under <DIR>",
+  "gold": [
+   "search_files",
+   "create_folder"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>make_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>make_folder",
+  "goal": "is <FILE> on this machine, then new folder Backups in <DIR>",
+  "gold": [
+   "search_files",
+   "create_folder"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>make_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>type_something",
+  "goal": "launch <APP> through the terminal and key in <TEXT>",
+  "gold": [
+   "open_application_cmd",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>type_something",
+  "goal": "open <APP> using the command prompt, followed by spell out <TEXT>",
+  "gold": [
+   "open_application_cmd",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>single_key",
+  "goal": "search for <QUERY> then backspace once",
+  "gold": [
+   "search_browser",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>single_key",
+  "goal": "google <QUERY>, then press enter",
+  "gold": [
+   "search_browser",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app",
+  "goal": "look <QUERY> up on the web after that get <APP> running",
+  "gold": [
+   "search_browser",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app",
+  "goal": "find me results for <QUERY>, followed by bring up <APP>",
+  "gold": [
+   "search_browser",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>left_click",
+  "goal": "start <APP> from the command line, and then give it a click",
+  "gold": [
+   "open_application_cmd",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>left_click",
+  "goal": "run <APP> via cmd, then click there",
+  "gold": [
+   "open_application_cmd",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:await_mail>make_event",
+  "goal": "keep an eye out for new mail and book time on friday for the review",
+  "gold": [
+   "wait_for_new_email",
+   "create_event"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:await_mail>make_event",
+  "status": "composed"
+ },
+ {
+  "family": "ms:await_mail>make_event",
+  "goal": "hold until the next message comes in after that put the submission deadline in my calendar",
+  "gold": [
+   "wait_for_new_email",
+   "create_event"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:await_mail>make_event",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>left_click",
+  "goal": "i need <APP>, and then single click",
+  "gold": [
+   "open_app",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>left_click",
+  "goal": "<APP> please, once that is done click",
+  "gold": [
+   "open_app",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app",
+  "goal": "whats coming up after that open <APP>",
+  "gold": [
+   "get_upcoming_events",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app",
+  "goal": "read me my schedule, then launch <APP>",
+  "gold": [
+   "get_upcoming_events",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>ctx_click",
+  "goal": "launch <APP> through the terminal and right click",
+  "gold": [
+   "open_application_cmd",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>ctx_click",
+  "goal": "open <APP> using the command prompt, then right click to get the menu",
+  "gold": [
+   "open_application_cmd",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>visit_site",
+  "goal": "web search <QUERY>, then go to <URL>",
+  "gold": [
+   "search_browser",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>visit_site",
+  "goal": "what does the internet say about <QUERY>, then take me to <URL>",
+  "gold": [
+   "search_browser",
+   "open_url"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>visit_site",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder",
+  "goal": "make a new folder called Reports in <DIR> then whats in <DIR>",
+  "gold": [
+   "create_folder",
+   "list_directory"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder",
+  "goal": "create a directory named Archive inside <DIR>, followed by show the contents of <DIR>",
+  "gold": [
+   "create_folder",
+   "list_directory"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app",
+  "goal": "capture the screen after that start <APP>",
+  "gold": [
+   "take_screenshot",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app",
+  "goal": "snap what is on screen, then fire up <APP>",
+  "gold": [
+   "take_screenshot",
+   "open_app"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>rename_one",
+  "goal": "only the files in <DIR> please, skip directories then call <FILE> something else, <FILE2>",
+  "gold": [
+   "get_all_file_names",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:files_only>rename_one",
+  "goal": "filenames in <DIR> without the subfolders, followed by <FILE> should be named <FILE2> instead",
+  "gold": [
+   "get_all_file_names",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:files_only>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>rename_one",
+  "goal": "find <FILE> on the d drive and list only the files in <DIR>, not the folders, followed by rename <FILE> to <FILE2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>rename_one",
+  "goal": "where is <FILE>, then give me just the filenames in <DIR>, then change the name of <FILE> to <FILE2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>visit_site>screenshot",
+  "goal": "open <APP> using the start menu and then visit <URL>, then screenshot please",
+  "gold": [
+   "open_application_gui",
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>visit_site>screenshot",
+  "goal": "launch <APP> by typing it in windows search, followed by load <URL> in the browser, followed by get a picture of the display",
+  "gold": [
+   "open_application_gui",
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo>web_search",
+  "goal": "start <APP> from the command line, and then hit ctrl c, followed by pull up search results for <QUERY>",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo>web_search",
+  "goal": "run <APP> via cmd, and then do alt tab then <QUERY> on google",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_menu>key_combo",
+  "goal": "take a screenshot, then hit the windows key and open <APP>, followed by press alt f4",
+  "gold": [
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_menu>key_combo",
+  "goal": "grab a screenshot then find <APP> through the start menu and then ctrl shift escape",
+  "gold": [
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_cmd>left_click",
+  "goal": "capture the screen and then launch <APP> through the terminal, and then left click the mouse",
+  "gold": [
+   "take_screenshot",
+   "open_application_cmd",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_cmd>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_via_cmd>left_click",
+  "goal": "snap what is on screen, followed by open <APP> using the command prompt and then give it a click",
+  "gold": [
+   "take_screenshot",
+   "open_application_cmd",
+   "click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_via_cmd>left_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>delete_one",
+  "goal": "locate <FILE> for me, once that is done only the files in <DIR> please, skip directories, followed by bin <FILE>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>delete_one",
+  "goal": "hunt down <FILE>, followed by filenames in <DIR> without the subfolders, then i dont need <FILE> any more",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>list_folder>move_one",
+  "goal": "do i have <FILE> anywhere after that how many items are in <DIR> and then relocate <FILE> into <DIR2>",
+  "gold": [
+   "search_files",
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>list_folder>move_one",
+  "goal": "track down any file called <FILE>, then tell me what <DIR> contains, once that is done put <FILE> in <DIR2>",
+  "gold": [
+   "search_files",
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app>dbl_click",
+  "goal": "screenshot please, once that is done get <APP> running after that double click",
+  "gold": [
+   "take_screenshot",
+   "open_app",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app>dbl_click",
+  "goal": "get a picture of the display, and then bring up <APP> then click twice quickly",
+  "gold": [
+   "take_screenshot",
+   "open_app",
+   "double_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app>dbl_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder>move_one",
+  "goal": "add a folder called Invoices to <DIR>, and then contents of <DIR>, and then take <FILE> out of here and into <DIR2>",
+  "gold": [
+   "create_folder",
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder>move_one",
+  "goal": "i need a new subfolder in <DIR> named Drafts, once that is done read out everything under <DIR>, and then <FILE> belongs in <DIR2>",
+  "gold": [
+   "create_folder",
+   "list_directory",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app>key_combo",
+  "goal": "search for <QUERY>, once that is done i need <APP>, and then hold ctrl and press v",
+  "gold": [
+   "search_browser",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app>key_combo",
+  "goal": "google <QUERY>, and then <APP> please, once that is done the save shortcut",
+  "gold": [
+   "search_browser",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app>ctx_click",
+  "goal": "look <QUERY> up on the web, and then open <APP>, and then open the context menu",
+  "gold": [
+   "search_browser",
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>launch_app>ctx_click",
+  "goal": "find me results for <QUERY> then launch <APP> and secondary click",
+  "gold": [
+   "search_browser",
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>visit_site>screenshot",
+  "goal": "start <APP> and then navigate to <URL>, once that is done take a screenshot",
+  "gold": [
+   "open_app",
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>visit_site>screenshot",
+  "goal": "fire up <APP> after that <URL> please, and then grab a screenshot",
+  "gold": [
+   "open_app",
+   "open_url",
+   "take_screenshot"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>visit_site>screenshot",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>files_only>delete_one",
+  "goal": "set up a folder called Scans under <DIR> after that list only the files in <DIR>, not the folders and delete <FILE>",
+  "gold": [
+   "create_folder",
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>files_only>delete_one",
+  "goal": "new folder Backups in <DIR> and give me just the filenames in <DIR> after that remove <FILE> from <DIR>",
+  "gold": [
+   "create_folder",
+   "get_all_file_names",
+   "delete_item"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>files_only>delete_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu",
+  "goal": "open <URL> then capture the screen, once that is done use windows search to start <APP>",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu",
+  "goal": "go to <URL>, once that is done snap what is on screen and open <APP> using the start menu",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder>rename_one",
+  "goal": "make a new folder called Reports in <DIR> and then list the files in <DIR>, once that is done call <FILE> something else, <FILE2>",
+  "gold": [
+   "create_folder",
+   "list_directory",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:make_folder>list_folder>rename_one",
+  "goal": "create a directory named Archive inside <DIR> and what is inside <DIR>, once that is done <FILE> should be named <FILE2> instead",
+  "gold": [
+   "create_folder",
+   "list_directory",
+   "rename_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:make_folder>list_folder>rename_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something>single_key",
+  "goal": "get <APP> running and type <TEXT>, once that is done hit escape",
+  "gold": [
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something>single_key",
+  "goal": "bring up <APP> after that write <TEXT> and tap the tab key",
+  "gold": [
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>move_one",
+  "goal": "which folder is <FILE> in, once that is done only the files in <DIR> please, skip directories and move <FILE> into <DIR2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>move_one",
+  "goal": "is <FILE> on this machine, and then filenames in <DIR> without the subfolders and then shift <FILE> to <DIR2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "move_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>move_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>single_key>web_search",
+  "goal": "i need <APP>, and then press the printscreen key after that web search <QUERY>",
+  "gold": [
+   "open_app",
+   "press_key",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>single_key>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>single_key>web_search",
+  "goal": "<APP> please after that push the down arrow and what does the internet say about <QUERY>",
+  "gold": [
+   "open_app",
+   "press_key",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>single_key>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_menu",
+  "goal": "read up on <TOPIC> and then go back over the saved notes on <TOPIC>, followed by launch <APP> by typing it in windows search",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_menu",
+  "goal": "find out about <TOPIC> and open up the stored material about <TOPIC> and hit the windows key and open <APP>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo>launch_via_cmd",
+  "goal": "pull up search results for <QUERY> and then press ctrl s, then start <APP> from the command line",
+  "gold": [
+   "search_browser",
+   "press_hotkey",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo>launch_via_cmd",
+  "goal": "<QUERY> on google and hit ctrl c, once that is done run <APP> via cmd",
+  "gold": [
+   "search_browser",
+   "press_hotkey",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>single_key>launch_via_cmd",
+  "goal": "search for <QUERY> after that just hit space, and then launch <APP> through the terminal",
+  "gold": [
+   "search_browser",
+   "press_key",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>single_key>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>single_key>launch_via_cmd",
+  "goal": "google <QUERY> after that backspace once, once that is done open <APP> using the command prompt",
+  "gold": [
+   "search_browser",
+   "press_key",
+   "open_application_cmd"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>single_key>launch_via_cmd",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>key_combo>web_search",
+  "goal": "open <APP> after that do alt tab then look <QUERY> up on the web",
+  "gold": [
+   "open_app",
+   "press_hotkey",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>key_combo>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>key_combo>web_search",
+  "goal": "launch <APP>, once that is done press alt f4, once that is done find me results for <QUERY>",
+  "gold": [
+   "open_app",
+   "press_hotkey",
+   "search_browser"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>key_combo>web_search",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo>launch_via_menu",
+  "goal": "web search <QUERY> after that ctrl shift escape then find <APP> through the start menu",
+  "gold": [
+   "search_browser",
+   "press_hotkey",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>key_combo>launch_via_menu",
+  "goal": "what does the internet say about <QUERY>, once that is done hold ctrl and press v and then use windows search to start <APP>",
+  "gold": [
+   "search_browser",
+   "press_hotkey",
+   "open_application_gui"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>key_combo>launch_via_menu",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>copy_one",
+  "goal": "find <FILE> on the d drive, and then list only the files in <DIR>, not the folders, and then back up <FILE> to <DIR2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:find_file>files_only>copy_one",
+  "goal": "where is <FILE>, followed by give me just the filenames in <DIR> then duplicate <FILE> into <DIR2>",
+  "gold": [
+   "search_files",
+   "get_all_file_names",
+   "copy_file"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:find_file>files_only>copy_one",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app>ctx_click",
+  "goal": "screenshot please, and then start <APP>, and then right click",
+  "gold": [
+   "take_screenshot",
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:screenshot>launch_app>ctx_click",
+  "goal": "get a picture of the display and then fire up <APP>, and then right click to get the menu",
+  "gold": [
+   "take_screenshot",
+   "open_app",
+   "right_click"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:screenshot>launch_app>ctx_click",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>key_combo",
+  "goal": "any appointments today, then open <APP> using the start menu after that the save shortcut",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>key_combo",
+  "goal": "what is on my calendar this week, once that is done launch <APP> by typing it in windows search, then press ctrl s",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo>single_key",
+  "goal": "start <APP> from the command line, once that is done hit ctrl c and press enter",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>key_combo>single_key",
+  "goal": "run <APP> via cmd then do alt tab then hit escape",
+  "gold": [
+   "open_application_cmd",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_cmd>type_something",
+  "goal": "dig into <TOPIC> and then recall what you already gathered about <TOPIC> after that launch <APP> through the terminal, once that is done enter <TEXT>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_cmd",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_cmd>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_cmd>type_something",
+  "goal": "gather information on <TOPIC> then read the research i saved about <TOPIC>, followed by open <APP> using the command prompt and put <TEXT> in",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_cmd",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_cmd>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_cmd>single_key",
+  "goal": "take me to <URL> after that take a screenshot, once that is done start <APP> from the command line, followed by tap the tab key",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_cmd>single_key",
+  "goal": "visit <URL>, then grab a screenshot and then run <APP> via cmd and press the printscreen key",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app>type_something>key_combo",
+  "goal": "do i have anything scheduled tomorrow and get <APP> running and key in <TEXT> then press alt f4",
+  "gold": [
+   "get_upcoming_events",
+   "open_app",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app>type_something>key_combo",
+  "goal": "show my next few meetings, and then bring up <APP>, then spell out <TEXT>, then ctrl shift escape",
+  "gold": [
+   "get_upcoming_events",
+   "open_app",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>type_something>key_combo>single_key",
+  "goal": "launch <APP> through the terminal and then type <TEXT> and hold ctrl and press v, once that is done push the down arrow",
+  "gold": [
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_cmd>type_something>key_combo>single_key",
+  "goal": "open <APP> using the command prompt and then write <TEXT> and the save shortcut, once that is done just hit space",
+  "gold": [
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_cmd>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>key_combo",
+  "goal": "pull up search results for <QUERY> and then capture the screen after that start <APP> from the command line, followed by press ctrl s",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>key_combo",
+  "goal": "<QUERY> on google then snap what is on screen, once that is done run <APP> via cmd after that hit ctrl c",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_cmd>key_combo",
+  "goal": "load <URL> in the browser, and then screenshot please, followed by launch <APP> through the terminal and then do alt tab",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_cmd>key_combo",
+  "goal": "navigate to <URL> after that get a picture of the display, followed by open <APP> using the command prompt and press alt f4",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_cmd>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd>type_something>key_combo",
+  "goal": "am i busy later after that start <APP> from the command line and enter <TEXT> and then ctrl shift escape",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd>type_something>key_combo",
+  "goal": "whats coming up, once that is done run <APP> via cmd then put <TEXT> in, followed by hold ctrl and press v",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>key_combo",
+  "goal": "search for <QUERY> and take a screenshot after that hit the windows key and open <APP> and the save shortcut",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>key_combo",
+  "goal": "google <QUERY>, and then grab a screenshot then find <APP> through the start menu and press ctrl s",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_menu>type_something",
+  "goal": "i need background on <TOPIC>, once that is done show me more of what you stored on <TOPIC>, once that is done use windows search to start <APP> then key in <TEXT>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_gui",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_menu>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_via_menu>type_something",
+  "goal": "study <TOPIC> and keep the notes then go back over the saved notes on <TOPIC> then open <APP> using the start menu and spell out <TEXT>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_application_gui",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_via_menu>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>single_key",
+  "goal": "look <QUERY> up on the web and then capture the screen after that i need <APP> then backspace once",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>single_key",
+  "goal": "find me results for <QUERY> and then snap what is on screen, followed by <APP> please then press enter",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something>key_combo>single_key",
+  "goal": "open <APP>, then type <TEXT> then hit ctrl c after that hit escape",
+  "gold": [
+   "open_app",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_app>type_something>key_combo>single_key",
+  "goal": "launch <APP> after that write <TEXT>, and then do alt tab and then tap the tab key",
+  "gold": [
+   "open_app",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_app>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_app>key_combo",
+  "goal": "<URL> please, followed by screenshot please and then start <APP> after that press alt f4",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_app>key_combo",
+  "goal": "open <URL>, then get a picture of the display and fire up <APP> then ctrl shift escape",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu>single_key",
+  "goal": "go to <URL> after that take a screenshot after that launch <APP> by typing it in windows search and press the printscreen key",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu>single_key",
+  "goal": "take me to <URL> then grab a screenshot, followed by hit the windows key and open <APP> and then push the down arrow",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_app>single_key",
+  "goal": "visit <URL> then capture the screen then get <APP> running, once that is done just hit space",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_app>single_key",
+  "goal": "load <URL> in the browser and then snap what is on screen and then bring up <APP> then backspace once",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_app",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_app>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>type_something>key_combo",
+  "goal": "read me my schedule then find <APP> through the start menu, followed by enter <TEXT>, then hold ctrl and press v",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>type_something>key_combo",
+  "goal": "any appointments today, followed by use windows search to start <APP>, followed by put <TEXT> in, once that is done the save shortcut",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>single_key",
+  "goal": "web search <QUERY> then screenshot please, and then launch <APP> through the terminal and then press enter",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>single_key",
+  "goal": "what does the internet say about <QUERY>, followed by get a picture of the display, then open <APP> using the command prompt, followed by hit escape",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>single_key",
+  "goal": "pull up search results for <QUERY>, followed by take a screenshot and then open <APP> using the start menu and then tap the tab key",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>single_key",
+  "goal": "<QUERY> on google and then grab a screenshot after that launch <APP> by typing it in windows search then press the printscreen key",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu>key_combo",
+  "goal": "navigate to <URL>, once that is done capture the screen, then hit the windows key and open <APP>, then press ctrl s",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:visit_site>screenshot>launch_via_menu>key_combo",
+  "goal": "<URL> please, then snap what is on screen, and then find <APP> through the start menu then hit ctrl c",
+  "gold": [
+   "open_url",
+   "take_screenshot",
+   "open_application_gui",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:visit_site>screenshot>launch_via_menu>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>type_something>single_key",
+  "goal": "what is on my calendar this week, and then use windows search to start <APP>, and then key in <TEXT>, and then push the down arrow",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_menu>type_something>single_key",
+  "goal": "do i have anything scheduled tomorrow, once that is done open <APP> using the start menu and then spell out <TEXT>, and then just hit space",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_gui",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_menu>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>key_combo",
+  "goal": "search for <QUERY> after that screenshot please, followed by i need <APP> and do alt tab",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>key_combo",
+  "goal": "google <QUERY>, and then get a picture of the display and then <APP> please and press alt f4",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd>type_something>single_key",
+  "goal": "show my next few meetings, then start <APP> from the command line, once that is done type <TEXT>, then backspace once",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_via_cmd>type_something>single_key",
+  "goal": "am i busy later, followed by run <APP> via cmd, once that is done write <TEXT> and then press enter",
+  "gold": [
+   "get_upcoming_events",
+   "open_application_cmd",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_via_cmd>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>type_something>key_combo>single_key",
+  "goal": "launch <APP> by typing it in windows search after that enter <TEXT> then ctrl shift escape and then hit escape",
+  "gold": [
+   "open_application_gui",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:launch_via_menu>type_something>key_combo>single_key",
+  "goal": "hit the windows key and open <APP> then put <TEXT> in and then hold ctrl and press v, and then tap the tab key",
+  "gold": [
+   "open_application_gui",
+   "type_text",
+   "press_hotkey",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:launch_via_menu>type_something>key_combo>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app>type_something>single_key",
+  "goal": "whats coming up, once that is done open <APP>, then key in <TEXT>, then press the printscreen key",
+  "gold": [
+   "get_upcoming_events",
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:list_events>launch_app>type_something>single_key",
+  "goal": "read me my schedule and then launch <APP> and spell out <TEXT> and push the down arrow",
+  "gold": [
+   "get_upcoming_events",
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:list_events>launch_app>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_app>type_something",
+  "goal": "collect material about <TOPIC> after that open up the stored material about <TOPIC>, once that is done start <APP>, then type <TEXT>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_app",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_app>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:research_new>research_read>launch_app>type_something",
+  "goal": "research <TOPIC> and recall what you already gathered about <TOPIC> after that fire up <APP> then write <TEXT>",
+  "gold": [
+   "research_topic",
+   "read_research",
+   "open_app",
+   "type_text"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:research_new>research_read>launch_app>type_something",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>type_something>key_combo",
+  "goal": "look <QUERY> up on the web, and then take a screenshot and then launch <APP> through the terminal, then enter <TEXT> and the save shortcut",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>type_something>key_combo",
+  "goal": "find me results for <QUERY>, once that is done grab a screenshot after that open <APP> using the command prompt and then put <TEXT> in, once that is done press ctrl s",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>type_something>key_combo",
+  "goal": "web search <QUERY>, and then capture the screen, then get <APP> running and key in <TEXT>, and then hit ctrl c",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>type_something>key_combo",
+  "goal": "what does the internet say about <QUERY>, and then snap what is on screen then bring up <APP>, once that is done spell out <TEXT>, and then do alt tab",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>type_something>single_key",
+  "goal": "pull up search results for <QUERY>, then screenshot please, then find <APP> through the start menu and then type <TEXT>, then just hit space",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>type_something>single_key",
+  "goal": "<QUERY> on google then get a picture of the display after that use windows search to start <APP>, then write <TEXT> after that backspace once",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>type_something>key_combo",
+  "goal": "search for <QUERY> and take a screenshot, and then open <APP> using the start menu, then enter <TEXT>, followed by press alt f4",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_menu>type_something>key_combo",
+  "goal": "google <QUERY> then grab a screenshot, once that is done launch <APP> by typing it in windows search, and then put <TEXT> in, once that is done ctrl shift escape",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_gui",
+   "type_text",
+   "press_hotkey"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_menu>type_something>key_combo",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>type_something>single_key",
+  "goal": "look <QUERY> up on the web, then capture the screen, then start <APP> from the command line, then key in <TEXT>, then press enter",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_via_cmd>type_something>single_key",
+  "goal": "find me results for <QUERY> and snap what is on screen after that run <APP> via cmd, and then spell out <TEXT>, and then hit escape",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_application_cmd",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_via_cmd>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>type_something>single_key",
+  "goal": "web search <QUERY> and then screenshot please, then i need <APP>, followed by type <TEXT> after that tap the tab key",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>type_something>single_key",
+  "status": "composed"
+ },
+ {
+  "family": "ms:web_search>screenshot>launch_app>type_something>single_key",
+  "goal": "what does the internet say about <QUERY>, once that is done get a picture of the display after that <APP> please after that write <TEXT>, and then press the printscreen key",
+  "gold": [
+   "search_browser",
+   "take_screenshot",
+   "open_app",
+   "type_text",
+   "press_key"
+  ],
+  "note": "multi-step composition over authored transitions; family is the chain so all step prefixes stay in one split",
+  "origin": "compose:web_search>screenshot>launch_app>type_something>single_key",
+  "status": "composed"
+ }
+]
