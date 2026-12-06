@@ -115,10 +115,50 @@ re-fitted on the **held-out** bench, not the 104-item in-sample slice that produ
 
 ---
 
-## Artifact
+## Artifact: the 2026-12-06 02:11 checkpoint no longer exists
 
-`/kaggle/working/laya-router-cat` — 1.6 GB (encoder was not frozen, so the full
-checkpoint differs from base and all of it is needed). Zipped to 1.5 GB in-session.
-The notebook run was **interactive, not committed**, so `kaggle kernels output`
-returns 404 — Kaggle only retains downloadable output for a "Save & Run All"
-version. See KAGGLE_TRAINING.md Step 4 for retrieval.
+Verified, not assumed. Checked all four places it could be:
+
+- `kaggle datasets list --mine` — only `laya-router-data` (42 KB of input CSVs)
+- `kaggle kernels output kushhhhhh16/laya-fine-tuning` — **404**
+- no local copy, no `models/` directory
+- `kaggle models list --owner kushhhhhh16` — not registered there either
+
+The run was **interactive, not committed**. Kaggle retains a retrievable
+`/kaggle/working` only for a "Save & Run All" version, so the 1.6 GB checkpoint
+lived solely in a session that has since timed out. The failing browser download
+was never going to work; there was nothing on the other end of it.
+
+**So the scores above are the run's own printed output, read back out of the
+notebook's embedded cell outputs. They have not been independently reproduced, and
+no weight from that run was ever downloaded or inspected.** `rlcd` samples during
+training (`rl_samples=4`, sigma 0.4 → 0.1), so a re-run lands close but not
+bit-identical.
+
+### The fix, and the rerun
+
+`research/kaggle/laya-router-train-v2.ipynb` (pushed as
+`kushhhhhh16/laya-router-train-v2`, private) is the same recipe as a **committed**
+run, so its output survives. Changes from the interactive version:
+
+- Cell 6 no longer zips. On a committed run the zip is a second 1.5 GB copy inside
+  `/kaggle/working`, and `kernels output` would download both it and the directory.
+- Cell 7 added (`research/kaggle_cell7_followup.py`): per-axis minimal-pair
+  accuracy, a threshold sweep on held-out bench with the coverage cost at each
+  point, every error row printed with its `test_type`, and a `kagglehub`
+  publish of the checkpoint as a **private** Dataset so it downloads over the CLI.
+
+Retrieval once it completes:
+
+```bash
+./venv/Scripts/kaggle.exe datasets download kushhhhhh16/laya-router-cat -p models/ --unzip
+# or, equivalently, from the committed run itself:
+./venv/Scripts/kaggle.exe kernels output kushhhhhh16/laya-router-train-v2 -p models/
+```
+
+### Note for anyone reproducing this
+
+The Kaggle CLI at 2.2.5 **no longer reads `~/.kaggle/kaggle.json`.** The token goes
+in `~/.kaggle/access_token` as bare text, or `KAGGLE_API_TOKEN`, or use
+`kaggle auth login` (OAuth). A valid token in `kaggle.json` fails with
+"Authentication required to call the Kaggle API." and nothing points at the cause.

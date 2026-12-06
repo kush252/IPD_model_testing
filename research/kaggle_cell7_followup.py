@@ -137,30 +137,28 @@ print("\nwrote /kaggle/working/preds_bench_trained.csv and followup.json")
 # ---------------------------------------------------------------------------
 import shutil, os, kagglehub
 
-STAGE = "/kaggle/working/upload_laya_router_cat"
-if os.path.isdir(STAGE):
-    shutil.rmtree(STAGE)
-shutil.copytree(OUT, os.path.join(STAGE, "laya-router-cat"))
-shutil.copy("/kaggle/working/preds_bench_trained.csv", STAGE)
-shutil.copy("/kaggle/working/followup.json", STAGE)
+# Upload OUT itself. An earlier version of this cell copytree'd it to a staging dir
+# first, which meant 1.6 GB of model sitting in /kaggle/working twice for no reason.
+# Put the two small eval artifacts inside the checkpoint dir instead -- they belong
+# with it anyway, since they are the evidence for what it scores.
+for f in ("preds_bench_trained.csv", "followup.json"):
+    shutil.copy(os.path.join("/kaggle/working", f), OUT)
 
-# Remove the 1.5 GB zip from /kaggle/working if it is still there -- it would be
-# uploaded a second time as a duplicate of what is already staged.
+# If a previous interactive run left the zip behind, it is dead weight in the output.
 if os.path.exists("/kaggle/working/laya-router-cat.zip"):
     os.remove("/kaggle/working/laya-router-cat.zip")
-    print("removed the redundant .zip")
+    print("removed the stale .zip")
 
-print("staged %.1f GB" % (sum(
-    os.path.getsize(os.path.join(dp, f))
-    for dp, _, fs in os.walk(STAGE) for f in fs) / 1e9))
+size = sum(os.path.getsize(os.path.join(dp, f))
+           for dp, _, fs in os.walk(OUT) for f in fs)
+print("uploading %.2f GB from %s" % (size / 1e9, OUT))
 
 kagglehub.dataset_upload(
     "kushhhhhh16/laya-router-cat",
-    STAGE,
-    version_notes="5-class state-conditioned router head. bench macro-F1 0.943 "
-                  "(baseline 0.380), acc 0.946, 242/257 clear 0.72. "
-                  "laya 0.4.6, 4 epochs, rlcd.",
+    OUT,
+    version_notes="5-class state-conditioned router head. laya 0.4.6, 4 epochs, "
+                  "rlcd, 941 train rows. See followup.json for held-out scores.",
 )
-print("\nuploaded. now on your laptop, with no browser involved:")
+print("\nuploaded. then, on the laptop, no browser involved:")
 print("  ./venv/Scripts/kaggle.exe datasets download "
       "kushhhhhh16/laya-router-cat -p models/ --unzip")
