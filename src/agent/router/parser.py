@@ -13,6 +13,18 @@ class ParsedRequest(TypedDict):
     likely_category: str  # Hint: 'browser', 'application', 'interaction', or 'unknown'
 
 # Action verb prefixes to strip from requests
+# Research patterns: the agent must READ the information, not just display it.
+# Checked before SEARCH_PATTERNS, which only open a browser tab.
+RESEARCH_PATTERNS = [
+    r"^(please\s+)?(can you\s+)?research\s+(on\s+|about\s+)?",
+    r"^(please\s+)?(can you\s+)?read up on\s+",
+    r"^(please\s+)?(can you\s+)?find out (about|more about)\s+",
+    r"^(please\s+)?(can you\s+)?gather (information|info)\s+(on|about)\s+",
+    r"^(please\s+)?(can you\s+)?find the latest\s+",
+    r"^(please\s+)?(can you\s+)?summari[sz]e\s+",
+    r"^(please\s+)?(can you\s+)?(prepare|write|make)\s+(a\s+)?(detailed\s+)?(report|summary|briefing)\s+(on|about)\s+",
+]
+
 OPEN_PATTERNS = [
     r"^(please\s+)?(can you\s+)?open\s+",
     r"^(please\s+)?(can you\s+)?launch\s+",
@@ -88,6 +100,16 @@ def parse_request(raw: str) -> ParsedRequest:
             likely_category="interaction"
         )
     
+    # --- Try to detect RESEARCH (must be read, not merely displayed) ---
+    stripped = _strip_verbs(text, RESEARCH_PATTERNS)
+    if stripped:
+        return ParsedRequest(
+            raw=raw,
+            cleaned=f"research {stripped}",
+            target=stripped,
+            likely_category="research"
+        )
+
     # --- Try to detect SEARCH ---
     stripped = _strip_verbs(text, SEARCH_PATTERNS)
     if stripped:

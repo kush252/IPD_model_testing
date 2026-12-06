@@ -1,0 +1,282 @@
+{
+ "arms": {
+  "request": {
+   "accuracy": 0.3696,
+   "accuracy_by_test_type": {
+    "DIR": {
+     "acc": 0.2632,
+     "n": 19
+    },
+    "DIR_var": {
+     "acc": 0.2778,
+     "n": 36
+    },
+    "INV": {
+     "acc": 0.4375,
+     "n": 48
+    },
+    "INV_var": {
+     "acc": 0.4537,
+     "n": 108
+    },
+    "MFT": {
+     "acc": 0.2121,
+     "n": 33
+    },
+    "REC": {
+     "acc": 0.2308,
+     "n": 13
+    }
+   },
+   "confidence": {
+    "fast_path_firing_rate": 0.0,
+    "max": 0.6123,
+    "mean": 0.1805,
+    "min": 0.0276,
+    "rows_clearing_threshold": 0,
+    "threshold": 0.72
+   },
+   "description": "request only, all 5 categories offered",
+   "errors": 0,
+   "labels_offered": [
+    "application",
+    "browser",
+    "file_explorer",
+    "interaction",
+    "research"
+   ],
+   "macro_f1": 0.2616,
+   "minimal_pair_accuracy_by_axis": {
+    "all_vs_files_only": 0.1667,
+    "bulk_vs_single": 0.4286,
+    "launch_method": 0.7143,
+    "move_copy_rename": 0.1667,
+    "research_new_vs_stored": 0.0,
+    "search_vs_research": 0.0,
+    "type_vs_click": 0.0
+   },
+   "minimal_pair_axes_fully_correct": {
+    "all_vs_files_only": {
+     "all_correct": false,
+     "rows": 6
+    },
+    "bulk_vs_single": {
+     "all_correct": false,
+     "rows": 7
+    },
+    "launch_method": {
+     "all_correct": false,
+     "rows": 14
+    },
+    "move_copy_rename": {
+     "all_correct": false,
+     "rows": 12
+    },
+    "research_new_vs_stored": {
+     "all_correct": false,
+     "rows": 6
+    },
+    "search_vs_research": {
+     "all_correct": false,
+     "rows": 6
+    },
+    "type_vs_click": {
+     "all_correct": false,
+     "rows": 6
+    }
+   },
+   "precision_by_predicted_category": {
+    "application": {
+     "precision": 0.3134,
+     "predicted_n": 201
+    },
+    "browser": {
+     "precision": 0.2812,
+     "predicted_n": 32
+    },
+    "file_explorer": {
+     "precision": 1.0,
+     "predicted_n": 19
+    },
+    "interaction": {
+     "precision": 0.8,
+     "predicted_n": 5
+    }
+   },
+   "prediction_distribution": {
+    "application": 201,
+    "browser": 32,
+    "file_explorer": 19,
+    "interaction": 5
+   },
+   "recall_by_gold_category": {
+    "application": {
+     "n": 70,
+     "recall": 0.9
+    },
+    "browser": {
+     "n": 45,
+     "recall": 0.2
+    },
+    "file_explorer": {
+     "n": 65,
+     "recall": 0.2923
+    },
+    "interaction": {
+     "n": 46,
+     "recall": 0.087
+    },
+    "research": {
+     "n": 31,
+     "recall": 0.0
+    }
+   },
+   "rows": 257,
+   "seconds": 224.8,
+   "unreachable_gold_rows": 0
+  },
+  "state": {
+   "accuracy": 0.5058,
+   "accuracy_by_test_type": {
+    "DIR": {
+     "acc": 0.6316,
+     "n": 19
+    },
+    "DIR_var": {
+     "acc": 0.7222,
+     "n": 36
+    },
+    "INV": {
+     "acc": 0.4792,
+     "n": 48
+    },
+    "INV_var": {
+     "acc": 0.5093,
+     "n": 108
+    },
+    "MFT": {
+     "acc": 0.3333,
+     "n": 33
+    },
+    "REC": {
+     "acc": 0.2308,
+     "n": 13
+    }
+   },
+   "confidence": {
+    "fast_path_firing_rate": 0.0,
+    "max": 0.6241,
+    "mean": 0.2056,
+    "min": 0.0169,
+    "rows_clearing_threshold": 0,
+    "threshold": 0.72
+   },
+   "description": "full rendered state, all 5 categories",
+   "errors": 0,
+   "labels_offered": [
+    "application",
+    "browser",
+    "file_explorer",
+    "interaction",
+    "research"
+   ],
+   "macro_f1": 0.3795,
+   "minimal_pair_accuracy_by_axis": {
+    "all_vs_files_only": 1.0,
+    "bulk_vs_single": 1.0,
+    "launch_method": 0.9286,
+    "move_copy_rename": 1.0,
+    "research_new_vs_stored": 0.1667,
+    "search_vs_research": 0.0,
+    "type_vs_click": 0.1667
+   },
+   "minimal_pair_axes_fully_correct": {
+    "all_vs_files_only": {
+     "all_correct": true,
+     "rows": 6
+    },
+    "bulk_vs_single": {
+     "all_correct": true,
+     "rows": 7
+    },
+    "launch_method": {
+     "all_correct": false,
+     "rows": 14
+    },
+    "move_copy_rename": {
+     "all_correct": true,
+     "rows": 12
+    },
+    "research_new_vs_stored": {
+     "all_correct": false,
+     "rows": 6
+    },
+    "search_vs_research": {
+     "all_correct": false,
+     "rows": 6
+    },
+    "type_vs_click": {
+     "all_correct": false,
+     "rows": 6
+    }
+   },
+   "precision_by_predicted_category": {
+    "application": {
+     "precision": 0.3941,
+     "predicted_n": 170
+    },
+    "browser": {
+     "precision": 0.2963,
+     "predicted_n": 27
+    },
+    "file_explorer": {
+     "precision": 0.9412,
+     "predicted_n": 51
+    },
+    "interaction": {
+     "precision": 1.0,
+     "predicted_n": 6
+    },
+    "research": {
+     "precision": 0.3333,
+     "predicted_n": 3
+    }
+   },
+   "prediction_distribution": {
+    "application": 170,
+    "browser": 27,
+    "file_explorer": 51,
+    "interaction": 6,
+    "research": 3
+   },
+   "recall_by_gold_category": {
+    "application": {
+     "n": 70,
+     "recall": 0.9571
+    },
+    "browser": {
+     "n": 45,
+     "recall": 0.1778
+    },
+    "file_explorer": {
+     "n": 65,
+     "recall": 0.7385
+    },
+    "interaction": {
+     "n": 46,
+     "recall": 0.1304
+    },
+    "research": {
+     "n": 31,
+     "recall": 0.0323
+    }
+   },
+   "rows": 257,
+   "seconds": 284.4,
+   "unreachable_gold_rows": 0
+  }
+ },
+ "confidence_threshold": 0.72,
+ "rows": 257,
+ "split": "bench"
+}

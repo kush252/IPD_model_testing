@@ -1,0 +1,1011 @@
+text,label
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:
+CATEGORY: interaction",press_hotkey
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: open word using cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: take a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application",open_app
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:
+CATEGORY: interaction",press_hotkey
+"GOAL: search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: open chrome and go to github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: open chrome and go to github.com
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: what are my upcoming events
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: what are my upcoming events
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: research quantum computing, then open notepad and type a short summary of it
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: research quantum computing, then open notepad and type a short summary of it
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research",read_research
+"GOAL: research quantum computing, then open notepad and type a short summary of it
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application",open_app
+"GOAL: research quantum computing, then open notepad and type a short summary of it
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: is there a folder named 'KUSH' anywhere in D drive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_all_file_names
+"GOAL: do i have any pdf files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: organise D:\Kush\2nd Year\projects\IPD\temp for me please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: organise D:\Kush\2nd Year\projects\IPD\temp for me please
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: look up kubernetes and tell me what it is for
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: look up kubernetes and tell me what it is for
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research",read_research
+"GOAL: search for cheap flights to goa
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search for cheap flights to goa
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: send an email to my teammate saying the build is fixed
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",send_email
+"GOAL: send an email to my teammate saying the build is fixed
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",send_email
+"GOAL: watch my inbox and tell me when something new comes in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: watch my inbox and tell me when something new comes in
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: keep checking for new mail
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: keep checking for new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: do i have anything scheduled tomorrow
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: do i have anything scheduled tomorrow
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: show me whats in my mailbox
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_unread_emails
+"GOAL: show me whats in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",get_unread_emails
+"GOAL: put the cursor at coordinates 100 200
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",move_mouse
+"GOAL: where is my mouse right now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",get_mouse_position
+"GOAL: press the printscreen key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: press the down arrow
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: press alt f4
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_hotkey
+"GOAL: type my email address
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: type my email address
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: watch my inbox and tell me when something lands
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: watch my inbox and tell me when something lands
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: Pls watch my inbox and tell me when something lands
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: Pls watch my inbox and tell me when something lands
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: watch my inbox and tell me when something lands now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: watch my inbox and tell me when something lands now
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: let me know the moment i get an email now
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",wait_for_new_email
+"GOAL: make a duplicate of report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: Make duplicate of report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: please make a duplicate of report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: i need you to i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: pls i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",copy_file
+"GOAL: right click to get the menu when you get a sec?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",right_click
+"GOAL: hey right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",right_click
+"GOAL: double tap the icon
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",double_click
+"GOAL: pls double tap the iccon
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",double_click
+"GOAL: please double tap the icon
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",double_click
+"GOAL: could you remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",delete_item
+"GOAL: give me the details of report.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_file_metadata
+"GOAL: please give me the details of report.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_file_metadata
+"GOAL: give me the details of report.pdf?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_file_metadata
+"GOAL: notepad please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: calculator please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: paint please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: notepad please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: calculator please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: paint please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: notepad please thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: calculator please thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: paint please thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_app
+"GOAL: run notepad via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: run calculator via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: run paint via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: can you run notepad via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: can you run calculator via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: can you run paint via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: run notepad via cmd when you get sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: run calculator via cmd when you get sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: run paint via cmd when you get sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application",open_application_cmd
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: List the files in D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp? now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: pencil in a call with the team on monday
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",create_event
+"GOAL: pencil in a cal with the team on monday
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",create_event
+"GOAL: i watn you to pencil in a call with the team on monday
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",create_event
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",create_folder
+"GOAL: Make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",create_folder
+"GOAL: relocate report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: relocate report.pdf into D:\Kush\archive for me?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: relocate report.pdf into D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp is a mess
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp is mess
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp is a mess please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: check my inbox?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_unread_emails
+"GOAL: check my inbox?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser",get_unread_emails
+"GOAL: dig into quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: dig into solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: dig into transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Dig into quantum computing now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Dig into solar energy storage now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Dig into transformer architectures now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: dig into quantum computing?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: dig into solar energy storage?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: dig into transformer architectures?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: collect material about quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: collect material about solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: collect material about transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: colleect material about quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: colleect material about solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: colleect material about transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Collect mtaerial about quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Collect mtaerial about solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Collect mtaerial about transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: show me more of what you stored on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of what you stored on solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of what you stored on transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of whaat you stored on quantum computing when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of whaat you stored on solar energy storage when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of whaat you stored on transformer architectures when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of what you stored on quantum computing?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of what you stored on solar energy storage?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: show me more of what you stored on transformer architectures?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",read_research
+"GOAL: grab a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: grrab screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: grab screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",open_folder
+"GOAL: brring up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",open_folder
+"GOAL: bring up D:\Kush\2nd Year\projects\IPD\temp in explorer thannks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",open_folder
+"GOAL: tap the tab key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: tap the tab key? when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: tap tab key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: put hello world in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: put the meeting notes in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: i need you to put hello world in?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: i need you to put the meeting notes in?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: put hello world in?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: put the meeting notes in?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",type_text
+"GOAL: take me to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: taek me to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: would you mind Take me to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: https://github.com please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: hey https://github.com please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: https://github.com please now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",open_url
+"GOAL: best laptops under 50000 on google
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: best laptops under 50000 on google
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: could you best laptops under 50000 on google
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: could you best laptops under 50000 on google
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: best laptops under 50000 on google now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: best laptops under 50000 on google now
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: tell me the pointer position
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",get_mouse_position
+"GOAL: can you tell me the poniter position
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",get_mouse_position
+"GOAL: tell me the pointer position please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",get_mouse_position
+"GOAL: search for cheap flights to goa?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search for cheap flights to goa?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: pls search for cheap flighst to goa
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: pls search for cheap flighst to goa
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: research cheap flights to goa
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: i want you to research cheap flights to goa when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: research cheap flights to goa please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: search the web for rtx 4090 prices
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search the web for rtx 4090 prices
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search the web for rtx 4090 prices?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search the web for rtx 4090 prices?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: i want you to search the web for rtx 4090 prices
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: i want you to search the web for rtx 4090 prices
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: research rtx 4090 prices
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: please research rtx 4090 prices
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: Research rtx 4090 pricees
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",research_topic
+"GOAL: can you search for cheap flights to goa?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: can you search for cheap flights to goa?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: Search for chep flights to goa
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: Search for chep flights to goa
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",search_browser
+"GOAL: search for report.pdf on the d drive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: search for report.pdf on the d drive
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: search for report.pdf on the d drive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: search for report.pdf on the d drive?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: i want you to search for report.pdf on the d drive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: i want you to search for report.pdf on the d drive?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer",search_files
+"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: pls what is in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp for me?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: what is on my calendar
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: what is on my calendar
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: waht is on my calendar?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: waht is on my calendar?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: what is on my calendar now?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: what is on my calendar now?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser",get_upcoming_events
+"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: would you mind whats stored in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: whats stored in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: whats stored in the research folder
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",list_research
+"GOAL: whhats stored in the research folder for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",list_research
+"GOAL: Whats stored in the research folder when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research",list_research
+"GOAL: take a screenshot now?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: take a screenshot for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",take_screenshot
+"GOAL: Press the printscreen key when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: press the printscreen key for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction",press_key
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: would you mind whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: whatts in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",list_directory
+"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_all_file_names
+"GOAL: please just the filenames in D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_all_file_names
+"GOAL: just the filenames in D:\Kush\2nd Year\projects\IPD\temp please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",get_all_file_names
+"GOAL: sort out D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: srot out D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: sotr out D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",organize_files
+"GOAL: sort report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: sort report.pdf into D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: i need you to sort report.pdf into D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: relocate report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: pls relocaet report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: reloccate report.pdf to D:\Kush\archive thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",move_file
+"GOAL: rename report.pdf to report_final.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",rename_file
+"GOAL: rename report.pdf to report_final.pdf now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",rename_file
+"GOAL: rename report.pdf to report_final.pdf please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer",rename_file

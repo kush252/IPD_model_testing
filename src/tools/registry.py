@@ -40,6 +40,14 @@ TOOLS_REGISTRY = {
             "take_screenshot": "Takes a screenshot of the entire screen by pressing printscreen and clicking and dragging the mouse."
         }
     },
+    "research": {
+        "description": "Tools to look information up on the internet and READ THE CONTENT BACK into the agent. Unlike the browser tools, which only display a page on screen, these fetch the page text, save it to disk, and return a short digest plus a research_id so the saved text can be re-read later instead of being remembered.",
+        "tools": {
+            "research_topic": "Searches the web for a topic, reads the top pages, SAVES their full text to disk, and returns a short digest plus the research_id it was stored under.",
+            "read_research": "Reads back text previously saved by research_topic, one window at a time, using its research_id. Does not touch the internet.",
+            "list_research": "Lists research already saved on disk by this or an earlier run, so a topic can be re-read instead of fetched again."
+        }
+    },
     "file_explorer": {
         "description": "Tools to manage the local file system. Use this to search, move, copy, rename, and list files and directories.",
         "tools": {
@@ -49,6 +57,8 @@ TOOLS_REGISTRY = {
             "rename_file": "Renames a file or directory.",
             "list_directory": "Lists all files and folders in a directory.",
             "get_all_file_names": "Returns a list of all files (excluding directories) in the specified folder.",
+            "organize_files": "Organizes all loose files in a directory into categorized subfolders in ONE step, by reading their names and grouping them by topic. Much faster than creating folders and moving files one by one. Use this whenever the goal is to organise, sort or tidy files in a folder.",
+            "open_folder": "Opens a folder in Windows File Explorer so the user can SEE it. Use when asked to open or show a folder, not when asked what is inside it.",
             "create_folder": "Creates a new folder inside the specified directory.",
             "get_file_metadata": "Gets metadata for a file, including size (bytes) and modification time.",
             "delete_item": "Deletes a file or an empty directory."
@@ -131,6 +141,11 @@ def get_slm_tool_schemas() -> list:
         # SYSTEM TOOLS
         {"type": "function", "function": {"name": "goal_complete", "description": "Call this when all steps to satisfy the original goal have been completed.", "parameters": {"type": "object", "properties": {}}}},
         
+        # RESEARCH TOOLS (web content -> disk, so it need not be remembered)
+        {"type": "function", "function": {"name": "research_topic", "description": "Search the web for a topic, read the top pages and SAVE their text to disk. Returns a short digest plus a research_id; the full text stays on disk and is re-read with read_research, so it does not have to be remembered. Use this whenever the goal says to research, look up, find out about, or gather information on something.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "The topic to research."}, "max_sources": {"type": "integer", "description": "How many pages to read (1-5, default 3)."}}, "required": ["query"]}}},
+        {"type": "function", "function": {"name": "read_research", "description": "Read back text that research_topic saved earlier, using its research_id. Returns one window of the stored text and states how to request the next part. Does not use the internet.", "parameters": {"type": "object", "properties": {"research_id": {"type": "string", "description": "The id returned by research_topic, e.g. 'res_001'."}, "start": {"type": "integer", "description": "Character offset to read from (default 0)."}, "max_chars": {"type": "integer", "description": "Window size in characters (default 1500)."}}, "required": ["research_id"]}}},
+        {"type": "function", "function": {"name": "list_research", "description": "List research already saved on disk, optionally filtered by topic. Use it to check whether something was already researched before fetching it again.", "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "Optional topic filter."}}, "required": []}}},
+
         # FILE EXPLORER TOOLS
         {"type": "function", "function": {"name": "search_files", "description": "Searches for files or folders by name recursively within a directory.", "parameters": {"type": "object", "properties": {"directory": {"type": "string"}, "name": {"type": "string"}}, "required": ["directory", "name"]}}},
         {"type": "function", "function": {"name": "move_file", "description": "Moves a file or directory from source to destination.", "parameters": {"type": "object", "properties": {"source": {"type": "string"}, "destination": {"type": "string"}}, "required": ["source", "destination"]}}},
@@ -139,6 +154,8 @@ def get_slm_tool_schemas() -> list:
         {"type": "function", "function": {"name": "list_directory", "description": "Lists all files and folders in a directory.", "parameters": {"type": "object", "properties": {"directory": {"type": "string"}}, "required": ["directory"]}}},
         {"type": "function", "function": {"name": "get_all_file_names", "description": "Returns a list of all files (excluding directories) in the specified folder.", "parameters": {"type": "object", "properties": {"directory": {"type": "string"}}, "required": ["directory"]}}},
         {"type": "function", "function": {"name": "create_folder", "description": "Creates a new folder inside the specified directory.", "parameters": {"type": "object", "properties": {"directory": {"type": "string"}, "folder_name": {"type": "string"}}, "required": ["directory", "folder_name"]}}},
+        {"type": "function", "function": {"name": "organize_files", "description": "Organizes all loose files in a directory into categorized subfolders in ONE step — groups by topic from filenames, creates the folders, and moves the files. Use instead of create_folder+move_file loops whenever the goal is to organise, sort or tidy a folder.", "parameters": {"type": "object", "properties": {"directory": {"type": "string", "description": "The folder whose files should be organised."}}, "required": ["directory"]}}},
+        {"type": "function", "function": {"name": "open_folder", "description": "Opens a folder in Windows File Explorer so the user can SEE it. Use when asked to open or show a folder on screen, NOT when asked what is inside it (that is list_directory).", "parameters": {"type": "object", "properties": {"directory": {"type": "string", "description": "The folder to open in File Explorer."}}, "required": ["directory"]}}},
         {"type": "function", "function": {"name": "get_file_metadata", "description": "Gets metadata for a file, including size (bytes) and modification time.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
         {"type": "function", "function": {"name": "delete_item", "description": "Deletes a file or an empty directory.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}
     ]

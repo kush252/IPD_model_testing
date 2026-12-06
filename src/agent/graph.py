@@ -8,6 +8,7 @@ from .nodes import (
     browser_tool_node,
     application_tool_node,
     interaction_tool_node,
+    research_tool_node,
     execute_tool_node,
     save_step_node,
     verify_node,
@@ -22,6 +23,7 @@ def route_to_category(state: AgentState) -> str:
     if category == "browser":      return "browser_node"
     if category == "application":  return "application_node"
     if category == "interaction":  return "interaction_node"
+    if category == "research":       return "research_node"
     return "browser_node"  # safe default
 
 
@@ -76,6 +78,8 @@ def build_agent_graph() -> StateGraph:
     workflow.add_node("verify",            verify_node)
 
     # ── Edges ───────────────────────────────────────────────────────────────
+    workflow.add_node("research_node",      research_tool_node)
+
     workflow.add_edge(START, "init_run")
     workflow.add_edge("init_run", "plan")
 
@@ -93,7 +97,8 @@ def build_agent_graph() -> StateGraph:
         {
             "browser_node":      "browser_node",
             "application_node":  "application_node",
-            "interaction_node":  "interaction_node"
+            "interaction_node":  "interaction_node",
+            "research_node":     "research_node"
         }
     )
 
@@ -101,6 +106,7 @@ def build_agent_graph() -> StateGraph:
     workflow.add_edge("browser_node",     "execute_tool")
     workflow.add_edge("application_node", "execute_tool")
     workflow.add_edge("interaction_node", "execute_tool")
+    workflow.add_edge("research_node",    "execute_tool")
 
     def route_after_execute(state: AgentState) -> str:
         if state.get("selected_tool") == "get_unread_emails":

@@ -1,0 +1,1443 @@
+[
+  {
+    "goal": "check my unread emails",
+    "n_runs": 1,
+    "stalled_runs": 1,
+    "run_ids": [
+      "B/20261105_001551"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> open_application_gui -> get_unread_emails -> get_unread_emails -> get_unread_emails -> get_unread_emails",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "open_application_gui": "OK: True",
+      "get_unread_emails": "OK: From: Stuti <stuti@abekus.co.in> Subject: Apply early: Machine Learning Engineer at Bjak (Remote) Snippet: Recruiters read applications in the order they arrive — here&#39;s the role‌ ‌ ‌ ‌ ‌ ‌ ‌ "
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "check what research is already stored, then research agentic ai only if it is missing",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_001250"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_research -> read_research",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_research": "OK: 1 stored research item(s) matching 'agentic ai'. Read any of them with read_research(research_id=...): res_001 'agentic AI' — 5 source(s), 63382 chars, saved 2026-11-05 00:07:45",
+      "read_research": "OK: stored research 'res_001' on 'agentic AI' — characters 0-1500 of 63949. --- stored content --- # Research: agentic AI ## [1] What Is Agentic AI? Definition, 6 Levels & Examples (2026) | Agentic.ai"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "create a folder called TestReports in C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch and then list what is inside it",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_013525"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "create_folder -> list_directory -> list_directory",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "create_folder": "OK: done",
+      "list_directory": "OK: 11 item(s) in C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch (complete listing) [file] attention_transformer_paper.pdf [file"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "find all the presentation files in C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch, create a folder called Presentations and move them there",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_014120"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_directory -> create_folder -> move_file -> move_file",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_directory": "OK: 10 item(s) in C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch (complete listing) [file] attention_transformer_paper.pdf [file",
+      "create_folder": "OK: done",
+      "move_file": "OK: done"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "find out how many files are in D:\\Kush\\2nd Year\\projects\\IPD\\temp",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_000555"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_directory",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_directory": "OK: 3 item(s) in D:\\Kush\\2nd Year\\projects\\IPD\\temp (complete listing) [folder] AI_and_Code [folder] Finance [folder] Medical"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261006_135201",
+      "A/20261006_135201"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_gui -> type_text -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_gui": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "is there a folder named 'KUSH' anywhere in D drive",
+    "n_runs": 3,
+    "stalled_runs": 1,
+    "run_ids": [
+      "B/20261015_143412",
+      "B/20261015_145715",
+      "B/20261104_235615"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_files",
+        "count": 2
+      },
+      {
+        "tools": "search_files -> list_directory -> search_files -> search_files -> search_files",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_files": "OK: found 44 match(es) for 'KUSH' in D:\\ [folder] D:\\Kush [file] D:\\downloads\\all cloud docs\\KUSH MUMBAI TO RAJ KOT 8123781710.pdf [file] D:\\Kush\\2nd Year\\DOCS\\AI_Hallucinations_rev_KushBhogate.pdf [f",
+      "list_directory": "OK: 18 item(s) in D:\\Kush [folder] .tmp.driveupload [folder] 2nd Year [folder] 2_mon_vac [folder] 3rd_year [folder] c pro [folder] c++ pro [folder] certificates [folder] documents [folder] downloads ["
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "left click mouse",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261006_140228",
+      "A/20261006_140228"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "click",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "click": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "list the files in D:\\Kush\\2nd Year\\projects and tell me whether a folder named IPD exists",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_000419"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_directory",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_directory": "OK: 5 item(s) in D:\\Kush\\2nd Year\\projects (complete listing) [folder] Agentic learning [folder] glacier [folder] IPD [folder] IPD_models_testing [folder] temp"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "list the files in D:\\Kush\\2nd Year\\projects\\IPD_models_testing\\src\\tools and tell me if a folder named browser exists",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261031_190034"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_directory",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_directory": "OK: 7 item(s) in D:\\Kush\\2nd Year\\projects\\IPD_models_testing\\src\\tools (complete listing) [folder] application [folder] browser [folder] file_explorer [file] google_auth.py [folder] interaction [file"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "list what research is already stored",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_000949"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_research",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_research": "OK: nothing stored matches 'research', though 1 other topic(s) are saved. Call research_topic to gather it."
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_205611",
+      "B/20261005_205745",
+      "A/20261005_205611",
+      "A/20261005_205745"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> take_screenshot -> open_app -> press_hotkey",
+        "count": 4
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "take_screenshot": "OK: False",
+      "press_hotkey": "OK: False"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open calculator and type 450 * 50",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_205430",
+      "A/20261005_205430"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "type_text": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open calculator type 1250 + 500 and press enter",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261014_084216",
+      "B/20261105_011841"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_hotkey",
+        "count": 1
+      },
+      {
+        "tools": "open_app -> type_text -> press_key",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True",
+      "press_key": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open calculator, type '450 * 12', and press enter",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_204938",
+      "B/20261005_205028",
+      "A/20261005_204938",
+      "A/20261005_205028"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_key",
+        "count": 4
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_key": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open chrome and go to github.com",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_012006"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> open_url",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "open_url": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open folder at \"C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch\" then organise the research papers in that folder",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261105_015102",
+      "A/20261105_015720"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_folder",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_folder": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open folder at \"D:\\Kush\\2nd Year\\projects\\IPD\\temp\" then organise the research papers in that folder",
+    "n_runs": 3,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261011_161425",
+      "A/20261011_161847",
+      "A/20261011_165735"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_folder -> organize_files -> search_files",
+        "count": 2
+      },
+      {
+        "tools": "open_folder",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_folder": "OK: True",
+      "organize_files": "OK: True",
+      "search_files": "OK: []"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad",
+    "n_runs": 3,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_231254",
+      "B/20261013_232033",
+      "B/20261013_235158"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app",
+        "count": 3
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad and type hello world",
+    "n_runs": 26,
+    "stalled_runs": 10,
+    "run_ids": [
+      "B/20261004_012138",
+      "B/20261004_012658",
+      "B/20261004_013259",
+      "B/20261004_100247",
+      "B/20261004_101252",
+      "B/20261004_102416",
+      "B/20261004_103317",
+      "B/20261004_161847"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app",
+        "count": 6
+      },
+      {
+        "tools": "type_text -> type_text",
+        "count": 4
+      },
+      {
+        "tools": "open_app -> type_text",
+        "count": 3
+      },
+      {
+        "tools": "type_text -> type_text -> type_text -> type_text -> type_text -> type_text -> type_text",
+        "count": 2
+      },
+      {
+        "tools": "type_text -> press_hotkey -> type_text -> type_text -> type_text -> type_text -> type_text -> type_text -> type_text",
+        "count": 2
+      },
+      {
+        "tools": "type_text -> press_key -> type_text -> type_text -> type_text -> type_text -> type_text",
+        "count": 2
+      },
+      {
+        "tools": "type_text -> type_text -> type_text -> type_text -> type_text -> type_text",
+        "count": 2
+      },
+      {
+        "tools": "type_text -> open_app -> type_text -> open_app -> type_text -> type_text -> type_text -> type_text -> type_text -> open_app",
+        "count": 2
+      },
+      {
+        "tools": "open_app -> open_app",
+        "count": 2
+      },
+      {
+        "tools": "open_app -> open_app -> open_application_cmd -> open_application_cmd -> open_application_cmd",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True",
+      "press_key": "OK: True",
+      "open_app": "OK: True",
+      "open_application_cmd": "OK: [DRY RUN] simulated open_application_cmd({'app_name': 'notepad'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_211126",
+      "A/20261004_211126"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s and then press enter",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_211157",
+      "A/20261004_211157"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_hotkey -> press_key",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True",
+      "press_key": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, type hello world, then press ctrl s",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261031_185640"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: [DRY RUN] simulated open_app({'app_name': 'Notepad'})",
+      "type_text": "OK: [DRY RUN] simulated type_text({'text': 'hello world'})",
+      "press_hotkey": "OK: [DRY RUN] simulated press_hotkey({'hotkey': 'ctrl+s'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, type meeting notes, then save by pressing ctrl s",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_233711",
+      "B/20261013_234148",
+      "B/20261013_234732",
+      "B/20261105_011649"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_hotkey",
+        "count": 2
+      },
+      {
+        "tools": "open_app -> open_application_gui",
+        "count": 1
+      },
+      {
+        "tools": "open_app -> type_text -> press_key",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: [DRY RUN] simulated open_app({'app_name': 'notepad'})",
+      "open_application_gui": "OK: [DRY RUN] simulated open_application_gui({'app_name': 'notepad'})",
+      "type_text": "OK: [DRY RUN] simulated type_text({'text': \"Meeting Notes: Today's meeting covered project updates, team progress, and next steps. Key decisions were made regarding timeline adjustments and resource a",
+      "press_key": "OK: [DRY RUN] simulated press_key({'key': 's'})",
+      "press_hotkey": "OK: [DRY RUN] simulated press_hotkey({'hotkey': 'ctrl+s'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, type the text meeting notes, then save the file by pressing ctrl s",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_200052"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> type_text -> press_key",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: [DRY RUN] simulated open_app({'app_name': 'notepad'})",
+      "type_text": "OK: [DRY RUN] simulated type_text({'text': 'meeting notes'})",
+      "press_key": "OK: [DRY RUN] simulated press_key({'key': 's'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open notepad, write a summary of my upcoming schedule, and save it",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_013023"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> get_upcoming_events -> open_application_gui",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True",
+      "get_upcoming_events": "OK: 2026-11-10 - Happy birthday! 2027-11-10 - Happy birthday! 2028-11-10 - Happy birthday! 2029-11-10 - Happy birthday! 2030-11-10 - Happy birthday! 2031-11-10 - Happy birthday! 2032-11-10 - Happy bir",
+      "open_application_gui": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open whatsapp and go to one of the chats using mouse",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_170259",
+      "A/20261004_170259"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_app -> open_app",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open word",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261011_114138"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_application_cmd",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_application_cmd": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "open word using cmd",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261011_111625"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_application_cmd",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "open_application_cmd": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "organise the files in C:\\Users\\KUSH\\AppData\\Local\\Temp\\claude\\fea3eb78eece4ba4\\df6e68ca-232b-4dc3-988a-db9f88427dff\\scratchpad\\agent_scratch",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261105_015658"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "organize_files",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "organize_files": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "organise the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_120510",
+      "B/20261105_122611"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "list_directory -> read_research -> create_folder -> move_file -> move_mouse -> list_directory",
+        "count": 1
+      },
+      {
+        "tools": "list_directory -> organize_files",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "list_directory": "OK: 6 item(s) in D:\\Kush\\2nd Year\\projects\\IPD\\temp (complete listing) [file] A Case Study of LLM for Automated Vulnerability Repair_ Assessing Impact of Reasoning and Patch Validation Feedback.pdf [f",
+      "read_research": "OK: stored research 'res_001' on 'agentic AI' — characters 0-1500 of 63949. --- stored content --- # Research: agentic AI ## [1] What Is Agentic AI? Definition, 6 Levels & Examples (2026) | Agentic.ai",
+      "create_folder": "OK: done",
+      "move_file": "OK: done",
+      "move_mouse": "OK: True",
+      "organize_files": "OK: OK: organised 6 file(s) into 3 folder(s): [AI_and_Code] 2 file(s) [Medical] 2 file(s) [Finance] 2 file(s)"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "read latest email from inbox",
+    "n_runs": 10,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_235201",
+      "B/20261005_235657",
+      "B/20261006_000445",
+      "B/20261006_000726",
+      "B/20261006_001004",
+      "A/20261005_235201",
+      "A/20261005_235657",
+      "A/20261006_000445"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "get_unread_emails",
+        "count": 10
+      }
+    ],
+    "results_seen": {
+      "get_unread_emails": "OK: From: Miles Morales <milesmorales101106@gmail.com> Subject: Meeting Snippet: Meeting tomorrow at 9 am. Body: Meeting tomorrow at 9 am. ... [Triage Action] Scheduled Event: Event created: https://w"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "read latest email from inbox, then create a calendar event",
+    "n_runs": 9,
+    "stalled_runs": 2,
+    "run_ids": [
+      "B/20261005_232931",
+      "B/20261005_233653",
+      "B/20261005_234040",
+      "B/20261005_234627",
+      "B/20261105_121551",
+      "A/20261005_232931",
+      "A/20261005_233653",
+      "A/20261005_234040"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "get_unread_emails",
+        "count": 6
+      },
+      {
+        "tools": "get_unread_emails -> get_unread_emails -> get_unread_emails -> get_unread_emails",
+        "count": 2
+      },
+      {
+        "tools": "search_files -> list_directory -> search_files",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "get_unread_emails": "OK: From: Miles Morales <milesmorales101106@gmail.com> Subject: Meeting Snippet: Meeting tomorrow at 9 am. Body: Meeting tomorrow at 9 am. ...",
+      "list_directory": "OK: 22 item(s) in C:\\ (first 20 shown) [folder] $Recycle.Bin [file] devlist.txt [folder] Documents and Settings [file] DumpStack.log.tmp [folder] eSupport [file] Finish.log [file] hiberfil.sys [folder",
+      "search_files": "OK: found 66 match(es) for 'Inbox' in C:\\. EXACT name match (case-insensitive): none Other items whose name only contains 'Inbox': 66 (first 8 shown) [file] C:\\MinGW\\msys\\1.0\\lib\\perl5\\5.8\\unicore\\lib"
+    },
+    "failures_seen": {
+      "search_files": "ERROR: directory 'Inbox' does not exist. Use a full path such as D:\\ or D:\\Kush."
+    }
+  },
+  {
+    "goal": "research agentic ai",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_000727"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic -> read_research",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'agentic AI' — 5 source(s) read and SAVED. STORED AS research_id='res_001' (63382 characters on disk). You do NOT need to remember this text. To read it later, call: read_research(resea",
+      "read_research": "OK: stored research 'res_001' on 'agentic AI' — characters 0-1500 of 63949. --- stored content --- # Research: agentic AI ## [1] What Is Agentic AI? Definition, 6 Levels & Examples (2026) | Agentic.ai"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "research agentic ai and then research agentic ai again",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_001442"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'agentic ai' — 3 source(s) read and SAVED. STORED AS research_id='res_004' (38630 characters on disk). You do NOT need to remember this text. To read it later, call: read_research(resea"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "research quantum computing, then open notepad and type a short summary of it",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_012559",
+      "B/20261105_115403"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic -> read_research -> open_app -> open_app -> type_text",
+        "count": 1
+      },
+      {
+        "tools": "research_topic -> open_app -> type_text",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'quantum computing' — 3 source(s) read and SAVED. STORED AS research_id='res_007' (59833 characters on disk). You do NOT need to remember this text. To read it later, call: read_researc",
+      "read_research": "OK: stored research 'res_007' on 'quantum computing' — characters 0-1500 of 60191. --- stored content --- # Research: quantum computing ## [1] Quantum computing - Wikipedia URL: https://en.wikipedia.o",
+      "open_app": "OK: True",
+      "type_text": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "research the latest developments in machine learning and tell me the key points",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_001136"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic -> read_research",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'latest developments in machine learning 2025 2026' — 4 source(s) read and SAVED. STORED AS research_id='res_003' (61368 characters on disk). You do NOT need to remember this text. To r",
+      "read_research": "OK: stored research 'res_003' on 'latest developments in machine learning 2025 2026' — characters 0-1500 of 62063. --- stored content --- # Research: latest developments in machine learning 2025 2026 "
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "research transformer architecture then read the stored research",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_001027"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic -> read_research",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'transformer architecture' — 3 source(s) read and SAVED. STORED AS research_id='res_002' (48279 characters on disk). You do NOT need to remember this text. To read it later, call: read_",
+      "read_research": "OK: stored research 'res_002' on 'transformer architecture' — characters 0-1500 of 48779. --- stored content --- # Research: transformer architecture ## [1] Transformer (deep learning) - Wikipedia URL"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "seach for mumbai weather then open youtube",
+    "n_runs": 6,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_161932",
+      "B/20261004_164823",
+      "B/20261004_170203",
+      "A/20261004_161932",
+      "A/20261004_164823",
+      "A/20261004_170203"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> search_browser",
+        "count": 4
+      },
+      {
+        "tools": "search_browser -> open_app",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning take a screenshot open word and hot press ctrl v",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261029_134118"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_cmd": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning take a screenshot open word and press ctrl v",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261105_015619"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_cmd": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261011_104433"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> type_text -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_cmd": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning then take a screenshot",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_232343",
+      "B/20261014_001827"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v",
+    "n_runs": 5,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_235330",
+      "B/20261014_000026",
+      "B/20261014_000302",
+      "B/20261014_000822",
+      "B/20261015_161709"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_app -> type_text -> press_hotkey",
+        "count": 3
+      },
+      {
+        "tools": "search_browser",
+        "count": 1
+      },
+      {
+        "tools": "search_browser -> take_screenshot -> open_app -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: [DRY RUN] simulated take_screenshot({})",
+      "open_app": "OK: [DRY RUN] simulated open_app({'app_name': 'word'})",
+      "press_hotkey": "OK: [DRY RUN] simulated press_hotkey({'hotkey': 'ctrl+v'})",
+      "type_text": "OK: [DRY RUN] simulated type_text({'text': 'fine tuning methods'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_012058"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "research_topic -> take_screenshot -> open_app -> type_text -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "research_topic": "OK: researched 'peft fine tuning' — 2 source(s) read and SAVED. STORED AS research_id='res_006' (10253 characters on disk). You do NOT need to remember this text. To read it later, call: read_research",
+      "take_screenshot": "OK: True",
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "A/20261011_114338",
+      "A/20261011_170249",
+      "A/20261011_170405",
+      "A/20261011_170447"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> type_text -> press_hotkey",
+        "count": 3
+      },
+      {
+        "tools": "search_browser -> take_screenshot",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_cmd": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261006_140342",
+      "A/20261006_140342"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> type_text -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_application_cmd": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261006_132222",
+      "B/20261006_135029",
+      "A/20261006_132222",
+      "A/20261006_135029"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot",
+        "count": 2
+      },
+      {
+        "tools": "search_browser -> take_screenshot -> open_application_cmd -> type_text -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: False",
+      "open_application_cmd": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_211122",
+      "A/20261005_211122"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> press_hotkey -> search_browser -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for the latest AI news in the browser, press the printscreen key,then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_212339",
+      "B/20261004_212454",
+      "A/20261004_212339",
+      "A/20261004_212454"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> press_key",
+        "count": 4
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "press_key": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for the latest AI news in the browser, press the printscreen key,then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v",
+    "n_runs": 8,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_212540",
+      "B/20261004_214943",
+      "B/20261004_215057",
+      "B/20261004_221155",
+      "A/20261004_212540",
+      "A/20261004_214943",
+      "A/20261004_215057",
+      "A/20261004_221155"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> press_key -> open_app -> type_text -> press_hotkey",
+        "count": 6
+      },
+      {
+        "tools": "search_browser -> press_hotkey",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "press_hotkey": "OK: True",
+      "press_key": "OK: True",
+      "open_app": "OK: True",
+      "type_text": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for the weather in Mumbai and then open youtube",
+    "n_runs": 8,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_012823",
+      "B/20261004_013352",
+      "B/20261004_165650",
+      "B/20261004_170805",
+      "A/20261004_012823",
+      "A/20261004_013352",
+      "A/20261004_165650",
+      "A/20261004_170805"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser",
+        "count": 4
+      },
+      {
+        "tools": "search_browser -> type_text",
+        "count": 2
+      },
+      {
+        "tools": "search_browser -> open_app",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "type_text": "OK: True",
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261015_141956"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> take_screenshot -> open_app -> type_text -> press_hotkey",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "take_screenshot": "OK: True",
+      "open_app": "OK: True",
+      "type_text": "OK: True",
+      "press_hotkey": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search the web for the weather in Mumbai, then open the website github.com",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261013_200408"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> open_url",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: [DRY RUN] simulated search_browser({'query': 'weather in Mumbai'})",
+      "open_url": "OK: [DRY RUN] simulated open_url({'url': 'https://github.com'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "search the web for weather in Mumbai, then open github.com",
+    "n_runs": 1,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261031_185845"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> open_url",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: [DRY RUN] simulated search_browser({'query': 'weather in Mumbai'})",
+      "open_url": "OK: [DRY RUN] simulated open_url({'url': 'https://github.com'})"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261005_210734",
+      "A/20261005_210734"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "open_url -> take_screenshot",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "open_url": "OK: True",
+      "take_screenshot": "OK: False"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "take a screenshot",
+    "n_runs": 8,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_222158",
+      "B/20261004_222508",
+      "B/20261004_222731",
+      "B/20261004_222851",
+      "A/20261004_222158",
+      "A/20261004_222508",
+      "A/20261004_222731",
+      "A/20261004_222851"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "take_screenshot",
+        "count": 8
+      }
+    ],
+    "results_seen": {
+      "take_screenshot": "OK: False"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "take screenshot",
+    "n_runs": 4,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_223523",
+      "B/20261005_202900",
+      "A/20261004_223523",
+      "A/20261005_202900"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "take_screenshot",
+        "count": 4
+      }
+    ],
+    "results_seen": {
+      "take_screenshot": "OK: False"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "what all is there inside the KUSH folder in D",
+    "n_runs": 5,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261015_155148",
+      "B/20261015_160052",
+      "B/20261015_160743",
+      "B/20261015_161252",
+      "B/20261105_000107"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_files -> list_directory",
+        "count": 4
+      },
+      {
+        "tools": "search_files -> list_directory -> list_directory",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "search_files": "OK: no matches found for 'KUSH' in D",
+      "list_directory": "OK: D is empty (or could not be read)"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "what are my upcoming events",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261105_002944",
+      "B/20261105_011122"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "get_upcoming_events -> search_browser -> list_research -> research_topic -> read_research -> list_research -> read_research -> search_browser -> get_upcoming_events -> search_files -> get_upcoming_events -> open_app",
+        "count": 1
+      },
+      {
+        "tools": "search_files -> search_files -> get_upcoming_events",
+        "count": 1
+      }
+    ],
+    "results_seen": {
+      "get_upcoming_events": "OK: 2026-11-10 - Happy birthday! 2027-11-10 - Happy birthday! 2028-11-10 - Happy birthday! 2029-11-10 - Happy birthday! 2030-11-10 - Happy birthday! 2031-11-10 - Happy birthday! 2032-11-10 - Happy bir",
+      "search_browser": "OK: True",
+      "list_research": "OK: nothing stored matches 'upcoming events 2026 2027 2028 2029 2030 calendar', though 4 other topic(s) are saved. Call research_topic to gather it.",
+      "research_topic": "OK: researched 'upcoming events calendar 2026 2027 2028 2029 2030' — 5 source(s) read and SAVED. STORED AS research_id='res_005' (34565 characters on disk). You do NOT need to remember this text. To r",
+      "read_research": "OK: stored research 'res_005' on 'upcoming events calendar 2026 2027 2028 2029 2030' — characters 0-1500 of 35326. --- stored content --- # Research: upcoming events calendar 2026 2027 2028 2029 2030 ",
+      "search_files": "OK: found 100 match(es) for 'calendar' in /. EXACT name match (case-insensitive): none Other items whose name only contains 'calendar': 100 (first 8 shown) [file] /$RECYCLE.BIN\\S-1-5-21-1338833259-315",
+      "open_app": "OK: True"
+    },
+    "failures_seen": {
+      "search_files": "ERROR: directory '' does not exist. Use a full path such as D:\\ or D:\\Kush."
+    }
+  },
+  {
+    "goal": "what is the weather in mumbai and then open chatgpt",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_210901",
+      "A/20261004_210901"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> open_app",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  },
+  {
+    "goal": "what is the weather in mumbai and then open youtube",
+    "n_runs": 2,
+    "stalled_runs": 0,
+    "run_ids": [
+      "B/20261004_210821",
+      "A/20261004_210821"
+    ],
+    "observed_sequences": [
+      {
+        "tools": "search_browser -> open_app",
+        "count": 2
+      }
+    ],
+    "results_seen": {
+      "search_browser": "OK: True",
+      "open_app": "OK: True"
+    },
+    "failures_seen": {}
+  }
+]

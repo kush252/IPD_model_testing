@@ -49,7 +49,15 @@ AUTOREGRESSIVE_SYSTEM = (
     "the same name. "
     "The results in HISTORY are the source of truth — if the last step failed, "
     "recover by trying a different approach rather than repeating it. "
-    "When the GOAL is already fully satisfied by the history, call goal_complete."
+    "When the GOAL is already fully satisfied by the history, call goal_complete. "
+    "IMPORTANT — 'inbox', 'email', 'mail' always means Gmail, not a local folder. "
+    "Use get_unread_emails to read emails; never search the filesystem for them. "
+    "IMPORTANT — research tools (research_topic, read_research, list_research) are ONLY "
+    "for goals that explicitly ask to research, look up, or gather information on a topic. "
+    "Do NOT call research tools for file organisation, GUI, or any task that does not "
+    "mention researching something. "
+    "For organising files in a folder, prefer organize_files over multiple create_folder "
+    "+ move_file calls — it does everything in one step."
 )
 
 
@@ -97,6 +105,12 @@ def _map_to_step(f_name: str, f_args: dict) -> str:
         return f"create event '{f_args.get('summary', '')}'"
     elif f_name == "search_files":
         return f"search for '{f_args.get('name', '')}' in {f_args.get('directory', '')}"
+    elif f_name == "research_topic":
+        return f"research {f_args.get('query', '')}"
+    elif f_name == "read_research":
+        return f"read stored research {f_args.get('research_id', '')}"
+    elif f_name == "list_research":
+        return "list stored research"
     elif f_name == "list_directory":
         return f"list directory {f_args.get('directory', '')}"
     # Any other tool that really exists in the registry (file move/copy/rename/etc.)
@@ -264,7 +278,8 @@ def build_policy_messages(goal: str, history: str, note: str = "") -> list:
 
 # Calls that only READ state. Re-running one with the same arguments, when nothing has
 # changed since, cannot return anything new.
-_READ_ONLY_TOOLS = {"search_files", "list_directory", "get_all_file_names", "get_file_metadata"}
+_READ_ONLY_TOOLS = {"search_files", "list_directory", "get_all_file_names", "get_file_metadata",
+                    "research_topic", "read_research", "list_research"}
 
 
 def _call_key(tool: str, args: dict) -> tuple:

@@ -34,11 +34,25 @@ from src.agent.router.slm_fallback import slm_categorize, slm_select_tool
 # ---------------------------------------------------------------------------
 
 CATEGORY_CRITERIA = {
+    "research": (
+        "Requests to find information about a topic and actually USE what is found \u2014 "
+        "researching something, gathering information, reading up on a subject, summarising "
+        "it, or preparing a report or briefing from it. These tools fetch the page text, save "
+        "it to disk and return it to the agent, so the agent can act on the content. "
+        "Examples: 'research agentic AI', 'find the latest developments in machine learning', "
+        "'read up on transformers', 'prepare a summary of X', 'find out about Y', "
+        "'what has already been researched'. "
+        "Use this INSTEAD of 'browser' whenever the information must be read and used by the "
+        "agent, rather than merely displayed on screen for the human to read."
+    ),
+
     "browser": (
         "Requests that need the internet — searching for information, looking something up, "
         "finding facts, opening a website, visiting a URL, or asking questions about the world. "
         "Examples: 'what is X', 'how many Y', 'search for Z', 'where is X', 'open youtube.com', "
-        "'find information about X'. NOT for opening desktop apps or controlling the mouse/keyboard."
+        "'find information about X'. NOT for opening desktop apps or controlling the mouse/keyboard. "
+        "NOT for researching a topic whose content the agent itself must read and use \u2014 "
+        "that is 'research'. This category only OPENS a page for the human to look at."
     ),
     "application": (
         "Requests to launch or open a locally installed desktop application on this computer. "
@@ -56,6 +70,22 @@ CATEGORY_CRITERIA = {
 }
 
 TOOL_CRITERIA = {
+    "research": {
+        "research_topic": (
+            "Use when a topic must be looked up on the internet for the first time. It fetches "
+            "the pages, saves their text to disk, and returns a digest plus a research_id. "
+            "Examples: 'research agentic AI', 'find the latest developments in X'."
+        ),
+        "read_research": (
+            "Use when information was already gathered by research_topic and now needs to be "
+            "read back, using the research_id from that earlier result. Does not use the internet."
+        ),
+        "list_research": (
+            "Use to find out what has already been researched and saved on disk, before "
+            "fetching a topic again. Does not use the internet."
+        )
+    },
+
     "browser": {
         "open_url": (
             "Use when the target is an exact website address or URL to navigate to directly. "

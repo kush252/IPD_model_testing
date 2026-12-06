@@ -1,0 +1,6 @@
+# Third-party corpora, re-downloadable from the URLs in ../SOURCES.md.
+# Deliberately NOT committed: ~90 MB of other people's data, under four different
+# licenses, that git would carry forever. SOURCES.md records every URL, license and
+# sha256 so this directory can be rebuilt exactly.
+*
+!.gitignore

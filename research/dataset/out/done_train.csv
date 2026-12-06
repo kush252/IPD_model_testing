@@ -1,0 +1,6887 @@
+text,label
+"GOAL: open notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open notepad and type hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad and type hello world
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open notepad and type hello world
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",stop
+"GOAL: open notepad, type hello world, then press ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad, type hello world, then press ctrl s
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open notepad, type hello world, then press ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",continue
+"GOAL: open notepad, type hello world, then press ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open notepad, type meeting notes, then save by pressing ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad, type meeting notes, then save by pressing ctrl s
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open notepad, type meeting notes, then save by pressing ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",continue
+"GOAL: open notepad, type meeting notes, then save by pressing ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",continue
+"GOAL: open notepad, type the text meeting notes, then save the file by pressing ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",continue
+"GOAL: open notepad, type 'Remember to buy groceries: milk, eggs, and bread', and then press hotkey ctrl s
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open calculator and type 450 * 50
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open calculator and type 450 * 50
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open calculator and type 450 * 50
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",stop
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",continue
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+  3. press_key -> OK
+NEXT:",stop
+"GOAL: open word
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open word
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open whatsapp and go to one of the chats using mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open whatsapp and go to one of the chats using mouse
+DONE:
+  1. open_app -> OK
+NEXT:",continue
+"GOAL: open whatsapp and go to one of the chats using mouse
+DONE:
+  1. open_app -> OK
+  2. click -> OK
+NEXT:",stop
+"GOAL: take screenshot
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: take screenshot
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: left click mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: left click mouse
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning then take a screenshot
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning then take a screenshot
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning take a screenshot open word and hot press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' then press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for peft llm fine tuning take a screen shot open word type 'fine tuninig techniques' and hot press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for white sharks take a screen shot then open word type 'fine tuning methods' then hotpress ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",continue
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+  5. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE:
+  1. search_browser -> OK
+  2. press_hotkey -> OK
+NEXT:",continue
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE:
+  1. search_browser -> OK
+  2. press_hotkey -> OK
+  3. search_browser -> OK
+NEXT:",continue
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE:
+  1. search_browser -> OK
+  2. press_hotkey -> OK
+  3. search_browser -> OK
+  4. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search for python tutorials in the browser, press hotkey ctrl t, search for java tutorials, then press hotkey ctrl shift tab
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+NEXT:",continue
+"GOAL: open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: open browser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_hotkey -> OK
+NEXT:",stop
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+NEXT:",continue
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",continue
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. press_hotkey -> OK
+NEXT:",stop
+"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE:
+  1. search_browser -> OK
+  2. open_url -> OK
+NEXT:",stop
+"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for the weather in Mumbai and then open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for the weather in Mumbai and then open youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: search for the weather in Mumbai and then open youtube
+DONE:
+  1. search_browser -> OK
+  2. open_url -> OK
+NEXT:",stop
+"GOAL: search for the weather in Mumbai and then open youtube
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: seach for mumbai weather then open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: seach for mumbai weather then open youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: seach for mumbai weather then open youtube
+DONE:
+  1. search_browser -> OK
+  2. open_url -> OK
+NEXT:",stop
+"GOAL: what is the weather in mumbai and then open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is the weather in mumbai and then open youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: what is the weather in mumbai and then open youtube
+DONE:
+  1. search_browser -> OK
+  2. open_url -> OK
+NEXT:",stop
+"GOAL: what is the weather in mumbai and then open chatgpt
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is the weather in mumbai and then open chatgpt
+DONE:
+  1. search_browser -> OK
+NEXT:",continue
+"GOAL: what is the weather in mumbai and then open chatgpt
+DONE:
+  1. search_browser -> OK
+  2. open_app -> OK
+NEXT:",stop
+"GOAL: read latest email from inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read latest email from inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: read latest email from inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: read latest email from inbox, then create a calendar event
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read latest email from inbox, then create a calendar event
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",continue
+"GOAL: read latest email from inbox, then create a calendar event
+DONE:
+  1. get_unread_emails -> OK
+  2. create_event -> OK
+NEXT:",stop
+"GOAL: read latest email from inbox, then create a calendar event
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: research agentic ai
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research agentic ai
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research agentic ai and then research agentic ai again
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research agentic ai and then research agentic ai again
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research the latest developments in machine learning and tell me the key points
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research the latest developments in machine learning and tell me the key points
+DONE:
+  1. research_topic -> OK
+NEXT:",continue
+"GOAL: research the latest developments in machine learning and tell me the key points
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",stop
+"GOAL: list what research is already stored
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list what research is already stored
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: find out how many files are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out how many files are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me whether a folder named IPD exists
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me whether a folder named IPD exists
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me if a folder named browser exists
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me if a folder named browser exists
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: what all is there inside the KUSH folder in D
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what all is there inside the KUSH folder in D
+DONE:
+  1. search_files -> OK
+NEXT:",continue
+"GOAL: what all is there inside the KUSH folder in D
+DONE:
+  1. search_files -> OK
+  2. list_directory -> OK
+NEXT:",stop
+"GOAL: create a folder called TestReports in D:\Kush\2nd Year\projects\IPD\temp and then list what is inside it
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: create a folder called TestReports in D:\Kush\2nd Year\projects\IPD\temp and then list what is inside it
+DONE:
+  1. create_folder -> OK
+NEXT:",continue
+"GOAL: create a folder called TestReports in D:\Kush\2nd Year\projects\IPD\temp and then list what is inside it
+DONE:
+  1. create_folder -> OK
+  2. list_directory -> OK
+NEXT:",stop
+"GOAL: open folder at D:\Kush\2nd Year\projects\IPD\temp then organise the research papers in that folder
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open folder at D:\Kush\2nd Year\projects\IPD\temp then organise the research papers in that folder
+DONE:
+  1. open_folder -> OK
+NEXT:",continue
+"GOAL: open folder at D:\Kush\2nd Year\projects\IPD\temp then organise the research papers in that folder
+DONE:
+  1. open_folder -> OK
+  2. organize_files -> OK
+NEXT:",stop
+"GOAL: open folder at D:\Kush\2nd Year\projects\IPD\temp then organise the research papers in that folder
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: copy report.pdf from D:\Kush\2nd Year\projects\IPD\temp to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: copy report.pdf from D:\Kush\2nd Year\projects\IPD\temp to D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: make a copy of report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: make a copy of report.pdf in D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: duplicate report.pdf into the backup folder D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: duplicate report.pdf into the backup folder D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: rename report.pdf to final.pdf in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: rename report.pdf to final.pdf in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: change the name of report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: change the name of report.pdf to final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: rename the folder D:\Kush\2nd Year\projects\IPD\temp to archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: rename the folder D:\Kush\2nd Year\projects\IPD\temp to archive
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: how big is report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: how big is report.pdf
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: when was report.pdf last modified
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: when was report.pdf last modified
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: what is the size of report.pdf in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is the size of report.pdf in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: move report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move report.pdf into D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+DONE:
+  1. search_files -> OK
+NEXT:",continue
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: open the folder D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open the folder D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp in file explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp in file explorer
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: find any file called report.pdf on the d drive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find any file called report.pdf on the d drive
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: where is report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: where is report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: look for a folder named projects anywhere in c drive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look for a folder named projects anywhere in c drive
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: sort the files in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: sort the files in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: sort the files in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: clean up my downloads folder D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: clean up my downloads folder D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: clean up my downloads folder D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: research large language models
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research large language models
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: look up how diffusion models work
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up how diffusion models work
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about the raspberry pi 5
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about the raspberry pi 5
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on reinforcement learning
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on reinforcement learning
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on electric vehicles
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on electric vehicles
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on quantum error correction
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on quantum error correction
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research vector databases and summarise the main points
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research vector databases and summarise the main points
+DONE:
+  1. research_topic -> OK
+NEXT:",continue
+"GOAL: research vector databases and summarise the main points
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",stop
+"GOAL: show me more of the stored research on transformers
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me more of the stored research on transformers
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: what topics have i researched so far
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what topics have i researched so far
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: show me everything saved in the research store
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything saved in the research store
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have i already researched rust
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have i already researched rust
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: research graph neural networks then write a summary in notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research graph neural networks then write a summary in notepad
+DONE:
+  1. research_topic -> OK
+NEXT:",continue
+"GOAL: research graph neural networks then write a summary in notepad
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",continue
+"GOAL: research graph neural networks then write a summary in notepad
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: research graph neural networks then write a summary in notepad
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",stop
+"GOAL: google the ipl schedule
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: google the ipl schedule
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: google the ipl schedule
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: look up the time in tokyo on the web
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up the time in tokyo on the web
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find me a video about the solar system on youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find me a video about the solar system on youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: play lofi beats on youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: play lofi beats on youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open youtube
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: just open youtube for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: just open youtube for me
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: open chatgpt
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open chatgpt
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open the chatgpt app
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open the chatgpt app
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: email the report link to my project partner
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: email the report link to my project partner
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: email the report link to my project partner
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: reply to the last email in my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: reply to the last email in my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",continue
+"GOAL: reply to the last email in my inbox
+DONE:
+  1. get_unread_emails -> OK
+  2. send_email -> OK
+NEXT:",stop
+"GOAL: reply to the last email in my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: wait until a new email arrives
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wait until a new email arrives
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: wait until a new email arrives
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: add a meeting to my calendar tomorrow at 4pm
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add a meeting to my calendar tomorrow at 4pm
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: add a meeting to my calendar tomorrow at 4pm
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: schedule a dentist appointment for friday morning
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: schedule a dentist appointment for friday morning
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: put a reminder in my calendar for the submission deadline
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put a reminder in my calendar for the submission deadline
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: put a reminder in my calendar for the submission deadline
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: what is on my calendar this week
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is on my calendar this week
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: what is on my calendar this week
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: show my next few meetings
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show my next few meetings
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show my next few meetings
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: check my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: check my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: any new mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: any new mail
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: any new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: read my latest emails
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read my latest emails
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: read my latest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: do i have unread messages in gmail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do i have unread messages in gmail
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: do i have unread messages in gmail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: open spotify using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open spotify using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch vs code by typing it in windows search
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch vs code by typing it in windows search
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open settings through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open settings through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: run calc via cmd
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: run calc via cmd
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",stop
+"GOAL: open spotify
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open spotify
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch vs code
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch vs code
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: start the calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: start the calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open file explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open file explorer
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: move the mouse to 500 300
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move the mouse to 500 300
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: double click at 400 250
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: double click at 400 250
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: right click to open the context menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: right click to open the context menu
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: right click at 600 400
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: right click at 600 400
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: tell me the cursor coordinates
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tell me the cursor coordinates
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: press escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press escape
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: hit tab
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit tab
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: press enter
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press enter
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: copy with ctrl c
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: copy with ctrl c
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: switch windows with alt tab
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: switch windows with alt tab
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: save with ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: save with ctrl s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: press ctrl shift escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press ctrl shift escape
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: write hello there
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: write hello there
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: check my calendar then write my schedule into notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",continue
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_app -> OK
+NEXT:",continue
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_app -> OK
+  3. type_text -> OK
+NEXT:",stop
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: research rust then open word and type what you found
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research rust then open word and type what you found
+DONE:
+  1. research_topic -> OK
+NEXT:",continue
+"GOAL: research rust then open word and type what you found
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",continue
+"GOAL: research rust then open word and type what you found
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:",continue
+"GOAL: research rust then open word and type what you found
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",stop
+"GOAL: find the pdfs in D:\Kush\2nd Year\projects\IPD\temp then open that folder
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find the pdfs in D:\Kush\2nd Year\projects\IPD\temp then open that folder
+DONE:
+  1. search_files -> OK
+NEXT:",continue
+"GOAL: find the pdfs in D:\Kush\2nd Year\projects\IPD\temp then open that folder
+DONE:
+  1. search_files -> OK
+  2. open_folder -> OK
+NEXT:",stop
+"GOAL: open https://github.com then take a screenshot
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open https://github.com then take a screenshot
+DONE:
+  1. open_url -> OK
+NEXT:",continue
+"GOAL: open https://github.com then take a screenshot
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:",stop
+"GOAL: take a screenshot then paste it into paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: take a screenshot then paste it into paint
+DONE:
+  1. take_screenshot -> OK
+NEXT:",continue
+"GOAL: take a screenshot then paste it into paint
+DONE:
+  1. take_screenshot -> OK
+  2. open_app -> OK
+NEXT:",continue
+"GOAL: take a screenshot then paste it into paint
+DONE:
+  1. take_screenshot -> OK
+  2. open_app -> OK
+  3. press_hotkey -> OK
+NEXT:",stop
+"GOAL: wait until a new email arrives?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wait until a new email arrives?
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: wait until a new email arrives?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: wait until a new email arrrives?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wait until a new email arrrives?
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: wait until a new email arrrives?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: keep an eye out for new mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: keep an eye out for new mail
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: keep an eye out for new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Keep an eye out for new mail for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Keep an eye out for new mail for me
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: Keep an eye out for new mail for me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: i need you to keep an eye out for new mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need you to keep an eye out for new mail
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: i need you to keep an eye out for new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: hold until the next message comes in
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hold until the next message comes in
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: hey hold until the next message comse in
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey hold until the next message comse in
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: hold until the next messagge comes in
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hold until the next messagge comes in
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: pls copy report.pdf to D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls copy report.pdf to D:\Kush\archive?
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: back up report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: back up report.pdf to D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: i want you to Back up report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to Back up report.pdf to D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: back up report.pdf to D:\Kush\archive please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: back up report.pdf to D:\Kush\archive please
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: duplicate report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: duplicate report.pdf into D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: duplciate report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: duplciate report.pdf into D:\Kush\archive
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: duplicate report.pdf into D:\Kush\archive for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: duplicate report.pdf into D:\Kush\archive for me
+DONE:
+  1. copy_file -> OK
+NEXT:",stop
+"GOAL: secondary click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: secondary click
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: would you mind secondary click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind secondary click
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: secondary clicck
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: secondary clicck
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: double click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: double click
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: Double click?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Double click?
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: double clicck
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: double clicck
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: click twice quickly
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: click twice quickly
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: please click twice quickyl
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please click twice quickyl
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: Click twice quickly please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Click twice quickly please
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: open it with two quick clicks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open it with two quick clicks
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: i want you to open it with two quick clicks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to open it with two quick clicks
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: open it wth two quick clicks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open it wth two quick clicks
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: dbl click to launch it
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: dbl click to launch it
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: dbl click to launch it thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: dbl click to launch it thanks
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: dbl clik to launch it
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: dbl clik to launch it
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: two clicks in a row
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: two clicks in a row
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: two clicks in a row please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: two clicks in a row please
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: Two clicks in a row now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Two clicks in a row now
+DONE:
+  1. double_click -> OK
+NEXT:",stop
+"GOAL: get rid of report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get rid of report.pdf
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: could you get rid of report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you get rid of report.pdf
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: get rid of report.pdf for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get rid of report.pdf for me
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: bin report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bin report.pdf
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: bin report.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bin report.pdf?
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: i want you to bin report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to bin report.pdf
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: i dont need report.pdf any more
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i dont need report.pdf any more
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: could you i dont need report.pdf any more
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you i dont need report.pdf any more
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: i dont need report.pdf any moore thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i dont need report.pdf any moore thanks
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: how big is report.pdf for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: how big is report.pdf for me
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: how big is report.pdf thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: how big is report.pdf thanks
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: wehn was report.pdf last changed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wehn was report.pdf last changed
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: could you when was report.pdf last changed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you when was report.pdf last changed
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: what is the size of report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is the size of report.pdf
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: please what is the size of report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please what is the size of report.pdf
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: what is the sizze of report.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what is the sizze of report.pdf?
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: is report.pdf large
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: is report.pdf large
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: is report.pdf large?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: is report.pdf large?
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: is report.pdf lare when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: is report.pdf lare when you get a sec
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: report.pdf size and date please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf size and date please
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: report.pdf size and date please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf size and date please?
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: report.pdf size and daate please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf size and daate please
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not folders
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: List only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: List only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders?
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: Give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: i want you to give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: only files in D:\Kush\2nd Year\projects\IPD\temp please, skip directoriies
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: only files in D:\Kush\2nd Year\projects\IPD\temp please, skip directoriies
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories please
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: could you filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp witohut the subfolders?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp witohut the subfolders?
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: find report.pdf on the d drive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find report.pdf on the d drive
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: fid report.pdf on the d drive for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fid report.pdf on the d drive for me
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: fnd report.pdf on the d drive?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fnd report.pdf on the d drive?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: can you where is report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you where is report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: whhere is report.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whhere is report.pdf?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: locate report.pdf for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: locate report.pdf for me
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: Locate report.pdf for me?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Locate report.pdf for me?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: please locate report.pdf for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please locate report.pdf for me
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: do i have report.pdf anywhere
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do i have report.pdf anywhere
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: do i haave report.pdf anywhere
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do i haave report.pdf anywhere
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: do i have report.pdf anywhere?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do i have report.pdf anywhere?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: track down any file called report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: track down any file called report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: track down any file called report.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: track down any file called report.pdf?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: track doown any file called report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: track doown any file called report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: which folder is report.pdf in
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: which folder is report.pdf in
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: Which folder is report.pdf in?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Which folder is report.pdf in?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: which folder is report.pdf in for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: which folder is report.pdf in for me
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: press ctrl s now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press ctrl s now
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: pls pess ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls pess ctrl s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: do alt tab
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do alt tab
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: Do alt tab?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Do alt tab?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: Do alt tab please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Do alt tab please
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: prss alt f4
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: prss alt f4
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: pls press alt f4
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls press alt f4
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: ctrl shift escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: ctrl shift escape
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: ctrl shift escape?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: ctrl shift escape?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: ctrl shift escape for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: ctrl shift escape for me
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hold ctrl and press v
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hold ctrl and press v
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hey hold ctrl and press v when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey hold ctrl and press v when you get a sec
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hold ctrl and press v please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hold ctrl and press v please
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: the save shortcut
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: the save shortcut
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: pls The save shortcut
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls The save shortcut
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: please save shortcut
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please save shortcut
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i want you to Open notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to Open notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i want you to Open calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to Open calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i want you to Open paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to Open paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Open notepad?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open notepad?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Open calculator?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open calculator?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Open paint?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open paint?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: please launch notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please launch notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: please launch calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please launch calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: please launch paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please launch paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch notepad please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch notepad please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch calculator please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch paint please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch paint please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fire up notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fire up notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fire up calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fire up calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fire up paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fire up paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: I need you to fire up notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need you to fire up notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: I need you to fire up calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need you to fire up calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: I need you to fire up paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need you to fire up paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fier up notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fier up notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fier up calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fier up calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: fier up paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: fier up paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: get notepad running
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get notepad running
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: get calculator running
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get calculator running
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: get paint running
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get paint running
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get notepad running?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get notepad running?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get calculator running?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get calculator running?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get paint running?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get paint running?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get notepad running please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get notepad running please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get calculator running please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get calculator running please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Get paint running please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Get paint running please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: bring up notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bring up notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: bring up calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bring up calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: bring up paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bring up paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Bring up notepad?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Bring up notepad?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Bring up calculator?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Bring up calculator?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Bring up paint?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Bring up paint?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: pls bring up notepad now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls bring up notepad now
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: pls bring up calculator now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls bring up calculator now
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: pls bring up paint now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls bring up paint now
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i need notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i need calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i need paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i nede notepad thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i nede notepad thanks
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i nede calculator thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i nede calculator thanks
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i nede paint thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i nede paint thanks
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i neeed notepad
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i neeed notepad
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i neeed calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i neeed calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: i neeed paint
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i neeed paint
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open notepad using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open calculator using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open calculator using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open paint using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open paint using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open notepad using start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad using start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open calculator using start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open calculator using start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open paint using start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open paint using start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: could you open notepad using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you open notepad using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: could you open calculator using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you open calculator using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: could you open paint using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you open paint using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch notepad by typing it in windows search
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch notepad by typing it in windows search
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch calculator by typing it in windows search
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator by typing it in windows search
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch paint by typing it in windows search
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch paint by typing it in windows search
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch notepad by typing it in windows search for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch notepad by typing it in windows search for me
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch notepad by typing it in windows search for me
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: launch calculator by typing it in windows search for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator by typing it in windows search for me
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch calculator by typing it in windows search for me
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: launch paint by typing it in windows search for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch paint by typing it in windows search for me
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch paint by typing it in windows search for me
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: launch notepad by typing it in windows search when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch notepad by typing it in windows search when you get a sec
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch calculator by typing it in windows search when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator by typing it in windows search when you get a sec
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: launch paint by typing it in windows search when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch paint by typing it in windows search when you get a sec
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find notepad through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find notepad through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find calculator through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find calculator through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find paint through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find paint through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: pls fid notepad through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls fid notepad through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: pls fid calculator through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls fid calculator through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: pls fid paint through the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls fid paint through the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find notepad through start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find notepad through start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find calculator through start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find calculator through start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: find paint through start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find paint through start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: left click the mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: left click the mouse
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: Left clcik the mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Left clcik the mouse
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: lefft click the mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: lefft click the mouse
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: give it a click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: give it a click
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: give it a click when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: give it a click when you get a sec
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: can you give it a click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you give it a click
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: click there
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: click there
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: would you mind click therre
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind click therre
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: i want you to click there
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to click there
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: single click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: single click
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: single clcik
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: single clcik
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: could you single click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you single click
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: Do i have anything scheduled tomorrow?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Do i have anything scheduled tomorrow?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: Do i have anything scheduled tomorrow?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: do i have anythhing scheduled tomorrow now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: do i have anythhing scheduled tomorrow now
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: do i have anythhing scheduled tomorrow now
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: could you Show my next few meetings
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you Show my next few meetings
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: could you Show my next few meetings
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: Show my next few meetings?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Show my next few meetings?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: Show my next few meetings?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: am i busy later
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: am i busy later
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: am i buys later
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: am i buys later
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: am i busy laetr now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: am i busy laetr now
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: whats coming up
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats coming up
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: wats coming up?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wats coming up?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: wats coming up for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wats coming up for me
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: any appointments today
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: any appointments today
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: any appointments toda?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: any appointments toda?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: could you any appointments today?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you any appointments today?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp now?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp now?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats in D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: i want you to show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: Tell me what D:\Kush\2nd Year\projects\IPD\temp containns
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Tell me what D:\Kush\2nd Year\projects\IPD\temp containns
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: hey contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: Contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: add meeting to my calendar tomrrow at 4pm
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add meeting to my calendar tomrrow at 4pm
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: add meeting to my calendar tomrrow at 4pm
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: i need you to add a meeting to my calendar tomorrow at 4pm?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need you to add a meeting to my calendar tomorrow at 4pm?
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: i need you to add a meeting to my calendar tomorrow at 4pm?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: Schedule a dentist appointment for frriday morning
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Schedule a dentist appointment for frriday morning
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: pls schedule a dentist appointment for friday morning
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls schedule a dentist appointment for friday morning
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: book time on friday for the review
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: book time on friday for the review
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: book time on friday for the review thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: book time on friday for the review thanks
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: book time on friday for the reviwe
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: book time on friday for the reviwe
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: put the submission deadline in my calendar
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put the submission deadline in my calendar
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: put the submission deadline in my calendar
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: put the submission deadline in my calendar?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put the submission deadline in my calendar?
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: put the submission deadline in my calendar?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: can you put the submission deadline in my calendar
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you put the submission deadline in my calendar
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: can you put the submission deadline in my calendar
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: Crreate a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Crreate a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: Add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Add a folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: add folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add folder called Invoices to D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: Please i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Please i need a new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: I need new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need new subfolder in D:\Kush\2nd Year\projects\IPD\temp named Drafts
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: could you Set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you Set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: can you new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. create_folder -> OK
+NEXT:",stop
+"GOAL: can you move report.pdf into D:\Kush\archive when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you move report.pdf into D:\Kush\archive when you get a sec
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: could you move report.pdf into D:\Kush\archive for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you move report.pdf into D:\Kush\archive for me
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: put report.pdf in D:\Kush\archive now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put report.pdf in D:\Kush\archive now
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: could you put report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you put report.pdf in D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: take report.pdf out of here and into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: take report.pdf out of here and into D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: take report.pdf out of here and into D:\Kush\archive now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: take report.pdf out of here and into D:\Kush\archive now
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: taake report.pdf out of here and into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: taake report.pdf out of here and into D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: report.pdf belongs in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf belongs in D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: could you report.pdf belongs in D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you report.pdf belongs in D:\Kush\archive?
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: report.pdf belongs in D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf belongs in D:\Kush\archive?
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: move the mouse to 500 300?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move the mouse to 500 300?
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: Moev the mouse to 500 300
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Moev the mouse to 500 300
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: put the cursor at 100 200
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put the cursor at 100 200
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: put cursor at 100 200 when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put cursor at 100 200 when you get a sec
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: pls put the cursor at 100 200
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls put the cursor at 100 200
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: shift the mouse to the middle of the screen
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shift the mouse to the middle of the screen
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: shift the mouse to the middle of the screen?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shift the mouse to the middle of the screen?
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: shift the muse to the middle of the screen
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shift the muse to the middle of the screen
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: sort out D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: sort out D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: I need you to sort out D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need you to sort out D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: cleean up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: cleean up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp please
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put the files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders now
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: put files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: put files in D:\Kush\2nd Year\projects\IPD\temp into sensible folders
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sorting
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sorting
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortnig when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortnig when you get a sec
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortting
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp needs sortting
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: pls read my latest emails
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls read my latest emails
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: pls read my latest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Read my ltest emails
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Read my ltest emails
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: Read my ltest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: whats in my mailbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats in my mailbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: whats in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: whtas in my mailbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whtas in my mailbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: whtas in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Wahts in my mailbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Wahts in my mailbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: Wahts in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: see if anyone emailed me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: see if anyone emailed me
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: see if anyone emailed me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: can you see if anyone emailed me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you see if anyone emailed me
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: can you see if anyone emailed me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: see if anyone emailed me when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: see if anyone emailed me when you get a sec
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: see if anyone emailed me when you get a sec
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: catch me up on my email
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: catch me up on my email
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: catch me up on my email
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: catch me up on my email when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: catch me up on my email when you get a sec
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: catch me up on my email when you get a sec
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Catch me up on my email?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Catch me up on my email?
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: Catch me up on my email?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: unread mail please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: unread mail please
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: unread mail please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: unraed mail please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: unraed mail please?
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: unraed mail please?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: can you Unread mail please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you Unread mail please
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: can you Unread mail please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: rename report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: rename report.pdf to final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: renaem report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: renaem report.pdf to final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: rename report.pdf to final.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: rename report.pdf to final.pdf?
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: can you change the namme of report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you change the namme of report.pdf to final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: change the nmae of report.pdf to final.pdf please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: change the nmae of report.pdf to final.pdf please
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: call report.pdf something else, final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: call report.pdf something else, final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: call report.pdf something else, final.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: call report.pdf something else, final.pdf?
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: clal report.pdf something else, final.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: clal report.pdf something else, final.pdf
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: report.pdf should be named final.pdf instead
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf should be named final.pdf instead
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: report.pdf should be named final.pdf instead when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf should be named final.pdf instead when you get a sec
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: report.pdf should be naamed final.pdf instead
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: report.pdf should be naamed final.pdf instead
+DONE:
+  1. rename_file -> OK
+NEXT:",stop
+"GOAL: what toics have i researched so far?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what toics have i researched so far?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: Would you mind what topics have i researched so far
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Would you mind what topics have i researched so far
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: list everything in the research store
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list everything in the research store
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: i need you to list everything in the research store
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need you to list everything in the research store
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: Hey list everything in the research store
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Hey list everything in the research store
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: what notes do you already have saved
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what notes do you already have saved
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: could you What notes do you already have saved
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you What notes do you already have saved
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: waht notes do you already have saved?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: waht notes do you already have saved?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into quantum computing
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into solar energy storage
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into transformer architectures
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already loooked into quantum computing thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already loooked into quantum computing thanks
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already loooked into solar energy storage thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already loooked into solar energy storage thanks
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already loooked into transformer architectures thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already loooked into transformer architectures thanks
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into quantum computing?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into solar energy storage?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into solar energy storage?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: have you already looked into transformer architectures?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: have you already looked into transformer architectures?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: show me what has been gathered previously
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me what has been gathered previously
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: show me what has been gathered previously when you get a sec?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me what has been gathered previously when you get a sec?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: i want you to show me what has been gathered previously
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to show me what has been gathered previously
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: research quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research quantum computing thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research quantum computing thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research solar energy storage thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research solar energy storage thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: research transformer architectures thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: research transformer architectures thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: hey research quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey research quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: hey research solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey research solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: hey research transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey research transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: raed up on quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: raed up on quantum computing?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: raed up on solar energy storage?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: raed up on solar energy storage?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: raed up on transformer architectures?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: raed up on transformer architectures?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on quantum computing now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on quantum computing now
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on solar energy storage now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on solar energy storage now
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read up on transformer architectures now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read up on transformer architectures now
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out aboout quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out aboout quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out aboout solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out aboout solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out aboout transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out aboout transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about quantum computing?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about solar energy storage?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about solar energy storage?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find out about transformer architectures?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find out about transformer architectures?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather informatino on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather informatino on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather informatino on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather informatino on solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather informatino on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather informatino on transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on quantum computing?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on solar energy storage?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on solar energy storage?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on transformer architectures?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on transformer architectures?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on solar energy storage
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on transformer architectures
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on quantum computing thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on quantum computing thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on solar energy storage thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on solar energy storage thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: i need background on transformer architectures thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need background on transformer architectures thanks
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: would you mind i need background on quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind i need background on quantum computing?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: would you mind i need background on solar energy storage?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind i need background on solar energy storage?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: would you mind i need background on transformer architectures?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind i need background on transformer architectures?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study quantum computing and keep the notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study quantum computing and keep the notes
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study solar energy storage and keep the notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study solar energy storage and keep the notes
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study transformer architectures and keep the notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study transformer architectures and keep the notes
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study quantum computing and keep the notes for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study quantum computing and keep the notes for me
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study solar energy storage and keep the notes for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study solar energy storage and keep the notes for me
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study transformer architectures and keep the notes for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study transformer architectures and keep the notes for me
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study quantum computing and keep the notes when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study quantum computing and keep the notes when you get a sec
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study solar energy storage and keep the notes when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study solar energy storage and keep the notes when you get a sec
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: study transformer architectures and keep the notes when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: study transformer architectures and keep the notes when you get a sec
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: read the research i saved about quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the research i saved about quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: read the research i saved about solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the research i saved about solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: read the research i saved about transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the research i saved about transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: read research i saved about quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read research i saved about quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: read research i saved about solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read research i saved about solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: read research i saved about transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read research i saved about transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: can you read the research i saved about quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you read the research i saved about quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: can you read the research i saved about solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you read the research i saved about solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: can you read the research i saved about transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you read the research i saved about transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on quantum computing wheen you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on quantum computing wheen you get a sec
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on solar energy storage wheen you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on solar energy storage wheen you get a sec
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved notes on transformer architectures wheen you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved notes on transformer architectures wheen you get a sec
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved ntoes on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved ntoes on quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved ntoes on solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved ntoes on solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over the saved ntoes on transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the saved ntoes on transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about quantum computing now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about quantum computing now
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about solar energy storage now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about solar energy storage now
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered about transformer architectures now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered about transformer architectures now
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered aboout quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered aboout quantum computing
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered aboout solar energy storage
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered aboout solar energy storage
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: recall what you already gathered aboout transformer architectures
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: recall what you already gathered aboout transformer architectures
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: take a screenshot?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: take a screenshot?
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: capture the sreen
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: capture the sreen
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: can you Capture the screen
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you Capture the screen
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: screenshot please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: screenshot please
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: Screenshot please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Screenshot please?
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: screenshot please wheen you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: screenshot please wheen you get a sec
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: email my teammate that the build is fixed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: email my teammate that the build is fixed
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: email my teammate that the build is fixed
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Email my teammate that the build is fixed when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Email my teammate that the build is fixed when you get a sec
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: Email my teammate that the build is fixed when you get a sec
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: email my teammate that the build is fixed?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: email my teammate that the build is fixed?
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: email my teammate that the build is fixed?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: send a mail saying i will be late
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: send a mail saying i will be late
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: send a mail saying i will be late
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Send a mail saying i will be late for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Send a mail saying i will be late for me
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: Send a mail saying i will be late for me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: send a mail saaying i will be late
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: send a mail saaying i will be late
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: send a mail saaying i will be late
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: shoot an email over to the professor
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shoot an email over to the professor
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: shoot an email over to the professor
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Shoot an email over to the professor for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Shoot an email over to the professor for me
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: Shoot an email over to the professor for me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: shoot email over to the professor
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shoot email over to the professor
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: shoot email over to the professor
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Open folder D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open folder D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: open the folder D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open the folder D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: shoow me D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: shoow me D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: could you pull up D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you pull up D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: pls Let me see D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls Let me see D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp please
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: D:\Kush\2nd Year\projects\IPD\temp please?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: hey D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey D:\Kush\2nd Year\projects\IPD\temp please
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: press enter?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press enter?
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: Press enter for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Press enter for me
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: Please hit escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Please hit escape
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: hit escape? thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit escape? thanks
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: push the down arrow
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push the down arrow
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: Push down arrow
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Push down arrow
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: push the down arrow?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push the down arrow?
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: backspace once
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: backspace once
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: backspace oce
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: backspace oce
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: hey backspace once
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey backspace once
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: type hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: type the meeting notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type the meeting notes
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: type hello world for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type hello world for me
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: type the meeting notes for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type the meeting notes for me
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: tpe hello world?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tpe hello world?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: tpe the meeting notes?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tpe the meeting notes?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: write hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: write hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: write the meeting notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: write the meeting notes
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: Write hello world?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Write hello world?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: Write the meeting notes?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Write the meeting notes?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: wrrite hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wrrite hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: wrrite the meeting notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wrrite the meeting notes
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter the meeting notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter the meeting notes
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: Enter hello world?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Enter hello world?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: Enter the meeting notes?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Enter the meeting notes?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter hello world please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter hello world please?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter the meeting notes please?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter the meeting notes please?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: spell out hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: spell out hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: spell out the meeting notes
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: spell out the meeting notes
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: pls spell out hello world please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls spell out hello world please
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: pls spell out the meeting notes please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls spell out the meeting notes please
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: spell out hello world?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: spell out hello world?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: spell out the meeting notes?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: spell out the meeting notes?
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: go to https://github.com
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go to https://github.com
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: go to https://github.com? please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go to https://github.com? please
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: go to https://github.com?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go to https://github.com?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: load https://github.com in the browser
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: load https://github.com in the browser
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: load https://github.com in browser thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: load https://github.com in browser thanks
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: hey lad https://github.com in the browser
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey lad https://github.com in the browser
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: navigate to https://github.com
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: navigate to https://github.com
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: naviigate to https://github.com when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: naviigate to https://github.com when you get a sec
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: can you navigate to https://github.com
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you navigate to https://github.com
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: search for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: search for best laptops under 50000
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: search for best laptops under 50000 thankks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: search for best laptops under 50000 thankks
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: search for best laptops under 50000 thankks
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: Would you mind search for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Would you mind search for best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: Would you mind search for best laptops under 50000
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: google best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: google best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: google best laptops under 50000
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: google best laptops under 50000? please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: google best laptops under 50000? please
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: google best laptops under 50000? please
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: Google best laptops under 50000?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Google best laptops under 50000?
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: Google best laptops under 50000?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: look best laptops under 50000 up on the web
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look best laptops under 50000 up on the web
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: please look best laptops under 50000 up on the web?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please look best laptops under 50000 up on the web?
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: Hey look best laptops under 50000 up on the web
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Hey look best laptops under 50000 up on the web
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find me results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find me results for best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find me results for best laptops under 50000?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find me results for best laptops under 50000?
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find me results for best laptops under 50000 please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find me results for best laptops under 50000 please
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: web search best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: web search best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: web search best laptops under 50000 when you get a sec?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: web search best laptops under 50000 when you get a sec?
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: can you web search best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you web search best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: what does the internet say about best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what does the internet say about best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: i need you to What does the internet say about best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need you to What does the internet say about best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: Would you mind what does the internet say about best laptops under 50000
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Would you mind what does the internet say about best laptops under 50000
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: where is my mouse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: where is my mouse
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: where is my muse
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: where is my muse
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: where is my mouse now?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: where is my mouse now?
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: what are the cursor coordinates
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what are the cursor coordinates
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: What are the cursor coordinates?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: What are the cursor coordinates?
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: would you mind What are the cursor coordinates
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind What are the cursor coordinates
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: which pixel is the mouse on
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: which pixel is the mouse on
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: which pixel is the mouse on for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: which pixel is the mouse on for me
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: which pixel is the mouse on? please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: which pixel is the mouse on? please
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: look up the weather in pune
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up the weather in pune
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look up the weather in pune? now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up the weather in pune? now
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look up the weather in pune when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up the weather in pune when you get a sec
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look into monsoon patterns in pune and save what you find
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into monsoon patterns in pune and save what you find
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: look into monsoon patterns in pune and saave what you find now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into monsoon patterns in pune and saave what you find now
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: look into monsoon patterns in pune and save what you find?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into monsoon patterns in pune and save what you find?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: google quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: google quantum computing
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: google quantum computing
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: hey google quantum computing thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey google quantum computing thanks
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: hey google quantum computing thanks
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: google quantum computing for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: google quantum computing for me
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: google quantum computing for me
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: gather information on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather information on quantum computing?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather information on quantum computing?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: gather informmation on quantum computing
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: gather informmation on quantum computing
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: find ipad reviews on the web
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find ipad reviews on the web
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find ipad reviews on web
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find ipad reviews on web
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: please find ipad reviews on the web now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please find ipad reviews on the web now
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: find ipad_notes.txt on the d drive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find ipad_notes.txt on the d drive
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: find ipad_notes.txt on the d drive thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find ipad_notes.txt on the d drive thanks
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: find ipad_notes.txt on the d drive?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: find ipad_notes.txt on the d drive?
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: look up python tutorials online
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up python tutorials online
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look up python tutorials online now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up python tutorials online now
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look up python tutorials online? when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up python tutorials online? when you get a sec
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look up python_notes.txt on this machine
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up python_notes.txt on this machine
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: Hey look up python_notes.txt on this machine
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Hey look up python_notes.txt on this machine
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: look up python_notes.txt on this mahine
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look up python_notes.txt on this mahine
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: i want you to check my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to check my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: i want you to check my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Check my inbox now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Check my inbox now
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: Check my inbox now
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check whats inside D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: read the latest from my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the latest from my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: read the latest from my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: read the latest from my inbox?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the latest from my inbox?
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: read the latest from my inbox?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: i want you to read the latest from my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to read the latest from my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: i want you to read the latest from my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: can you read the file names in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you read the file names in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: anything new in my mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: anything new in my mail
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: anything new in my mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: pls anything new in my mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls anything new in my mail
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: pls anything new in my mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: can you anythinng new in my mail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you anythinng new in my mail
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: can you anythinng new in my mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: anything new in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: anything new in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: anything new in D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: anything new in D:\Kush\2nd Year\projects\IPD\temp please
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: Anything new in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Anything new in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: open my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: open my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: open my inbox? thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open my inbox? thanks
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: open my inbox? thanks
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: hey open my inbox
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey open my inbox
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: hey open my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: can you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: could you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: what have i got in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what have i got in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: hey what have i got in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey what have i got in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: what have i got in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what have i got in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: what have i got coming up
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what have i got coming up
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: What have i got coming up?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: What have i got coming up?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: could you what have i got cmoing up
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you what have i got cmoing up
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show me contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me the contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show me my schedule
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me my schedule
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show me my schedule?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me my schedule?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show me my schedule thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me my schedule thanks
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: open youtube?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open youtube?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: i need you to open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i need you to open youtube
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: open chatgpt for me?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open chatgpt for me?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: would you mind open chatgpt
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind open chatgpt
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open gmail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open gmail
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: open gmail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: open gmail?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open gmail?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: open gmail?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: hey open gmail
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey open gmail
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: hey open gmail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: i want you to open notepad now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to open notepad now
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open notepad?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open github
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open github
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: please open github
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please open github
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: Open github?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open github?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: open word when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open word when you get a sec
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: pls open word
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls open word
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch youtube
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: Launch youtube?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Launch youtube?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: pls launch youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls launch youtube
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: launch calculator
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: launch calculator?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: launch calculator?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: Launch calculator now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Launch calculator now
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: bring up twitter
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bring up twitter
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: brig up twitter when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: brig up twitter when you get a sec
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: pls bring up twitter?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls bring up twitter?
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: bring up file explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: bring up file explorer
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: brnig up file explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: brnig up file explorer
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: pls bring up file explorer?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls bring up file explorer?
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open youtube now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open youtube now
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: please open youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please open youtube
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: would you mind play lofi beats on youtube
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind play lofi beats on youtube
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: play lofi beats on youtube thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: play lofi beats on youtube thanks
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: go to amazon
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go to amazon
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: go to amazon please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go to amazon please
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: please go to amazon please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please go to amazon please
+DONE:
+  1. open_url -> OK
+NEXT:",stop
+"GOAL: look for wireless earbuds on amazon
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look for wireless earbuds on amazon
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: look for wireless earbuds on amazon now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look for wireless earbuds on amazon now
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: hey Look for wireless earbuds on amazon
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey Look for wireless earbuds on amazon
+DONE:
+  1. search_browser -> OK
+NEXT:",stop
+"GOAL: press enter now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press enter now
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: press enter when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press enter when you get a sec
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: press ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press ctrl s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: please press ctrl s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please press ctrl s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: press ctrl s?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press ctrl s?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hit escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit escape
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: would you mind hit escape thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind hit escape thanks
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: i want you to Hit escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: i want you to Hit escape
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: hit ctrl shift escape
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit ctrl shift escape
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hit ctrl shift escape?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit ctrl shift escape?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: hit ctrl shift escape please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hit ctrl shift escape please
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: press the tab key
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press the tab key
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: press the tab key please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press the tab key please
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: please press the tab key
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please press the tab key
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: press alt and tab together
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press alt and tab together
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: press alt and tab together now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press alt and tab together now
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: perss alt and tab together
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: perss alt and tab together
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: tap delete
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tap delete
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: tap delete when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tap delete when you get a sec
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: tap delete please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tap delete please
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: tap ctrl alt delete
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tap ctrl alt delete
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: tap ctrl alt delete?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tap ctrl alt delete?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: would you mind tap ctrl alt delete
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind tap ctrl alt delete
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: push f5
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push f5
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: I want you to push f5
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I want you to push f5
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: push f5 thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push f5 thanks
+DONE:
+  1. press_key -> OK
+NEXT:",stop
+"GOAL: push ctrl f5
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push ctrl f5
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: push ctrl f5 for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push ctrl f5 for me
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: push ctrl f5 now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: push ctrl f5 now
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: capture the screen
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: capture the screen
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: capture the screen when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: capture the screen when you get a sec
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: capture the screen?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: capture the screen?
+DONE:
+  1. take_screenshot -> OK
+NEXT:",stop
+"GOAL: press windows shift s
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: press windows shift s
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: Press windows shift s thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Press windows shift s thanks
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: could you press windows shift s?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you press windows shift s?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",stop
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: Open D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Open D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: list D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: Tll me whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Tll me whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer?
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: Pull up D:\Kush\2nd Year\projects\IPD\temp in explorer now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Pull up D:\Kush\2nd Year\projects\IPD\temp in explorer now
+DONE:
+  1. open_folder -> OK
+NEXT:",stop
+"GOAL: read out the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: read out the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: please read out the files in D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please read out the files in D:\Kush\2nd Year\projects\IPD\temp for me
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: can you read out the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you read out the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",stop
+"GOAL: would you mind tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: would you mind tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",continue
+"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. organize_files -> OK
+NEXT:",stop
+"GOAL: pls move report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls move report.pdf into D:\Kush\archive
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: please move report.pdf into D:\Kush\archive thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please move report.pdf into D:\Kush\archive thanks
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: hey move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp? thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: move report.pdf out of D:\Kush\2nd Year\projects\IPD\temp? thanks
+DONE:
+  1. move_file -> OK
+NEXT:",stop
+"GOAL: remove report.pdf frrom D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: remove report.pdf frrom D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: remove report.pdf from D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. delete_item -> OK
+NEXT:",stop
+"GOAL: look into solar panels
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into solar panels
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: look into solar panels when you get sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into solar panels when you get sec
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: look into slar panels
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: look into slar panels
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: go back over the notes on solar panels
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over the notes on solar panels
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: go back over notes on solar panels for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: go back over notes on solar panels for me
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: Go back over the notes on solar panells
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Go back over the notes on solar panells
+DONE:
+  1. read_research -> OK
+NEXT:",stop
+"GOAL: show me everything about rust
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything about rust
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: show me everything abut rust?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything abut rust?
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: show me everything about russt
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything about russt
+DONE:
+  1. research_topic -> OK
+NEXT:",stop
+"GOAL: show me everything you have researched
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything you have researched
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: show me everything you have researched?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show me everything you have researched?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: pls show me everything you have researched?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls show me everything you have researched?
+DONE:
+  1. list_research -> OK
+NEXT:",stop
+"GOAL: open notepad please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad please
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: please open notepad thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: please open notepad thanks
+DONE:
+  1. open_app -> OK
+NEXT:",stop
+"GOAL: open notepad using the start menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad using the start menu
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: open notepad ussing the start menu now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: open notepad ussing the start menu now
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: hey open notepad using the start menu?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey open notepad using the start menu?
+DONE:
+  1. open_application_gui -> OK
+NEXT:",stop
+"GOAL: check my inbox? thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: check my inbox? thanks
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: check my inbox? thanks
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: chck my inbox?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: chck my inbox?
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: chck my inbox?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: email the team that the build is fixed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: email the team that the build is fixed
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: email the team that the build is fixed
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: email the team that build is fied
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: email the team that build is fied
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: email the team that build is fied
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: can you email the team that the biuld is fixed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: can you email the team that the biuld is fixed
+DONE:
+  1. send_email -> OK
+NEXT:",stop
+"GOAL: can you email the team that the biuld is fixed
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: what meetings do i have tomorrow
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what meetings do i have tomorrow
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: what meetings do i have tomorrow
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: what meetings do i have tomorrow?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: what meetings do i have tomorrow?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: what meetings do i have tomorrow?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: I want you to what meetings do i have tomorrow
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I want you to what meetings do i have tomorrow
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: I want you to what meetings do i have tomorrow
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",continue
+"GOAL: add a meeting tomorrow at 4pm
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add a meeting tomorrow at 4pm
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: add a meeting tomorrow at 4pm?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add a meeting tomorrow at 4pm?
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: add a meeting tomorrow at 4pm now?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: add a meeting tomorrow at 4pm now?
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: Any new mail now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Any new mail now
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: Any new mail now
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: any new mail?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: any new mail?
+DONE:
+  1. get_unread_emails -> OK
+NEXT:",stop
+"GOAL: any new mail?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: Wait until a new email arrives please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Wait until a new email arrives please
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: Wait until a new email arrives please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: wait until a new email arives thanks
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wait until a new email arives thanks
+DONE:
+  1. wait_for_new_email -> OK
+NEXT:",stop
+"GOAL: wait until a new email arives thanks
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",continue
+"GOAL: show my schedule
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show my schedule
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show my schedule?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show my schedule?
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: show my schedule please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: show my schedule please
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",stop
+"GOAL: book friday morning for the review
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: book friday morning for the review
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: pls book friday morning for the review
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls book friday morning for the review
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: would you mind book friday morning for the review for me
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: would you mind book friday morning for the review for me
+DONE:
+  1. create_event -> OK
+NEXT:",stop
+"GOAL: type hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: I need you to type hello world
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: I need you to type hello world
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: type hello worlld
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: type hello worlld
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: click
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: click
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: click now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: click now
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: clikc
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: clikc
+DONE:
+  1. click -> OK
+NEXT:",stop
+"GOAL: enter my name in the box
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter my name in the box
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter my name in box
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter my name in box
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: enter my name in the box? when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: enter my name in the box? when you get a sec
+DONE:
+  1. type_text -> OK
+NEXT:",stop
+"GOAL: right click to get the menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: right click to get the menu
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: could you right click to get the menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: could you right click to get the menu
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: Right click to get menu
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Right click to get menu
+DONE:
+  1. right_click -> OK
+NEXT:",stop
+"GOAL: get the mouse position
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get the mouse position
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: pls get the mouse position
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls get the mouse position
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: get the mouse position please
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: get the mouse position please
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: set the mouse position to 500 300
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: set the mouse position to 500 300
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: pls set the mouse position to 500 300
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls set the mouse position to 500 300
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: set the mouse postion to 500 300
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: set the mouse postion to 500 300
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: pls Tell me the cursor coordinates
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls Tell me the cursor coordinates
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: hey tell me cursor coordinates
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey tell me cursor coordinates
+DONE:
+  1. get_mouse_position -> OK
+NEXT:",stop
+"GOAL: change the cursor coordinates to 100 200
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: change the cursor coordinates to 100 200
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: Change the cursor coordinates to 100 200?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: Change the cursor coordinates to 100 200?
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: change the cursor coordinates to 100 200 when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: change the cursor coordinates to 100 200 when you get a sec
+DONE:
+  1. move_mouse -> OK
+NEXT:",stop
+"GOAL: hey how big is report.pdf?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: hey how big is report.pdf?
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: how big is report.pdf? when you get a sec
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: how big is report.pdf? when you get a sec
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp now
+DONE:
+  1. list_directory -> OK
+NEXT:",stop
+"GOAL: when was report.pdf last changed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: when was report.pdf last changed
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: wen was report.pdf last changed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: wen was report.pdf last changed
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: when was report.pdf laast changed
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: when was report.pdf laast changed
+DONE:
+  1. get_file_metadata -> OK
+NEXT:",stop
+"GOAL: whee is report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: whee is report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop
+"GOAL: pls wehre is report.pdf
+DONE: (nothing yet)
+NEXT:",continue
+"GOAL: pls wehre is report.pdf
+DONE:
+  1. search_files -> OK
+NEXT:",stop

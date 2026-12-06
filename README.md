@@ -178,8 +178,9 @@ $env:TOOL_SELECTION="flat"; .\venv\Scripts\python.exe main.py
 | `POLICY_MODEL` | `lfm2.5-2.6b` | Ollama tag of the policy model |
 | `FULL_PLAN_MODEL` | Hammer2.1 tag | Model used by `full_plan` mode |
 | `TOOL_SELECTION` | `core` | `core` = lean fixed tool set (fast); `flat` = all tools; `hierarchical` = Laya-routed (**not recommended**, see below) |
-| `POLICY_CORE_TOOLS` | 15 tools (GUI + read-only file lookup) | Comma-separated tool names for `core` mode. A tool missing here is only reachable via the slower full-set escalation |
+| `POLICY_CORE_TOOLS` | 21 tools + `goal_complete` (GUI, read-only file lookup, organiser, read-only mail/calendar, research) | Comma-separated tool names for `core` mode. A tool missing here is only reachable via the slower full-set escalation |
 | `ALLOW_FILE_DELETE` | `0` | `1` lets the agent permanently delete files (`delete_item`). **Blocked by default** — deletion is irreversible |
+| `RESEARCH_STORE` | `research_store/` | Where `research_topic` saves fetched page text for later re-reading |
 | `HISTORY_RESULT_CHARS` | `600` | Max characters of each past result shown to the policy (keeps long file listings from bloating the prompt) |
 | `MAX_STEPS` | `12` | Hard cap on loop length |
 | `HISTORY_WINDOW` | `8` | How many past steps the policy sees |
@@ -192,10 +193,15 @@ $env:TOOL_SELECTION="flat"; .\venv\Scripts\python.exe main.py
 
 ### Tool scope caveat
 
-`core` mode sends 15 tools: apps, web, keyboard, mouse, screenshot, plus the read-only
-file lookups `search_files` and `list_directory`. Email/calendar tools and the
-file-*changing* tools (`move_file`, `copy_file`, `rename_file`, `create_folder`,
-`delete_item`) are **not** in it. If the policy needs a missing tool it automatically
+`core` mode sends 21 tools plus `goal_complete`: apps, web, keyboard, mouse,
+screenshot, the read-only file lookups `search_files` and `list_directory`, the
+one-shot organiser `organize_files` and `open_folder`, the **read-only** mail and
+calendar tools `get_unread_emails` and `get_upcoming_events`, and the three research
+tools (`research_topic`, `read_research`, `list_research`).
+
+Deliberately **not** in it: `send_email` and `create_event` (they act outside this
+machine, so they stay behind the escalation step) and the file-*changing* tools
+(`move_file`, `copy_file`, `rename_file`, `create_folder`, `delete_item`). If the policy needs a missing tool it automatically
 escalates to the full tool set (costing one extra model call), but for tasks that
 routinely need them, either add the names to `POLICY_CORE_TOOLS` or run with
 `TOOL_SELECTION=flat`.
@@ -210,6 +216,44 @@ whether `Kush` counts as `KUSH`. Other listings are capped at 20 entries.
 `search_files` stops at 100 matches, and a search of a whole drive can take over a
 minute because it walks every directory. `delete_item` is disabled unless you set
 `ALLOW_FILE_DELETE=1`.
+
+**Research tools — web content the agent can actually read.** `search_browser` only
+*opens* a page and returns `True`; nothing the page says ever reaches the model. That
+made every "research X and write it up" goal impossible: the policy had to invent the
+content. The `research` category closes that gap.
+
+| Tool | What it does |
+|---|---|
+| `research_topic(query, max_sources=3)` | Searches the web, reads the top pages, **saves their text to disk**, returns a short digest + a `research_id` |
+| `read_research(research_id, start=0, max_chars=1500)` | Reads the saved text back, one window at a time. Never touches the network |
+| `list_research(query="")` | Lists what is already stored, by this run or any earlier one |
+
+The store is the point. A 2.6B policy cannot hold several thousand words in context, and
+`HISTORY_RESULT_CHARS` truncates every past result anyway — so the model is never asked
+to remember the material. `research_topic` returns only a digest, and says in the result
+string where the rest lives:
+
+```
+OK: researched 'agentic ai' — 2 source(s) read and SAVED.
+STORED AS research_id='res_001'  (24905 characters on disk).
+You do NOT need to remember this text. To read it later, call:
+    read_research(research_id='res_001')
+```
+
+Those two facts lead the result deliberately, because later prompts truncate it. Ids are
+short and sequential (`res_001`) rather than timestamps, since a small model has to copy
+them back accurately; `read_research` also accepts the topic text as a fallback.
+
+The store lives in `research_store/` (gitignored, override with `RESEARCH_STORE`) and
+**persists across runs**, so a later session can `list_research` and re-read what an
+earlier one gathered. All three tools are in `POLICY_CORE_TOOLS`, and all three are in
+the planner's read-only set, so the redundancy guard stops the agent re-fetching a topic
+it already has.
+
+Implementation uses only `urllib` and `html.parser` from the standard library — no new
+dependency, no API key. Search goes through DuckDuckGo's lite endpoint; pages are capped
+at 400 KB fetched and 20 000 characters stored per source, with a short delay between
+fetches.
 
 `hierarchical` mode exists but is **not** recommended: Laya was designed to classify a
 single explicit request, and cannot reliably predict the *next* step's category mid-task,
@@ -301,8 +345,10 @@ src/
       slm_fallback.py       SLM fallback when Laya is unsure
   tools/
     registry.py             Tool catalogue + JSON schemas
+    research/               Web research: fetch -> extract -> save to disk -> re-read
     application/ browser/ interaction/ file_explorer/
 runs/                       Per-run logs (gitignored)
+research_store/             Saved web research, keyed by research_id (gitignored)
 DOCS/                       Background research & design notes
 tests/                      Model probes and experiments
 ```

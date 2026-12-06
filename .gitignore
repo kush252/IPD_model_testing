@@ -83,3 +83,25 @@ credentials.json
 token.json
 *credentials*
 *token*
+
+# Saved web research (fetched page text, not source)
+research_store/
+
+# Browser-download duplicates, e.g. ".gitignore (1)", "token (1).json".
+# These appear when a file is re-downloaded; they are never wanted in the repo.
+* (1).*
+* (2).*
+* (1)
+* (2)
+
+# Research pipeline: logs and the Laya checkpoint cache are regenerable.
+# The built dataset in research/dataset/out/ IS committed on purpose -- it is the
+# artifact, and a reviewer should be able to read the exact rows a result came from.
+research/**/*.log
+research/**/__pycache__/
+
+# Third-party corpora (~90 MB, four different licences). research/external/raw/
+# has its own .gitignore; this is a belt-and-braces duplicate so the data cannot
+# be committed by accident from the repo root.
+research/external/raw/*
+!research/external/raw/.gitignore

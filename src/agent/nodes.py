@@ -4,6 +4,45 @@ from . import config
 from .state import AgentState
 from .router.brain import categorize_with_laya, select_tool_with_laya
 from .router.parser import parse_request
+
+# ── E-mail triage safety ─────────────────────────────────────────────────────
+# Triage replies autonomously by design. A reply is still only sent once it has passed
+# the quality checks below (real sender, not bulk mail, not an echo of the original);
+# anything that fails them is skipped rather than sent badly.
+# Set ALLOW_EMAIL_SEND=0 to save replies as Gmail drafts for review instead of sending.
+ALLOW_EMAIL_SEND = os.environ.get("ALLOW_EMAIL_SEND", "1") not in ("0", "", "false", "False")
+
+# Model that WRITES triage prose. Hammer is a function-calling action model and writes
+# poor prose; the general policy model is a much better writer.
+TRIAGE_MODEL = os.environ.get("TRIAGE_MODEL", "lfm2.5-2.6b")
+
+# Senders already actioned in a given run, so one e-mail is never answered twice even if
+# the policy calls get_unread_emails repeatedly.
+_TRIAGED = {}
+
+# Mail that asks nothing of the recipient. Replying to it is noise at best.
+_AUTOMATED_HINTS = ("noreply", "no-reply", "donotreply", "do-not-reply", "notifications@",
+                    "mailer-daemon", "unsubscribe", "newsletter", "this is an automated")
+
+
+def _norm_words(text):
+    import re as _re
+    return _re.sub(r"[^a-z0-9 ]+", " ", (text or "").lower()).split()
+
+
+def _is_echo(body, source):
+    """True if the reply is really a copy of the message it is answering.
+
+    A small model handed an e-mail will often continue it instead of replying to it —
+    the failure that produced replies opening with the original's own first line. Any
+    run of 7+ identical words shared with the source means it copied rather than wrote.
+    """
+    b, s = _norm_words(body), _norm_words(source)
+    if len(b) < 7:
+        return False
+    shingles = {" ".join(s[i:i + 7]) for i in range(max(0, len(s) - 6))}
+    return any(" ".join(b[i:i + 7]) in shingles for i in range(len(b) - 6))
+
 from .memory.storage import create_run, append_step, update_step_verified, get_recent_steps
 from .planner import (
     generate_full_plan, generate_next_action, GOAL_COMPLETE_SIGNAL,
@@ -19,7 +58,15 @@ MAX_IDENTICAL_ACTIONS = 3     # abort if the policy proposes the same action thi
 # has to be informative (and bounded) because the policy reads it on the next step.
 _FILE_LIST_TOOLS = {"search_files", "list_directory", "get_all_file_names"}
 _FILE_BOOL_TOOLS = {"move_file", "copy_file", "rename_file", "create_folder", "delete_item"}
-_FILE_TOOLS = _FILE_LIST_TOOLS | _FILE_BOOL_TOOLS | {"get_file_metadata"}
+_FILE_TOOLS = (_FILE_LIST_TOOLS | _FILE_BOOL_TOOLS
+               | {"get_file_metadata", "organize_files", "open_folder"})
+# Research tools format their own result (always starting "OK:" or "ERROR:") and say
+# where the full text was stored, so it is passed through untouched.
+_RESEARCH_TOOLS = {"research_topic", "read_research", "list_research"}
+# Gmail/Calendar READ tools also return a structured "OK:" / "ERROR:" result. The LLM
+# verifier was marking valid results (a real event list, a real inbox) as failures, so
+# the policy kept retrying the same read -- which re-fired e-mail triage every time.
+_EMAIL_READ_TOOLS = {"get_unread_emails", "get_upcoming_events"}
 _PATH_ARGS = ("directory", "source", "destination", "old_path", "new_path", "path")
 MAX_LISTED = 20  # entries shown from a listing/search result
 
@@ -95,6 +142,8 @@ def _format_search_result(args: dict, items: list) -> str:
 def _format_tool_result(tool_name: str, args: dict, result) -> str:
     """Turn a file tool's raw return value into a result the policy can act on.
     Always starts with 'OK:' or 'ERROR:' so success is unambiguous."""
+    if tool_name in _RESEARCH_TOOLS:
+        return str(result)      # already begins with OK: / ERROR: and names the store
     if tool_name == "search_files":
         return _format_search_result(args, list(result or []))
     if tool_name in _FILE_LIST_TOOLS:
@@ -296,12 +345,12 @@ def verify_node(state: AgentState) -> AgentState:
         print(f"[Verifier] DRY RUN → step {step_count} auto-verified=True")
         return {"step_verified": True, "goal_satisfied": step_count >= MAX_STEPS}
 
-    if state.get("selected_tool") in _FILE_TOOLS:
+    if state.get("selected_tool") in (_FILE_TOOLS | _RESEARCH_TOOLS | _EMAIL_READ_TOOLS):
         # File tools report a structured 'OK:' / 'ERROR:' result, so success is decided
         # directly. The LLM verifier can misread a valid "no matches found" as a failure,
         # which would make the policy needlessly repeat the same search.
         step_ok = tool_result.startswith("OK:")
-        print(f"[Verifier] file tool -> step_ok={step_ok} (deterministic)")
+        print(f"[Verifier] file/research tool -> step_ok={step_ok} (deterministic)")
     else:
         step_ok = verify_step(
             goal=goal,
@@ -381,6 +430,29 @@ def browser_tool_node(state: AgentState) -> AgentState:
     return {"selected_tool": tool_name, "tool_arguments": args}
 
 
+def research_tool_node(state: AgentState) -> AgentState:
+    """Node 3E: pick the right research tool.
+
+    Deterministic on purpose: a request to re-read or list what is already stored
+    must never hit the network, because the whole point of the store is that
+    gathered material is paid for once.
+    """
+    target = state.get("parsed_target", state["request"])
+    raw = str(state.get("request", "")).lower()
+    print("[Node] Routing research tool\u2026")
+
+    found_id = re.search(r"res_\d+", raw)
+    if found_id:
+        tool_name, args = "read_research", {"research_id": found_id.group(0)}
+    elif any(k in raw for k in ("list research", "stored research",
+                                "already researched", "what have i researched")):
+        tool_name, args = "list_research", {}
+    else:
+        tool_name, args = "research_topic", {"query": target}
+    print(f"[Research] tool='{tool_name}' | args={args}")
+    return {"selected_tool": tool_name, "tool_arguments": args}
+
+
 def application_tool_node(state: AgentState) -> AgentState:
     """Node 3B: Laya selects exact app tool; always passes clean app name."""
     target = state.get("parsed_target", state["request"])
@@ -448,9 +520,11 @@ def execute_tool_node(state: AgentState) -> AgentState:
         type_text, press_key, press_hotkey, move_mouse,
         click, double_click, right_click, get_mouse_position, take_screenshot
     )
+    from src.tools.research import research_topic, read_research, list_research
     from src.tools.file_explorer import (
         search_files, move_file, copy_file, rename_file, list_directory,
-        get_all_file_names, create_folder, get_file_metadata, delete_item
+        get_all_file_names, create_folder, organize_files, open_folder,
+        get_file_metadata, delete_item
     )
 
     def _press_hotkey_wrapper(**kwargs):
@@ -472,10 +546,13 @@ def execute_tool_node(state: AgentState) -> AgentState:
         "move_mouse": move_mouse, "click": click, "double_click": double_click,
         "right_click": right_click, "get_mouse_position": get_mouse_position,
         "take_screenshot": take_screenshot,
+        "research_topic": research_topic, "read_research": read_research,
+        "list_research": list_research,
         # File explorer
         "search_files": search_files, "move_file": move_file, "copy_file": copy_file,
         "rename_file": rename_file, "list_directory": list_directory,
         "get_all_file_names": get_all_file_names, "create_folder": create_folder,
+        "organize_files": organize_files, "open_folder": open_folder,
         "get_file_metadata": get_file_metadata, "delete_item": delete_item,
     }
 
@@ -557,7 +634,7 @@ def email_triage_node(state: AgentState) -> AgentState:
                 "criteria": {
                     "SCHEDULE": "The email provides a specific time and date for a meeting or event that should be scheduled. (Do not use this if they are just asking if you are free).",
                     "REPLY": "The email asks a question, proposes an idea, or explicitly requests a response. Use this if they ask if you are free.",
-                    "IGNORE": "The email is an FYI, newsletter, spam, or does not require any response."
+                    "IGNORE": "The email is an FYI, newsletter, job alert, promotional or automated notification, spam, or anything else that does not ask the reader for a response. If nobody is waiting on an answer, choose this."
                 }
             }
         }
@@ -619,27 +696,125 @@ def email_triage_node(state: AgentState) -> AgentState:
             state["tool_result"] += action_msg
 
     elif "REPLY" in decision:
-        print("[Email Triage] Extracting reply details with SLM...")
-        prompt = f"Extract the sender's email address and generate a short polite reply for this email:\n{email_text}\nReturn ONLY a JSON object with keys: to, subject, body."
-        try:
-            res = ollama.chat(model=OLLAMA_MODEL, messages=[{"role": "user", "content": prompt}], options={"temperature": 0.0})
-            content = res.get("message", {}).get("content", "{}")
-            print(f"[Email Triage] SLM Output: {content.strip()}")
-            data = _extract_json(content)
-            from src.tools.browser.email_tools import send_email
-            to = data.get("to", "unknown@example.com")
-            print(f"[Email Triage] Executing send_email to '{to}'...")
-            result = send_email(
-                to=to,
-                subject=data.get("subject", "Re:"),
-                body=data.get("body", "Received.")
+        from src.tools.browser.email_tools import send_email, create_draft, get_my_email
+
+        def _skip(reason):
+            msg = f"\n\n[Triage Action] No reply: {reason}"
+            print(msg.strip())
+            state["tool_result"] = state.get("tool_result", "") + msg
+
+        # (a) Never answer automated or bulk mail. A job alert, newsletter or no-reply
+        #     notification asks nothing of the recipient.
+        if any(h in email_text.lower() for h in _AUTOMATED_HINTS):
+            _skip("looks like automated or bulk mail, which expects no reply")
+            return {"tool_result": state.get("tool_result", "")}
+
+        # (b) Take the recipient from the e-mail's own From header, never from the model.
+        #     An invented address sends a stranger someone else's correspondence.
+        m_from = re.search(r"From:[^\n]*?([\w.+-]+@[\w-]+\.[\w.-]+)", email_text)
+        if not m_from:
+            _skip("could not determine the sender's address from the e-mail")
+            return {"tool_result": state.get("tool_result", "")}
+        to = m_from.group(1)
+
+        # (c) One reply per sender per run, however often the policy re-reads the inbox.
+        seen = _TRIAGED.setdefault(state.get("run_folder", ""), set())
+        if to in seen:
+            _skip(f"{to} was already answered in this run")
+            return {"tool_result": state.get("tool_result", "")}
+
+        # (d) Tell the writer WHO IT IS. Without an identity the model signs
+        #     "[Your Name]", or the recipient's name, or the reader's own name.
+        my_email = get_my_email()
+        my_name = (os.environ.get("AGENT_OWNER_NAME")
+                   or (my_email.split("@")[0].replace(".", " ").title() if my_email else "Me"))
+        print(f"[Email Triage] Writing reply as {my_name} <{my_email}> to {to} "
+              f"using {TRIAGE_MODEL}...")
+        # A long thread drowns a 2.6B model and makes it copy rather than answer, so only
+        # the part that actually has to be responded to is shown.
+        source = email_text[:1200]
+        sender_name = (re.search(r"From:\s*([^<\n]+?)\s*<", email_text) or
+                       re.search(r"From:\s*([^\n@]+)@", email_text))
+        sender_name = sender_name.group(1).strip() if sender_name else "there"
+
+        def _build_prompt(strict):
+            p = (
+                f"Write a short e-mail REPLY.\n\n"
+                f"You are {my_name} <{my_email}>. You RECEIVED the message below from "
+                f"{sender_name} <{to}>. Write what {my_name} sends BACK.\n\n"
+                f"=== EXAMPLE ===\n"
+                f"Message received:\n"
+                f"From: Priya <priya@example.com>\n"
+                f"Subject: Project sync\n"
+                f"Hi {my_name}, are you free Thursday at 3pm to go through the report?\n\n"
+                f"Correct reply:\n"
+                f'{{"subject": "Re: Project sync", "body": "Hi Priya,\\n\\nThursday at 3pm '
+                f'works for me. I will have the report ready to go through.\\n\\nBest regards,'
+                f'\\n{my_name}"}}\n'
+                f"=== END EXAMPLE ===\n\n"
+                f"Now do the same for this one.\n"
+                f"Message received:\n{source}\n\n"
+                f"Rules:\n"
+                f"- Greet {sender_name}, the SENDER. Never greet {my_name}.\n"
+                f"- Sign exactly '{my_name}'. Never '[Your Name]' or any placeholder.\n"
+                f"- Write NEW sentences answering the message. Do NOT copy, quote or "
+                f"continue any sentence from it.\n"
+                f"- 40-80 words, polite and specific.\n"
+                f'- Subject starts with "Re: ".\n\n'
+                f'Return ONLY JSON: {{"subject": "Re: ...", "body": "..."}}'
             )
-            action_msg = f"\n\n[Triage Action] Sent Reply: {result}"
+            if strict:
+                p += ("\n\nIMPORTANT: your previous attempt simply repeated the original "
+                      "message. Write the reply in your OWN words. Do not reuse its phrasing.")
+            return p
+
+        try:
+            subject = body = None
+            for attempt in range(2):
+                res = ollama.chat(
+                    model=TRIAGE_MODEL,
+                    messages=[{"role": "user", "content": _build_prompt(attempt > 0)}],
+                    options={"temperature": 0.3 + 0.2 * attempt},
+                )
+                content = res.get("message", {}).get("content", "{}")
+                print(f"[Email Triage] attempt {attempt + 1} output: {content.strip()[:220]}")
+                data = _extract_json(content)
+
+                cand_subject = (data.get("subject") or "Re:").strip()
+                if not cand_subject.lower().startswith("re:"):
+                    cand_subject = "Re: " + cand_subject
+                cand_body = (data.get("body") or "").strip()
+                for ph in ("[Your Name]", "[your name]", "[Name]", "[name]"):
+                    cand_body = cand_body.replace(ph, my_name)
+
+                if not cand_body:
+                    print("[Email Triage] empty body, retrying…")
+                    continue
+                if _is_echo(cand_body, source):
+                    print("[Email Triage] reply echoes the original message, retrying…")
+                    continue
+                subject, body = cand_subject, cand_body
+                break
+
+            if not body:
+                # Sending a copy of someone's own e-mail back at them is worse than
+                # sending nothing, so the run reports it instead.
+                _skip("could not write a reply that was not a copy of the original")
+                return {"tool_result": state.get("tool_result", "")}
+
+            seen.add(to)
+            if ALLOW_EMAIL_SEND:
+                result = send_email(to=to, subject=subject, body=body)
+                action_msg = f"\n\n[Triage Action] Sent Reply to {to}: {result}"
+            else:
+                result = create_draft(to=to, subject=subject, body=body)
+                action_msg = (f"\n\n[Triage Action] DRAFTED for review (NOT sent) to {to}: "
+                              f"{result} — set ALLOW_EMAIL_SEND=1 to send automatically.")
             print(action_msg.strip())
-            state["tool_result"] += action_msg
+            state["tool_result"] = state.get("tool_result", "") + action_msg
         except Exception as e:
             action_msg = f"\n\n[Triage Action] Failed to reply: {e}"
             print(action_msg.strip())
-            state["tool_result"] += action_msg
+            state["tool_result"] = state.get("tool_result", "") + action_msg
 
     return {"tool_result": state.get("tool_result", "")}

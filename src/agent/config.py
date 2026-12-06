@@ -63,7 +63,10 @@ POLICY_CORE_TOOLS = [
         "open_app,open_application_gui,open_url,search_browser,"
         "type_text,press_key,press_hotkey,"
         "click,double_click,right_click,move_mouse,take_screenshot,"
+        "get_unread_emails,get_upcoming_events,"  # Gmail / Calendar read (read-only, no send)
         "search_files,list_directory,"      # read-only file lookups
+        "organize_files,open_folder,"       # one-shot organiser + show a folder (both ported from A)
+        "research_topic,read_research,list_research,"   # web content -> disk -> re-read
         "goal_complete",
     ).split(",") if t.strip()
 ]

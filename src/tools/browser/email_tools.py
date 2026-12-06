@@ -89,6 +89,43 @@ def send_email(to: str, subject: str, body: str):
     except Exception as e:
         return f"An error occurred sending the email: {e}"
 
+def get_my_email() -> str:
+    """The authenticated Gmail account's own address, used so a generated reply can be
+    signed and addressed correctly instead of guessing who it is written by."""
+    try:
+        creds = get_google_credentials()
+        service = build('gmail', 'v1', credentials=creds)
+        return service.users().getProfile(userId='me').get('emailAddress', '')
+    except Exception as e:
+        print(f"[email_tools] could not read own address: {e}")
+        return ""
+
+
+def create_draft(to: str, subject: str, body: str):
+    """Save an e-mail as a Gmail DRAFT instead of sending it.
+
+    Used when automatic sending is disabled, so a machine-written reply can be reviewed
+    by a human before it reaches anyone.
+    """
+    try:
+        creds = get_google_credentials()
+        service = build('gmail', 'v1', credentials=creds)
+
+        message = EmailMessage()
+        message.set_content(body)
+        message['To'] = to
+        message['From'] = 'me'
+        message['Subject'] = subject
+
+        encoded_message = base64.urlsafe_b64encode(message.as_bytes()).decode()
+        draft = service.users().drafts().create(
+            userId="me", body={'message': {'raw': encoded_message}}
+        ).execute()
+        return f"Draft saved for review. Draft Id: {draft['id']}"
+    except Exception as e:
+        return f"An error occurred creating the draft: {e}"
+
+
 def wait_for_new_email(poll_interval_seconds: int = 15):
     """
     Continuously polls the Gmail API until a new email arrives in the inbox.

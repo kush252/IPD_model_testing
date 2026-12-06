@@ -1,0 +1,22 @@
+{
+ "any new mail": "neg:read_vs_write#2",
+ "check my inbox": "neg:mailbox_vs_filesystem#0",
+ "how big is <file>": "neg:about_vs_inside#0",
+ "move <file> into <dir2>": "neg:bulk_vs_single#1",
+ "open chatgpt": "neg:url_vs_app#0",
+ "open notepad": "neg:url_vs_app#1",
+ "open the folder <dir>": "neg:mailbox_vs_filesystem#3",
+ "open word": "neg:url_vs_app#2",
+ "open youtube": "neg:url_vs_app#0",
+ "organise the files in <dir>": "neg:bulk_vs_single#0",
+ "play lofi beats on youtube": "neg:url_vs_app#0",
+ "press enter": "neg:one_key_vs_combo#0",
+ "press the printscreen key": "neg:key_vs_capture#0",
+ "remove <file> from <dir>": "neg:move_copy_rename#3",
+ "search for cheap flights to goa": "neg:search_vs_research#0",
+ "take a screenshot": "neg:key_vs_capture#0",
+ "tell me the cursor coordinates": "neg:pointer_read_vs_move#1",
+ "tidy up <dir>": "neg:bulk_vs_single#1",
+ "wait until a new email arrives": "neg:read_vs_write#2",
+ "where is <file>": "neg:about_vs_inside#1"
+}
