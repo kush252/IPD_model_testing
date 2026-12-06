@@ -1,6 +1,6 @@
 # Router dataset & evaluation — methodology record
 
-**Status:** 2026-12-06. Dataset built and validated; fine-tuning not yet run.
+**Status:** 2026-12-06. Dataset built and validated; **fine-tune run and scored** — bench macro-F1 0.380 → 0.943, confidence gate 0/257 → 242/257. Full results, caveats and remaining gaps in [RESULTS.md](RESULTS.md). The baseline in §1 below is unchanged and is still the comparison point.
 **Scope:** System B (autoregressive, LFM2.5-2.6B planner + Laya router), 33 tools in
 5 categories.
 
@@ -363,11 +363,21 @@ reporting stop-accuracy, which the degenerate always-stop policy wins.
    none of this transfers. *Highest priority — everything else depends on it.*
 2. **Review `research/external/out/review_desktop.csv`** (488 rows, most-doubtful
    first; 226 are low/medium confidence and carry most of the value).
-3. **Run the fine-tune** (`laya-train` / `finetune()`), then re-run
-   `eval_baseline.py` for the fourth arm. Report macro-F1 and pair accuracy, not
-   accuracy.
+3. ~~**Run the fine-tune.**~~ **Done** 2026-12-06, 120 s on one T4. macro-F1
+   **0.943** vs 0.380 baseline; see [RESULTS.md](RESULTS.md). Still outstanding from
+   this item: **per-axis minimal-pair accuracy was not computed** (baseline 0.609,
+   3/7 axes fully correct) — this is the ungameable metric and the most
+   important missing number. `research/kaggle_cell7_followup.py` computes it.
 4. **Recalibrate.** `fit_temperature_map` and `fit_abstention_thresholds`.
-   `MIN_TYPE_N = 10` is reachable; `MIN_BUCKET_N = 2000` is not.
+   `MIN_TYPE_N = 10` is reachable; `MIN_BUCKET_N = 2000` is not. The run's own fit
+   returned **0.313** at `target_error=0.10` (vs the shipped 0.72), but the fitted
+   temperature hit the **[0.5, 5] clamp**, so confidences are improved rather than
+   calibrated. Re-fit on held-out bench, not the 104-item in-sample slice.
+4b. **Diagnose MFT 0.82.** MFT is the easiest slice and came out weakest, with INV at
+   1.00 — the inverse of the memorised-vocabulary signature. Most likely the two
+   unresolved conventions in item 6 below, not the model. Read the 6 failing rows.
+4c. **Train the 6-class head** (`cat6_train.csv`). Only the 5-class head exists, so
+   there is no `out_of_scope` abstention class in the trained artifact yet.
 5. **Add state-conditioned irrelevance rows** — the §7.3 gap. CLINC-OOS supplies the
    material.
 6. Two unresolved conventions: whether bare `research X` also needs `read_research`;

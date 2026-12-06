@@ -369,6 +369,11 @@ locally. The download is ~1 GB, so there is no reason to do it more than once.
 
 ---
 
+> **This run has happened.** Results, caveats and what is still untested:
+> [RESULTS.md](RESULTS.md). Macro-F1 **0.380 -> 0.943**, gate firing **0/257 ->
+> 242/257**, trained in 120 s. The sections below are kept as the recipe; the
+> "numbers to beat" table now has a third column with what was actually scored.
+
 ## Reference numbers to beat
 
 Measured zero-shot on these exact 257 bench rows (`research/dataset/out/baseline.json`):
@@ -378,6 +383,7 @@ Measured zero-shot on these exact 257 bench rows (`research/dataset/out/baseline
 | as shipped (4 criteria, request only) | 0.288 | 0.152 |
 | request only, 5 categories | 0.370 | 0.262 |
 | **full state, 5 categories** | **0.506** | **0.380** |
+| **fine-tuned, full state** (2026-12-06) | **0.946** | **0.943** |
 
 **Report macro-F1, not accuracy.** The zero-shot model predicted `application` for 170
 of 257 rows, so accuracy is inflated by that class being 27% of bench.
@@ -415,4 +421,12 @@ bare-label criteria list in the training order. Also:
    `fit_abstention_thresholds` rather than guessing. `MIN_TYPE_N = 10` is reachable;
    `MIN_BUCKET_N = 2000` is not, at this dataset size.
 
-Train first, though — if the numbers don't move, none of the wiring is worth doing.
+**The numbers moved, so all four of these are now worth doing.** Item 4 has an
+answer to start from: `fit_abstention_thresholds` returned **0.313** at
+`target_error=0.10`, but on the 104-item in-sample calibration slice. Re-fit on the
+257 held-out bench rows before committing a value — `research/kaggle_cell7_followup.py`
+section (B) sweeps it and reports the coverage cost at each threshold.
+
+Note also that the fitted temperature landed **on the [0.5, 5] clamp**, so the
+confidences are not calibrated, only improved. Do not treat 0.842 mean confidence as
+a probability. See RESULTS.md.
