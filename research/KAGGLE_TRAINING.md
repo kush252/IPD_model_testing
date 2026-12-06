@@ -195,6 +195,100 @@ Then repeat cells 4–5 with `cat6_train.csv` / `cat6_bench.csv` for the deploya
 
 ---
 
+## Step 4 - getting the trained model out
+
+Check what you are moving first:
+
+```python
+!du -sh /kaggle/working/laya-router-cat
+!ls -la /kaggle/working/laya-router-cat
+```
+
+Expect roughly 800 MB - 1 GB (safetensors + config JSON). Which route you want depends
+on where the model needs to end up.
+
+### Route A - onto your laptop, to wire into `brain.py`
+
+1. **Save Version** (top right) -> *Save & Run All (Commit)*. Nothing in
+   `/kaggle/working` survives the session otherwise.
+2. When it finishes, open the notebook's **Output** tab.
+3. Download `laya-router-cat.zip` (cell 6 already made it), or download the folder.
+4. Unzip it next to the project and point `laya.load()` at that path.
+
+This is what you want if the goal is running the fine-tuned router locally.
+
+### Route B - as a Kaggle Dataset, to reuse inside Kaggle
+
+Better when you want to evaluate in a fresh notebook, train the `cat6` head in a
+second run, or just not retrain every time you reopen Kaggle.
+
+**B1. From the UI (simplest, no API token):**
+
+1. **Save Version** -> *Save & Run All (Commit)* and let it finish.
+2. Notebook -> **Output** tab.
+3. Click **New Dataset** (top right of the output panel).
+4. Give it a title, pick visibility, **Create**.
+
+Kaggle copies the output straight into a new dataset. In the next notebook, add it via
+**+ Add Input** and load with:
+
+```python
+import laya
+router = laya.load("/kaggle/input/laya-router-cat/laya-router-cat", device="cuda")
+```
+
+(Check the exact path with `!ls /kaggle/input/<slug>` - whether there is a nested folder
+depends on how it was packaged.)
+
+**B2. From the notebook with the API** (useful once you are iterating and want it
+scripted):
+
+First put your credentials in **Add-ons -> Secrets** as `KAGGLE_USERNAME` and
+`KAGGLE_KEY` (from your kaggle.com account page -> *Create New Token*), then:
+
+```python
+import json, os
+from kaggle_secrets import UserSecretsClient
+
+us = UserSecretsClient()
+os.environ["KAGGLE_USERNAME"] = us.get_secret("KAGGLE_USERNAME")
+os.environ["KAGGLE_KEY"]      = us.get_secret("KAGGLE_KEY")
+
+USER = os.environ["KAGGLE_USERNAME"]
+SRC  = "/kaggle/working/laya-router-cat"
+SLUG = "laya-router-cat"
+
+with open(f"{SRC}/dataset-metadata.json", "w") as f:
+    json.dump({
+        "title": "Laya router fine-tuned (5-way category)",
+        "id": f"{USER}/{SLUG}",
+        "licenses": [{"name": "other"}],   # the base checkpoint is Apache-2.0
+    }, f, indent=1)
+
+# --dir-mode zip matters: the default ('skip') silently SKIPS subdirectories,
+# so a nested checkpoint layout would upload incomplete.
+!kaggle datasets create -p {SRC} --dir-mode zip
+```
+
+To push a later run over the same dataset instead of creating a second one:
+
+```python
+!kaggle datasets version -p {SRC} -m "epochs=6, cat6 head" --dir-mode zip
+```
+
+### Which to pick
+
+Do **both**, in this order: B1 first (one click, and it means a crashed or expired
+session has not cost you the training run), then A when you are ready to wire it in
+locally. The download is ~1 GB, so there is no reason to do it more than once.
+
+> Note on licensing if you ever make the dataset public: the base checkpoint
+> `convaiinnovations/laya` is Apache-2.0, so a fine-tune of it carries that lineage.
+> The training data is ours. Keep it **private** unless you have decided to release,
+> since nothing here has been reviewed for publication yet.
+
+---
+
 ## Reference numbers to beat
 
 Measured zero-shot on these exact 257 bench rows (`research/dataset/out/baseline.json`):
