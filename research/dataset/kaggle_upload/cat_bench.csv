@@ -1,0 +1,817 @@
+text,label
+"GOAL: open notepad, write a summary of my upcoming schedule, and save it
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: open notepad, write a summary of my upcoming schedule, and save it
+DONE:
+  1. get_upcoming_events -> OK
+NEXT:",application
+"GOAL: open notepad, write a summary of my upcoming schedule, and save it
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_app -> OK
+NEXT:",interaction
+"GOAL: open notepad, write a summary of my upcoming schedule, and save it
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_app -> OK
+  3. type_text -> OK
+NEXT:",interaction
+"GOAL: open notepad, write a summary of my upcoming schedule, and save it
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:",interaction
+"GOAL: search for peft fine tuning then take a screenshot then open word type 'fine tuning methods' and hotpress ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE:
+  1. search_browser -> OK
+NEXT:",browser
+"GOAL: search the web for weather in Mumbai, then open github.com
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: check my unread emails
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: check my unread emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: research transformer architecture then read the stored research
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: research transformer architecture then read the stored research
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: check what research is already stored, then research agentic ai only if it is missing
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: find all the presentation files in D:\Kush\2nd Year\projects\IPD\temp, create a folder called Presentations and move them there
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: find all the presentation files in D:\Kush\2nd Year\projects\IPD\temp, create a folder called Presentations and move them there
+DONE:
+  1. search_files -> OK
+NEXT:",file_explorer
+"GOAL: find all the presentation files in D:\Kush\2nd Year\projects\IPD\temp, create a folder called Presentations and move them there
+DONE:
+  1. search_files -> OK
+  2. create_folder -> OK
+NEXT:",file_explorer
+"GOAL: copy all the notes from D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: copy all the notes from D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+DONE:
+  1. list_directory -> OK
+NEXT:",file_explorer
+"GOAL: check the file size of report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: delete the empty folder D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: shift report.pdf to the D:\Kush\archive folder
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: group the documents in D:\Kush\2nd Year\projects\IPD\temp by topic
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: read the research i saved about agentic ai
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: search youtube for python tutorials
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: search youtube for python tutorials
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: start notepad from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: double click to open the selected icon
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: right click
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Right click when you get a sec
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: please Right click
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open the context menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Open the conteext menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open the cnotext menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: delete report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: please delete report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: delete report.pdf?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hunt down report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hunt dwn report.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: could you hunt down report.pdf when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: is report.pdf on this machine
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Is report.pdf on this machine for me
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: is report.pdf on this machine please
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hit ctrl c
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Hit ctrl c?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Hit ctrl c for me
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: start notepad
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start paint
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start notepad now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start paint now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start notepad when you get a sec?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator when you get a sec?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start paint when you get a sec?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start notepad from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start paint from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start notepad from the command line?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator from the command line?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start paint from the command line?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to Start notepad from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to Start calculator from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to Start paint from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch notepad through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch calculator through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch paint through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to launch notepad through the terminal?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to launch calculator through the terminal?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to launch paint through the terminal?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to lauunch notepad through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to lauunch calculator through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i want you to lauunch paint through the terminal
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open notepad using the command prompt
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open calculator using the command prompt
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open paint using the command prompt
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open notepad using the command prompt?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open calculator using the command prompt?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open paint using the command prompt?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open notepad ussing the command prompt thanks
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open calculator ussing the command prompt thanks
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open paint ussing the command prompt thanks
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit the windows key and open notepad
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit the windows key and open calculator
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit the windows key and open paint
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: Hit the windows key and open notepad?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: Hit the windows key and open calculator?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: Hit the windows key and open paint?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit windows key and open notepad
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit windows key and open calculator
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: hit windows key and open paint
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start notepad
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start calculator
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start paint
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start notepad now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start calculator now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start paint now
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start notepad?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start calculator?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: use windows search to start paint?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: I need you to click
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: click please
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: what is on my calendar this week when you get sec
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: what is on my calendar this week when you get sec
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: what is on my calendar this week?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: what is on my calendar this week?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: read me my schedule
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: can you read me my schedule?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: Read me my schedule when you get a sec
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: How many items are in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: how may items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: i need you to read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: shift report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hey shift report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: shift report.pdf to D:\Kush\archive when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: drag the pointer over to 800 400
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: i need you to drag the pointer over to 800 400
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: please drg the pointer over to 800 400
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: file away everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: file away everything in D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: file awya everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: arrange D:\Kush\2nd Year\projects\IPD\temp by type
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: would you mind arrange D:\Kush\2nd Year\projects\IPD\temp by type
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: arrange D:\Kush\2nd Year\projects\IPD\temp by type when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: i want you to any new mail?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: i want you to any new mail?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: Pls any new mail
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: Pls any new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: do i have unread messages
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: do i have unreead messages
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: do i have unread messagges
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: look into quantum computing and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: look into solar energy storage and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: look into transformer architectures and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: would you mind look into quantum computing and gather what you find?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: would you mind look into solar energy storage and gather what you find?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: would you mind look into transformer architectures and gather what you find?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: look ino quantum computing and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: look ino solar energy storage and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: look ino transformer architectures and gather what you find
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: open up the stored material about quantum computing
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: open up the stored material about solar energy storage
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: open up the stored material about transformer architectures
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: Open up the stored material about quantum computing?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: Open up the stored material about solar energy storage?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: Open up the stored material about transformer architectures?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: can you open up the stored material about quantum computing for me
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: can you open up the stored material about solar energy storage for me
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: can you open up the stored material about transformer architectures for me
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: snap what is on screen
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: snap what is on screen?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: snap what is on screen? thanks
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: get a picture of the display
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: hey get a pictuer of the display
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: get a picture of the display please
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: drop my partner a message about the report
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: drop my partner a message abouut the report
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: drop my partner a message about the report please
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: write to the team and tell them it is done
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: write to the team and tell them it is done?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: write to the team and tell them it is done thanks
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: tae me to D:\Kush\2nd Year\projects\IPD\temp now
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: i want to look at D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Can you i want to look at D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: I want to look at D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: would you mind prress the printscreen key
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: press printscreen key
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: just hit space
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: can you just hit space
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: just hit space?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: key in hello world
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: key in the meeting notes
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Would you mind key in hello world
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Would you mind key in the meeting notes
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: key in hello world?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: key in the meeting notes?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open https://github.com
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: open https://github.com thanks
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: i need you to open https://github.com
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: visit https://github.com
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: visit https://github.com now
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: visit https://github.com thanks
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: pull up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: Plul up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: Pls pull up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: find out the capital of peru
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: please find out the capital of peru
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: find out the capital of peru?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: find out everything about peru and store it
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: find out everything about peru and store it?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: can you find out everything about peru and store it?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: list everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hey list everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: List everything in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp for me?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Organise files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Organise files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: i need you to make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: move report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: could you move report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: moove report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: copy report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Coopy report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: copy report.pdf to D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: put report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: put report.pdf in D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: put report.pdf in D:\Kush\archive? thanks
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: duplicate report.pdf in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: duplicate report.pdf in D:\Kush\archive for me
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: duplicate report.pdf in D:\Kush\archive for me?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: research electric vehicles
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: please Research electric vehicles
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: pls research electric vheicles
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: read the research you saved on electric vehicles
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: read the research you saved on elecctric vehicles
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: read the research you saved on electric vehicles when you get a sec
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: start calculator
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator please
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator from the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator from the command line when you get a sec
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: start calculator frrom the command line
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch word
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch word please
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launcch word?
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch word by typing it into windows search
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch word by typign it into windows search
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: launch word by typng it into windows search
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: write the heading
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: wriet the heading
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: write the heading now?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: double click to open it
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: double click to open it?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: doble click to open it for me
+DONE: (nothing yet)
+NEXT:",interaction
