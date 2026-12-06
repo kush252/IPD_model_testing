@@ -276,6 +276,86 @@ To push a later run over the same dataset instead of creating a second one:
 !kaggle datasets version -p {SRC} -m "epochs=6, cat6 head" --dir-mode zip
 ```
 
+### Route C - when the browser download just will not work
+
+A ~1 GB download from the Output tab fails often: the browser times out, or the
+connection drops and there is no resume. Three ways around it, cheapest first.
+
+**C1. Split it into browser-sized pieces (no tokens needed).**
+
+In the notebook:
+
+```python
+!cd /kaggle/working && split -b 90M laya-router-cat.zip laya-part-
+!ls -lh /kaggle/working/laya-part-*
+!rm /kaggle/working/laya-router-cat.zip   # so the Output tab is not ~2 GB
+```
+
+Save Version, then download each `laya-part-aa`, `laya-part-ab`, ... from the Output
+tab. Each is 90 MB, which browsers handle fine. Rejoin on your laptop in Git Bash
+(order matters, and the glob sorts correctly):
+
+```bash
+cat laya-part-* > laya-router-cat.zip
+unzip laya-router-cat.zip
+```
+
+The real advantage: if one piece fails you re-download only that piece.
+
+**C2. Kaggle CLI from your laptop (most reliable overall).**
+
+Skips the browser entirely. One-time setup:
+
+1. kaggle.com -> your avatar -> **Settings** -> **API** -> *Create New Token*.
+   This downloads `kaggle.json`.
+2. Put it at `C:/Users/KUSH/.kaggle/kaggle.json`.
+3. Install the CLI into the project venv:
+
+```bash
+./venv/Scripts/python.exe -m pip install kaggle
+```
+
+Then pull the notebook's committed output (the slug is from the notebook URL,
+`kaggle.com/code/<user>/<slug>`):
+
+```bash
+./venv/Scripts/kaggle.exe kernels output <user>/<notebook-slug> -p ./laya-out
+```
+
+Or, if you published it as a Dataset via Route B:
+
+```bash
+./venv/Scripts/kaggle.exe datasets download -d <user>/laya-router-cat -p . --unzip
+```
+
+**C3. Hugging Face Hub as a relay (resumable, best on a bad connection).**
+
+`huggingface_hub` is already installed locally, so only the upload side needs setting
+up. Add an HF token (hf.co -> Settings -> Access Tokens, **write** scope) to Kaggle
+**Add-ons -> Secrets** as `HF_TOKEN`, then in the notebook:
+
+```python
+from kaggle_secrets import UserSecretsClient
+from huggingface_hub import HfApi, create_repo
+
+tok  = UserSecretsClient().get_secret("HF_TOKEN")
+REPO = "<your-hf-username>/laya-router-cat"
+
+create_repo(REPO, private=True, repo_type="model", token=tok, exist_ok=True)
+HfApi().upload_folder(folder_path="/kaggle/working/laya-router-cat",
+                      repo_id=REPO, repo_type="model", token=tok)
+print("uploaded:", REPO)
+```
+
+Locally:
+
+```bash
+./venv/Scripts/python.exe -c "from huggingface_hub import snapshot_download; print(snapshot_download('<your-hf-username>/laya-router-cat', token='hf_...'))"
+```
+
+`snapshot_download` resumes interrupted transfers and verifies file hashes, which the
+browser does not. Keep the repo **private** - it holds a model trained on our data.
+
 ### Which to pick
 
 Do **both**, in this order: B1 first (one click, and it means a crashed or expired
