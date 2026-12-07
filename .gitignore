@@ -108,3 +108,6 @@ research/external/raw/*
 
 # Trained checkpoints pulled down from Kaggle (808 MB each) - never commit
 models/
+
+# upload staging zips rebuilt by hand from out/*.csv
+research/dataset/out/*.zip
