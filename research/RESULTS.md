@@ -1443,3 +1443,101 @@ runs, so `research/live_run.py` against the recorded baseline (plan 83% of wall
 clock, 26-31 s/step) is still the honest end-to-end check. And the head has home
 advantage on labelling, so the right next measurement is a human adjudication of
 the disagreements rather than another automated sweep.
+
+## The confidence gate was answering the wrong question
+
+`FAST_PATH_CONFIDENCE` was 0.90, a number with nothing behind it. The only
+fitted gate in the repo is `research/gate_fit.json`, and it is the *category*
+head's, over 408 rows with 2 errors, carrying its own caveat: "fitted on 2
+errors; a default, not a calibrated value."
+
+Having the paired head/planner data made it possible to fit the threshold
+against something real. The composite system is: confidence above T, trust the
+head; below T, pay for the planner. Over the 70 paired rows:
+
+| T | accuracy | deferrals | s/step |
+|---|---|---|---|
+| 0.00 | **0.957** | 0 | 0.40 |
+| 0.50–0.70 | 0.943 | 1 | 0.64 |
+| 0.80–0.98 | 0.957 | 2 | 0.95 |
+| 0.99 | 0.900 | 14 | 5.45 |
+| 1.01 (always planner) | 0.543 | 70 | 28.86 |
+
+**The accuracy-optimal threshold is 0.0 — never defer.** Nothing beats it, and
+the reason is structural rather than a quirk of this sample. For a gate to pay
+off it must sit *above* the rows where the head is wrong and the planner right,
+and *below* the rows where the head is right and the planner wrong. Here:
+
+- rescuable rows: **1**, at confidence 0.7954
+- rows a firing gate breaks: **30**, the lowest at confidence 0.1002
+
+A gate would have to be above 0.7954 and below 0.1002 simultaneously. The sets
+overlap, so no threshold exists. Crediting the planner every defensible
+labelling-convention row (8 of them, taking it to 0.657) leaves the gate
+3-rescuable against 24-broken — still impossible, now needing to be above
+0.9892 and below 0.1002. **The conclusion does not depend on how the convention
+rows are scored.**
+
+Worth noting against my own earlier framing: 2 of the head's 3 errors are
+`list_research` → `research_topic`, itself an unsettled axis. The generosity
+cuts both ways.
+
+### What a confidence number cannot express
+
+Being wrong costs different amounts for different tools. A wrong `open_url`
+costs a browser tab. A wrong `organize_files` moves a directory. A wrong
+`press_hotkey` does whatever the focused window does with that chord — its
+effect is not bounded by the tool at all.
+
+So gate 0 declines two classes outright, at any confidence:
+
+| class | tools |
+|---|---|
+| irreversible | `send_email` `delete_item` `move_file` `rename_file` `organize_files` `create_event` |
+| injection | `type_text` `press_key` `press_hotkey` `click` `double_click` `right_click` `move_mouse` |
+
+`arg_extract.DEFER` already declined most of these, for its own unrelated
+reason — a second path is not inferable from one sentence. Auditing what the
+fast path could actually reach turned up four it did **not** decline:
+`organize_files`, `type_text`, `press_key`, `press_hotkey`. Their arguments are
+perfectly extractable; extractability was never the question. They are 12.0% of
+the bench (81/677), leaving **68.2% on the fast path**.
+
+The concrete case that makes this more than tidiness: the head's only
+injection-class error on the paired sample was `press_hotkey` → `press_key` at
+confidence **0.7954** — caught today only because 0.90 happens to sit above it.
+That is luck, and the accuracy-optimal threshold would have spent it.
+
+Head accuracy by class on the paired sample:
+
+| class | rows | head accuracy |
+|---|---|---|
+| irreversible | 2 | 1.000 |
+| injection | 11 | 0.909 |
+| reversible | 57 | 0.965 |
+
+**Two rows is not evidence.** That sample licenses no claim that the head is
+safe on irreversible tools, and that absence is a reason for gate 0 rather than
+against it.
+
+### Honest accounting of what this is
+
+This is a policy choice dressed in measurement, and the measurement only
+supports half of it. The data says the confidence gate cannot work. It does
+*not* say gate 0 is the right replacement — that rests on an argument about
+blast radius which no bench of composed goals can settle, because the bench
+never actually moves a file. What the data does say is that gate 0 costs 12.0%
+of steps, which is the price of the argument.
+
+`research/test_gate0.py` pins the behaviour: all 13 unbounded tools declined at
+confidence 1.0, still declined with `FAST_PATH_CONFIDENCE` forced to 0.0 (gate
+0 must precede gate 1 or lowering the threshold would expose them), five
+reversible tools still reaching the fast path, and `STATS` reconciling so
+`report()` cannot print a tidy lie.
+
+### Still unmeasured
+
+The ~70x is per covered step on composed bench goals. End-to-end against the
+recorded live baseline (plan 83% of wall clock, 26–31 s/step) has not been run,
+because it needs the tool-head checkpoint on this machine. Until that runs,
+the speed claim is "measured per step, not measured per task."
