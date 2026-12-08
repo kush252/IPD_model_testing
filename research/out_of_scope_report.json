@@ -1,0 +1,35 @@
+{
+ "checkpoint": "D:\\Kush\\2nd Year\\projects\\IPD_models_testing\\src\\agent\\router\\..\\..\\..\\models/laya-router-cat-v3",
+ "gate": 0.35,
+ "source": "research/external/out/review_desktop.csv",
+ "n_rows": 488,
+ "n_unique": 488,
+ "out_of_scope": {
+  "n": 421,
+  "mean_conf": 0.6895,
+  "median_conf": 0.8997,
+  "p10": 0.127,
+  "p90": 0.9565,
+  "above_gate": 323,
+  "above_gate_frac": 0.7672,
+  "above_0.9": 210
+ },
+ "in_scope": {
+  "n": 67,
+  "mean_conf": 0.7986,
+  "median_conf": 0.9123,
+  "p10": 0.2985,
+  "p90": 0.9605,
+  "above_gate": 60,
+  "above_gate_frac": 0.8955,
+  "above_0.9": 37
+ },
+ "oos_category_distribution": {
+  "application": 88,
+  "browser": 61,
+  "file_explorer": 75,
+  "interaction": 185,
+  "research": 12
+ },
+ "caveat": "out_of_scope is the dataset builder's rule, not a gold label. correct_tool is empty for all 488 rows; the in_scope rows still need human review and no accuracy is claimed for them."
+}

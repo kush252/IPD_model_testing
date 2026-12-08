@@ -131,3 +131,5 @@ research/oldsplit/
 research/kstage/
 research/local_eval/
 research/kstage/
+research/out_of_scope_preds.csv
+research/v3report_rerun/

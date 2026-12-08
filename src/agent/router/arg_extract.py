@@ -113,8 +113,15 @@ _METHOD_TAIL = re.compile(
     re.I)
 
 #: Politeness and filler, possibly stacked: "now please thanks".
+#
+#: `thank+s` rather than `thanks` so a doubled letter from the typo augmenter
+#: ("thankks") is absorbed too. That cost one of three precision errors in the
+#: 2026-12-08 eval. Written as a general tolerance rather than a literal
+#: "thankks" alternative: enumerating observed misspellings is whack-a-mole,
+#: and a survey of every trailing word in all three splits found no other
+#: misspelt filler occurring even three times, so there is no list to enumerate.
 _FILLER_TAIL = re.compile(
-    r"(?:[\s,?.!]*\b(?:please|pls|thanks|thank\s*you|now|for\s*me|asap|"
+    r"(?:[\s,?.!]*\b(?:please|pls|thank+s|thank\s*you|now|for\s*me|asap|"
     r"if\s+you\s+can|when\s+you\s+get\s+a\s+sec|would\s+you|ok|okay)\b)+"
     r"[\s,?.!]*$", re.I)
 
@@ -178,6 +185,14 @@ def _path(text: str) -> Optional[str]:
     last = max((i for i, t in enumerate(toks) if "\\" in t), default=0)
     v = " ".join(toks[:last + 1]).strip()
     v = _PATH_TAIL.sub("", v).strip()
+
+    # Strip trailing punctuation AGAIN, after the truncation above.
+    # The earlier .strip(".?!") ran on the whole match, which for
+    # "what is inside D:\Kush\...\temp? now" ends in "now" -- so it removed
+    # nothing, and the truncation then kept "...\temp?" with the question mark
+    # welded to the final token. That was one of three precision errors in the
+    # 2026-12-08 eval. Only punctuation is stripped, never a path character.
+    v = v.rstrip(" \t.?!,;:")
     return v or None
 
 

@@ -53,7 +53,26 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
 
 DATA = os.path.join(HERE, "dataset", "out")
-BASE = os.path.join(ROOT, "fine_tune_output")
+
+# Base: checkpoint v3 if it is present, else v2. The encoder matters here
+# because it is FROZEN -- only the head is trained -- so the base's encoder is
+# the entire representation the head gets to work with, and v3's is tuned on
+# exactly these GOAL:/DONE:/NEXT: rows.
+#
+# CAVEAT THIS BUYS, stated because it weakens a gate elsewhere:
+#   fast_path.py's third gate is "the 5-way category head agrees with
+#   get_tool_category(the tool head's choice)". If the tool head is a frozen
+#   v3 encoder with a new head on top, the two heads SHARE that encoder, so
+#   they will agree partly because they share representations rather than
+#   because two independent models reached the same conclusion. The agreement
+#   is then a weaker check than it looks.
+#   The Kaggle version (research/kaggle/cell_tool_head.py) trains from STOCK
+#   laya with the encoder unfrozen precisely to avoid this. Prefer that
+#   checkpoint when it exists; this path is the CPU-only fallback.
+BASE = next((p for p in (os.path.join(ROOT, "models", "laya-router-cat-v3"),
+                         os.path.join(ROOT, "fine_tune_output"))
+             if os.path.exists(os.path.join(p, "questions.json"))),
+            os.path.join(ROOT, "fine_tune_output"))
 OUT = os.path.join(ROOT, "fine_tune_tool_head")
 
 
@@ -65,7 +84,16 @@ def rows(name):
 def main():
     tr = rows("tool_train.csv")
     bn = rows("tool_bench.csv")
-    labels = sorted({r["label"] for r in tr})
+    # Order of FIRST APPEARANCE, not sorted. laya.train derives the label list
+    # that way and the question spec is a list in that order, so sorting here
+    # would print a label order that does not match the checkpoint's.
+    labels, _seen = [], set()
+    for r in tr:
+        v = r["label"].strip()
+        if v and v not in _seen:
+            _seen.add(v)
+            labels.append(v)
+    print("base  : %s" % BASE)
     print("train %d rows, %d tools | bench %d rows" % (len(tr), len(labels), len(bn)))
 
     unseen = {r["label"] for r in bn} - set(labels)
