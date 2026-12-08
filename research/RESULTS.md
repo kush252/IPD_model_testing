@@ -500,6 +500,21 @@ anything; the eval cell labels them as such.
 The old failure mode is gone. Predicted-to-gold ratios are now 0.93–1.07 across all
 five classes, against `application` 2.03× and `interaction` 0.40× before.
 
+## Reproducibility: the run is bit-exact
+
+The Kaggle session died before the checkpoint was saved, so the whole notebook was
+re-run from scratch. The second run reproduced the first exactly: `epoch_loss`
+identical to all 16 significant figures
+(`[0.7719571817565479, 0.4322318588887562, 0.4890548504598573, 0.37915895252706167]`),
+temperature 4.776401996612549, the same 10 errors on the same rows at the same
+confidences, and every slice figure unchanged. The only difference in the entire
+output was wall-clock, 240 s versus 233 s.
+
+`seed: 0` is in the training config, so this establishes **determinism, not
+robustness**. It means the figures below are exactly regenerable. It says nothing
+about how much of 0.976 is seed luck -- that needs a run at a different seed, which
+has not been done.
+
 ## Caveat that has to travel with the 0.939
 
 **68% of the clauses in composed bench goals appear verbatim as a clause in some
