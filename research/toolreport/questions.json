@@ -1,0 +1,41 @@
+{
+  "label": {
+    "type": "choice",
+    "instructions": "Classify the input into the correct category.",
+    "criteria": [
+      "open_app",
+      "type_text",
+      "press_hotkey",
+      "press_key",
+      "get_upcoming_events",
+      "open_application_cmd",
+      "click",
+      "take_screenshot",
+      "search_browser",
+      "open_url",
+      "get_unread_emails",
+      "create_event",
+      "research_topic",
+      "read_research",
+      "list_directory",
+      "search_files",
+      "create_folder",
+      "open_folder",
+      "organize_files",
+      "move_file",
+      "copy_file",
+      "rename_file",
+      "get_all_file_names",
+      "get_file_metadata",
+      "delete_item",
+      "list_research",
+      "send_email",
+      "wait_for_new_email",
+      "open_application_gui",
+      "move_mouse",
+      "double_click",
+      "right_click",
+      "get_mouse_position"
+    ]
+  }
+}

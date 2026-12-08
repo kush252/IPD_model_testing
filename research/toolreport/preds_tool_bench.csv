@@ -1,0 +1,3179 @@
+gold,pred,correct,cat_correct,conf,depth,text
+click,right_click,0,1,0.5351,0,"GOAL: left click mouse
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9909,0,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.9897,1,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9909,2,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9888,3,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.9897,4,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9913,1,"GOAL: search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9917,0,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+press_key,type_text,0,1,0.9683,1,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.986,2,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9813,3,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.99,4,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+  3. open_app -> OK
+  4. type_text -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9922,1,"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+open_app,open_app,1,1,0.9912,0,"GOAL: open chrome and go to github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9925,1,"GOAL: open chrome and go to github.com
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9911,0,"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_url,open_url,1,1,0.9885,1,"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.992,1,"GOAL: search the web for the weather in Mumbai, then open the website github.com
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+list_research,list_research,1,1,0.9902,0,"GOAL: list what research is already stored
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.988,0,"GOAL: check what research is already stored, then research agentic ai only if it is missing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_directory,list_directory,1,1,0.9884,0,"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me if a folder named browser exists
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_files,list_directory,0,1,0.9921,0,"GOAL: what all is there inside the KUSH folder in D
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+list_directory,list_directory,1,1,0.9918,1,"GOAL: what all is there inside the KUSH folder in D
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9912,0,"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9919,1,"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+move_file,move_file,1,1,0.9921,0,"GOAL: move report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.991,0,"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9895,0,"GOAL: do i have any pdf files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9911,0,"GOAL: tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9919,1,"GOAL: tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+research_topic,research_topic,1,1,0.9896,0,"GOAL: gather information on electric vehicles
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: research vector databases and summarise the main points
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9921,1,"GOAL: research vector databases and summarise the main points
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+wait_for_new_email,wait_for_new_email,1,1,0.9918,0,"GOAL: wait until a new email arrives
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+wait_for_new_email,wait_for_new_email,1,1,0.9918,1,"GOAL: wait until a new email arrives
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9913,0,"GOAL: any new mail
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9909,1,"GOAL: any new mail
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9911,0,"GOAL: read my latest emails
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9911,1,"GOAL: read my latest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9909,0,"GOAL: open spotify using the start menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9904,0,"GOAL: right click at 600 400
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.989,0,"GOAL: press ctrl shift escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+copy_file,copy_file,1,1,0.9916,0,"GOAL: i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+copy_file,copy_file,1,1,0.9917,0,"GOAL: i need you to i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+copy_file,copy_file,1,1,0.9916,0,"GOAL: pls i want a second copy of report.pdf under D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+right_click,right_click,1,1,0.9907,0,"GOAL: open the context menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+right_click,type_text,0,1,0.1947,0,"GOAL: Open the conteext menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+right_click,type_text,0,1,0.2457,0,"GOAL: open the cnotext menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9918,0,"GOAL: double click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9922,0,"GOAL: Double click?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9911,0,"GOAL: double clicck
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9903,0,"GOAL: open it with two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9907,0,"GOAL: i want you to open it with two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+double_click,double_click,1,1,0.9905,0,"GOAL: open it wth two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+delete_item,delete_item,1,1,0.3024,0,"GOAL: bin report.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+delete_item,open_folder,0,1,0.1035,0,"GOAL: bin report.pdf?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+delete_item,open_folder,0,1,0.7974,0,"GOAL: i want you to bin report.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9916,0,"GOAL: is report.pdf on this machine
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9909,0,"GOAL: Is report.pdf on this machine for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9905,0,"GOAL: is report.pdf on this machine please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9911,0,"GOAL: fire up notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_app,open_app,1,1,0.9916,0,"GOAL: fire up calculator
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_app,open_app,1,1,0.9914,0,"GOAL: I need you to fire up notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_app,open_app,1,1,0.9916,0,"GOAL: I need you to fire up calculator
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_app,open_app,1,1,0.9911,0,"GOAL: fier up notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_app,open_app,1,1,0.9916,0,"GOAL: fier up calculator
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9917,0,"GOAL: run notepad via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.992,0,"GOAL: run calculator via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9909,0,"GOAL: can you run notepad via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: can you run calculator via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9921,0,"GOAL: run notepad via cmd when you get sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9925,0,"GOAL: run calculator via cmd when you get sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9919,0,"GOAL: open notepad using the command prompt
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9924,0,"GOAL: open calculator using the command prompt
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9924,0,"GOAL: open notepad using the command prompt?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9925,0,"GOAL: open calculator using the command prompt?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9914,0,"GOAL: open notepad ussing the command prompt thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: open calculator ussing the command prompt thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+click,click,1,1,0.992,0,"GOAL: I need you to click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+click,click,1,1,0.9919,0,"GOAL: click please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9912,0,"GOAL: How many items are in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+list_directory,list_directory,1,1,0.991,0,"GOAL: how may items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9911,0,"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9912,0,"GOAL: Make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9911,0,"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9912,0,"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,list_directory,0,1,0.1651,0,"GOAL: can you new folder Backups in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+move_file,move_file,1,1,0.1002,0,"GOAL: report.pdf belongs in D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+move_file,search_files,0,1,0.9902,0,"GOAL: could you report.pdf belongs in D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+move_file,search_files,0,1,0.9855,0,"GOAL: report.pdf belongs in D:\Kush\archive?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9893,0,"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9887,0,"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9904,0,"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9897,0,"GOAL: arrange D:\Kush\2nd Year\projects\IPD\temp by type
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9885,0,"GOAL: would you mind arrange D:\Kush\2nd Year\projects\IPD\temp by type
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.99,0,"GOAL: arrange D:\Kush\2nd Year\projects\IPD\temp by type when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+get_unread_emails,get_unread_emails,1,1,0.9903,0,"GOAL: whats in my mailbox
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9889,1,"GOAL: whats in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9899,0,"GOAL: whtas in my mailbox
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9898,1,"GOAL: whtas in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9902,0,"GOAL: Wahts in my mailbox
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9897,1,"GOAL: Wahts in my mailbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9907,0,"GOAL: catch me up on my email
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9911,1,"GOAL: catch me up on my email
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9912,0,"GOAL: catch me up on my email when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.991,1,"GOAL: catch me up on my email when you get a sec
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9906,0,"GOAL: Catch me up on my email?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9905,1,"GOAL: Catch me up on my email?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+rename_file,rename_file,1,1,0.9913,0,"GOAL: call report.pdf something else, final.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+rename_file,rename_file,1,1,0.9914,0,"GOAL: call report.pdf something else, final.pdf?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+rename_file,rename_file,1,1,0.982,0,"GOAL: clal report.pdf something else, final.pdf
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+list_research,list_research,1,1,0.9903,0,"GOAL: list everything in the research store
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,list_research,1,1,0.9894,0,"GOAL: i need you to list everything in the research store
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,list_research,1,1,0.9905,0,"GOAL: Hey list everything in the research store
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9879,0,"GOAL: have you already looked into quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.989,0,"GOAL: have you already looked into solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9898,0,"GOAL: have you already looked into transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9875,0,"GOAL: have you already loooked into quantum computing thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9885,0,"GOAL: have you already loooked into solar energy storage thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9886,0,"GOAL: have you already loooked into transformer architectures thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.989,0,"GOAL: have you already looked into quantum computing?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9892,0,"GOAL: have you already looked into solar energy storage?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+list_research,research_topic,0,1,0.9902,0,"GOAL: have you already looked into transformer architectures?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9896,0,"GOAL: gather information on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9894,0,"GOAL: gather information on solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9898,0,"GOAL: gather information on transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: gather informatino on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: gather informatino on solar energy storage
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9903,0,"GOAL: gather informatino on transformer architectures
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: gather information on quantum computing?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9905,0,"GOAL: gather information on solar energy storage?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: gather information on transformer architectures?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9913,0,"GOAL: capture the sreen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+take_screenshot,take_screenshot,1,1,0.9915,0,"GOAL: can you Capture the screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+send_email,send_email,1,1,0.9919,0,"GOAL: email my teammate that the build is fixed
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9918,1,"GOAL: email my teammate that the build is fixed
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9919,0,"GOAL: Email my teammate that the build is fixed when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9913,1,"GOAL: Email my teammate that the build is fixed when you get a sec
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9922,0,"GOAL: email my teammate that the build is fixed?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9915,1,"GOAL: email my teammate that the build is fixed?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9919,0,"GOAL: drop my partner a message about the report
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9919,0,"GOAL: drop my partner a message abouut the report
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9921,0,"GOAL: drop my partner a message about the report please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.991,0,"GOAL: shoot an email over to the professor
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9913,1,"GOAL: shoot an email over to the professor
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9914,0,"GOAL: Shoot an email over to the professor for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9912,1,"GOAL: Shoot an email over to the professor for me
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.9909,0,"GOAL: shoot email over to the professor
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+send_email,send_email,1,1,0.991,1,"GOAL: shoot email over to the professor
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+open_folder,open_folder,1,1,0.9916,0,"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.9915,0,"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.9924,0,"GOAL: could you pull up D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.9923,0,"GOAL: i want to look at D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.9922,0,"GOAL: Can you i want to look at D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.992,0,"GOAL: I want to look at D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+press_key,press_key,1,1,0.9904,0,"GOAL: press enter?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+press_key,press_key,1,1,0.9889,0,"GOAL: Press enter for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9917,0,"GOAL: open https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_url,open_url,1,1,0.9916,0,"GOAL: open https://github.com thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_url,open_url,1,1,0.9915,0,"GOAL: i need you to open https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9912,0,"GOAL: find me results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9919,0,"GOAL: find me results for best laptops under 50000?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9919,0,"GOAL: find me results for best laptops under 50000 please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9912,0,"GOAL: pull up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9914,0,"GOAL: Plul up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9913,0,"GOAL: Pls pull up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9916,0,"GOAL: best laptops under 50000 on google
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9914,1,"GOAL: best laptops under 50000 on google
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9908,0,"GOAL: could you best laptops under 50000 on google
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9912,1,"GOAL: could you best laptops under 50000 on google
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9914,0,"GOAL: best laptops under 50000 on google now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9907,1,"GOAL: best laptops under 50000 on google now
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+get_mouse_position,get_mouse_position,1,1,0.9917,0,"GOAL: tell me the pointer position
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+get_mouse_position,get_mouse_position,1,1,0.9921,0,"GOAL: can you tell me the poniter position
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+get_mouse_position,get_mouse_position,1,1,0.992,0,"GOAL: tell me the pointer position please?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+search_browser,open_url,0,1,0.9904,0,"GOAL: google quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,open_url,0,1,0.9917,1,"GOAL: google quantum computing
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,open_url,0,1,0.9903,0,"GOAL: hey google quantum computing thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,open_url,0,1,0.991,1,"GOAL: hey google quantum computing thanks
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,open_url,0,1,0.9902,0,"GOAL: google quantum computing for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+search_browser,open_url,0,1,0.9904,1,"GOAL: google quantum computing for me
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9896,0,"GOAL: gather information on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: gather information on quantum computing?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+research_topic,research_topic,1,1,0.9903,0,"GOAL: gather informmation on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9914,0,"GOAL: capture the screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+take_screenshot,take_screenshot,1,1,0.9913,0,"GOAL: capture the screen when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+take_screenshot,take_screenshot,1,1,0.9913,0,"GOAL: capture the screen?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.9806,0,"GOAL: press windows shift s
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_key,0,1,0.7954,0,"GOAL: Press windows shift s thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_key,0,1,0.8152,0,"GOAL: could you press windows shift s?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9912,0,"GOAL: list everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+list_directory,list_directory,1,1,0.9909,0,"GOAL: hey list everything in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+list_directory,list_directory,1,1,0.9906,0,"GOAL: List everything in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+get_all_file_names,get_all_file_names,1,1,0.9924,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+get_all_file_names,get_all_file_names,1,1,0.9925,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp for me?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+get_all_file_names,get_all_file_names,1,1,0.9923,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9904,0,"GOAL: Organise files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9921,1,"GOAL: Organise files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9918,0,"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9918,1,"GOAL: organise the files in D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.991,0,"GOAL: make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9908,0,"GOAL: i need you to make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+create_folder,create_folder,1,1,0.9913,0,"GOAL: make a folder called Reports in D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9912,0,"GOAL: would you mind tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,organize_files,1,1,0.9916,1,"GOAL: would you mind tidy up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+organize_files,open_folder,0,1,0.9921,0,"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+move_file,move_file,1,1,0.9916,0,"GOAL: pls move report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+move_file,move_file,1,1,0.9918,0,"GOAL: please move report.pdf into D:\Kush\archive thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+get_unread_emails,get_unread_emails,1,1,0.9913,0,"GOAL: Any new mail now
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9908,1,"GOAL: Any new mail now
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9913,0,"GOAL: any new mail?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_unread_emails,get_unread_emails,1,1,0.9908,1,"GOAL: any new mail?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+wait_for_new_email,wait_for_new_email,1,1,0.9919,0,"GOAL: Wait until a new email arrives please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+wait_for_new_email,wait_for_new_email,1,1,0.9917,1,"GOAL: Wait until a new email arrives please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+wait_for_new_email,wait_for_new_email,1,1,0.9914,0,"GOAL: wait until a new email arives thanks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+wait_for_new_email,wait_for_new_email,1,1,0.9918,1,"GOAL: wait until a new email arives thanks
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:
+CATEGORY: browser"
+get_upcoming_events,get_upcoming_events,1,1,0.9911,0,"GOAL: show my schedule
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_upcoming_events,get_upcoming_events,1,1,0.9903,0,"GOAL: show my schedule?
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_upcoming_events,get_upcoming_events,1,1,0.9906,0,"GOAL: show my schedule please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+create_event,create_event,1,1,0.9807,0,"GOAL: book friday morning for the review
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+create_event,get_upcoming_events,0,1,0.2002,0,"GOAL: pls book friday morning for the review
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+create_event,get_upcoming_events,0,1,0.2662,0,"GOAL: would you mind book friday morning for the review for me
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+type_text,type_text,1,1,0.9916,0,"GOAL: enter my name in the box
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+type_text,type_text,1,1,0.9918,0,"GOAL: enter my name in box
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+type_text,type_text,1,1,0.9905,0,"GOAL: enter my name in the box? when you get a sec
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+right_click,right_click,1,1,0.9913,0,"GOAL: right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+right_click,right_click,1,1,0.9915,0,"GOAL: could you right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+right_click,right_click,1,1,0.9909,0,"GOAL: Right click to get menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9929,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders then get notepad running, followed by right click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9909,1,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders then get notepad running, followed by right click
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9905,2,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders then get notepad running, followed by right click
+DONE:
+  1. get_all_file_names -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9921,0,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then bring up notepad, followed by right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9908,1,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then bring up notepad, followed by right click to get the menu
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9906,2,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then bring up notepad, followed by right click to get the menu
+DONE:
+  1. get_all_file_names -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9913,0,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, followed by i need notepad, once that is done open the context menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.99,1,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, followed by i need notepad, once that is done open the context menu
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9906,2,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, followed by i need notepad, once that is done open the context menu
+DONE:
+  1. get_all_file_names -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9925,0,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders then notepad please, and then secondary click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9912,1,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders then notepad please, and then secondary click
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9917,2,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders then notepad please, and then secondary click
+DONE:
+  1. get_all_file_names -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9924,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, then start notepad from the command line, then right click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9907,1,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, then start notepad from the command line, then right click
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9906,2,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, then start notepad from the command line, then right click
+DONE:
+  1. get_all_file_names -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9917,0,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, and then run notepad via cmd then right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9913,1,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, and then run notepad via cmd then right click to get the menu
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9915,2,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, and then run notepad via cmd then right click to get the menu
+DONE:
+  1. get_all_file_names -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9917,0,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, and then launch notepad through the terminal, and then open the context menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9908,1,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, and then launch notepad through the terminal, and then open the context menu
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9907,2,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, and then launch notepad through the terminal, and then open the context menu
+DONE:
+  1. get_all_file_names -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9917,0,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, and then open notepad using the command prompt, once that is done secondary click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9908,1,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, and then open notepad using the command prompt, once that is done secondary click
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9848,2,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, and then open notepad using the command prompt, once that is done secondary click
+DONE:
+  1. get_all_file_names -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9912,0,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, and then web search best laptops under 50000 and then press ctrl s
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9907,1,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, and then web search best laptops under 50000 and then press ctrl s
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: browser"
+press_hotkey,press_hotkey,1,1,0.9874,2,"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, and then web search best laptops under 50000 and then press ctrl s
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.991,0,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then what does the internet say about best laptops under 50000 and hit ctrl c
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9903,1,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then what does the internet say about best laptops under 50000 and hit ctrl c
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: browser"
+press_hotkey,press_hotkey,1,1,0.9853,2,"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then what does the internet say about best laptops under 50000 and hit ctrl c
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9911,0,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, once that is done pull up search results for best laptops under 50000 after that do alt tab
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9912,1,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, once that is done pull up search results for best laptops under 50000 after that do alt tab
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: browser"
+press_hotkey,press_hotkey,1,1,0.7989,2,"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories, once that is done pull up search results for best laptops under 50000 after that do alt tab
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9908,0,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9917,1,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4
+DONE:
+  1. get_all_file_names -> OK
+NEXT:
+CATEGORY: browser"
+press_hotkey,press_key,0,1,0.7965,2,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+get_all_file_names,get_all_file_names,1,1,0.9917,1,"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9908,0,"GOAL: do i have report.pdf anywhere and start notepad from the command line
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9919,1,"GOAL: do i have report.pdf anywhere and start notepad from the command line
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+search_files,search_files,1,1,0.9906,0,"GOAL: track down any file called report.pdf after that run notepad via cmd
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.991,1,"GOAL: track down any file called report.pdf after that run notepad via cmd
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+search_files,search_files,1,1,0.9908,0,"GOAL: which folder is report.pdf in, and then launch notepad through the terminal
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9912,1,"GOAL: which folder is report.pdf in, and then launch notepad through the terminal
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+search_files,search_files,1,1,0.9894,0,"GOAL: is report.pdf on this machine, and then open notepad using the command prompt
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9916,1,"GOAL: is report.pdf on this machine, and then open notepad using the command prompt
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+search_files,search_files,1,1,0.9907,0,"GOAL: do i have report.pdf anywhere and then start notepad from the command line, once that is done two clicks in a row
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9902,1,"GOAL: do i have report.pdf anywhere and then start notepad from the command line, once that is done two clicks in a row
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9907,2,"GOAL: do i have report.pdf anywhere and then start notepad from the command line, once that is done two clicks in a row
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+search_files,search_files,1,1,0.9908,0,"GOAL: track down any file called report.pdf and run notepad via cmd, then double tap the icon
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9906,1,"GOAL: track down any file called report.pdf and run notepad via cmd, then double tap the icon
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9918,2,"GOAL: track down any file called report.pdf and run notepad via cmd, then double tap the icon
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+search_files,search_files,1,1,0.991,0,"GOAL: which folder is report.pdf in after that launch notepad through the terminal, once that is done double click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9902,1,"GOAL: which folder is report.pdf in after that launch notepad through the terminal, once that is done double click
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9912,2,"GOAL: which folder is report.pdf in after that launch notepad through the terminal, once that is done double click
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+search_files,search_files,1,1,0.9894,0,"GOAL: is report.pdf on this machine then open notepad using the command prompt, then click twice quickly
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9897,1,"GOAL: is report.pdf on this machine then open notepad using the command prompt, then click twice quickly
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9901,2,"GOAL: is report.pdf on this machine then open notepad using the command prompt, then click twice quickly
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+search_files,search_files,1,1,0.99,0,"GOAL: do i have report.pdf anywhere after that get notepad running and collect material about quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9909,1,"GOAL: do i have report.pdf anywhere after that get notepad running and collect material about quantum computing
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9877,2,"GOAL: do i have report.pdf anywhere after that get notepad running and collect material about quantum computing
+DONE:
+  1. search_files -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: research"
+search_files,search_files,1,1,0.9897,0,"GOAL: track down any file called report.pdf, once that is done bring up notepad, followed by research quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9907,1,"GOAL: track down any file called report.pdf, once that is done bring up notepad, followed by research quantum computing
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9907,2,"GOAL: track down any file called report.pdf, once that is done bring up notepad, followed by research quantum computing
+DONE:
+  1. search_files -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: research"
+search_files,search_files,1,1,0.9903,0,"GOAL: which folder is report.pdf in, once that is done i need notepad, once that is done look into quantum computing and gather what you find
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9905,1,"GOAL: which folder is report.pdf in, once that is done i need notepad, once that is done look into quantum computing and gather what you find
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9904,2,"GOAL: which folder is report.pdf in, once that is done i need notepad, once that is done look into quantum computing and gather what you find
+DONE:
+  1. search_files -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: research"
+search_files,search_files,1,1,0.9909,0,"GOAL: is report.pdf on this machine, followed by notepad please, and then read up on quantum computing
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9904,1,"GOAL: is report.pdf on this machine, followed by notepad please, and then read up on quantum computing
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9906,2,"GOAL: is report.pdf on this machine, followed by notepad please, and then read up on quantum computing
+DONE:
+  1. search_files -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: research"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: start notepad from the command line, once that is done how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9918,1,"GOAL: start notepad from the command line, once that is done how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9915,0,"GOAL: start calculator from the command line, once that is done how many items are in C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9921,1,"GOAL: start calculator from the command line, once that is done how many items are in C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: run notepad via cmd, once that is done tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9917,1,"GOAL: run notepad via cmd, once that is done tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: run calculator via cmd, once that is done tell me what C:\Users\KUSH\Downloads contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9917,1,"GOAL: run calculator via cmd, once that is done tell me what C:\Users\KUSH\Downloads contains
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9912,0,"GOAL: launch notepad through the terminal after that contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9912,1,"GOAL: launch notepad through the terminal after that contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9912,0,"GOAL: launch calculator through the terminal after that contents of C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9914,1,"GOAL: launch calculator through the terminal after that contents of C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9911,0,"GOAL: open notepad using the command prompt, then read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9914,1,"GOAL: open notepad using the command prompt, then read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9916,0,"GOAL: open calculator using the command prompt, then read out everything under C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9914,1,"GOAL: open calculator using the command prompt, then read out everything under C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9893,0,"GOAL: find report.pdf on the d drive then start notepad from the command line, then list the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9912,1,"GOAL: find report.pdf on the d drive then start notepad from the command line, then list the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9922,2,"GOAL: find report.pdf on the d drive then start notepad from the command line, then list the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9893,0,"GOAL: where is report.pdf, once that is done run notepad via cmd then what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9906,1,"GOAL: where is report.pdf, once that is done run notepad via cmd then what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9914,2,"GOAL: where is report.pdf, once that is done run notepad via cmd then what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9903,0,"GOAL: locate report.pdf for me, once that is done launch notepad through the terminal, once that is done whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9911,1,"GOAL: locate report.pdf for me, once that is done launch notepad through the terminal, once that is done whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9914,2,"GOAL: locate report.pdf for me, once that is done launch notepad through the terminal, once that is done whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_files,list_directory,0,1,0.8484,0,"GOAL: hunt down report.pdf and then open notepad using the command prompt, once that is done show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9911,1,"GOAL: hunt down report.pdf and then open notepad using the command prompt, once that is done show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+list_directory,list_directory,1,1,0.9916,2,"GOAL: hunt down report.pdf and then open notepad using the command prompt, once that is done show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_files -> OK
+  2. open_application_cmd -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.991,0,"GOAL: use windows search to start notepad and list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9928,1,"GOAL: use windows search to start notepad and list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9913,0,"GOAL: use windows search to start calculator and list only the files in C:\Users\KUSH\Downloads, not the folders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9915,1,"GOAL: use windows search to start calculator and list only the files in C:\Users\KUSH\Downloads, not the folders
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9907,0,"GOAL: open notepad using the start menu then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9924,1,"GOAL: open notepad using the start menu then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9912,0,"GOAL: open calculator using the start menu then give me just the filenames in C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9929,1,"GOAL: open calculator using the start menu then give me just the filenames in C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9914,0,"GOAL: launch notepad by typing it in windows search and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9917,1,"GOAL: launch notepad by typing it in windows search and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9917,0,"GOAL: launch calculator by typing it in windows search and only the files in C:\Users\KUSH\Downloads please, skip directories
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9919,1,"GOAL: launch calculator by typing it in windows search and only the files in C:\Users\KUSH\Downloads please, skip directories
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9912,0,"GOAL: hit the windows key and open notepad and then filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9922,1,"GOAL: hit the windows key and open notepad and then filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9914,0,"GOAL: hit the windows key and open calculator and then filenames in C:\Users\KUSH\Downloads without the subfolders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+get_all_file_names,get_all_file_names,1,1,0.9921,1,"GOAL: hit the windows key and open calculator and then filenames in C:\Users\KUSH\Downloads without the subfolders
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_files,search_files,1,1,0.9902,0,"GOAL: find report.pdf on the d drive, and then find notepad through the start menu, once that is done load https://github.com in the browser
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9905,1,"GOAL: find report.pdf on the d drive, and then find notepad through the start menu, once that is done load https://github.com in the browser
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9914,2,"GOAL: find report.pdf on the d drive, and then find notepad through the start menu, once that is done load https://github.com in the browser
+DONE:
+  1. search_files -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: browser"
+search_files,search_files,1,1,0.9898,0,"GOAL: where is report.pdf and then use windows search to start notepad, once that is done navigate to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9903,1,"GOAL: where is report.pdf and then use windows search to start notepad, once that is done navigate to https://github.com
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9924,2,"GOAL: where is report.pdf and then use windows search to start notepad, once that is done navigate to https://github.com
+DONE:
+  1. search_files -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: browser"
+search_files,search_files,1,1,0.9906,0,"GOAL: locate report.pdf for me and open notepad using the start menu and then https://github.com please
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9901,1,"GOAL: locate report.pdf for me and open notepad using the start menu and then https://github.com please
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9919,2,"GOAL: locate report.pdf for me and open notepad using the start menu and then https://github.com please
+DONE:
+  1. search_files -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: browser"
+search_files,search_files,1,1,0.9898,0,"GOAL: hunt down report.pdf after that launch notepad by typing it in windows search and then open https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_application_gui,open_application_gui,1,1,0.9921,1,"GOAL: hunt down report.pdf after that launch notepad by typing it in windows search and then open https://github.com
+DONE:
+  1. search_files -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9921,2,"GOAL: hunt down report.pdf after that launch notepad by typing it in windows search and then open https://github.com
+DONE:
+  1. search_files -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: collect material about quantum computing and then get notepad running then double click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9902,1,"GOAL: collect material about quantum computing and then get notepad running then double click
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9917,2,"GOAL: collect material about quantum computing and then get notepad running then double click
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9908,0,"GOAL: collect material about solar energy storage and then get calculator running then double click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9908,1,"GOAL: collect material about solar energy storage and then get calculator running then double click
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9907,2,"GOAL: collect material about solar energy storage and then get calculator running then double click
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.991,0,"GOAL: collect material about transformer architectures and then get paint running then double click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9904,1,"GOAL: collect material about transformer architectures and then get paint running then double click
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9898,2,"GOAL: collect material about transformer architectures and then get paint running then double click
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9905,0,"GOAL: research quantum computing and bring up notepad and then click twice quickly
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,double_click,0,0,0.9763,1,"GOAL: research quantum computing and bring up notepad and then click twice quickly
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9902,2,"GOAL: research quantum computing and bring up notepad and then click twice quickly
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9903,0,"GOAL: research solar energy storage and bring up calculator and then click twice quickly
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.989,1,"GOAL: research solar energy storage and bring up calculator and then click twice quickly
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9904,2,"GOAL: research solar energy storage and bring up calculator and then click twice quickly
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9905,0,"GOAL: research transformer architectures and bring up paint and then click twice quickly
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9899,1,"GOAL: research transformer architectures and bring up paint and then click twice quickly
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.99,2,"GOAL: research transformer architectures and bring up paint and then click twice quickly
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9905,0,"GOAL: look into quantum computing and gather what you find, once that is done i need notepad and then open it with two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9908,1,"GOAL: look into quantum computing and gather what you find, once that is done i need notepad and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.99,2,"GOAL: look into quantum computing and gather what you find, once that is done i need notepad and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.99,0,"GOAL: look into solar energy storage and gather what you find, once that is done i need calculator and then open it with two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9908,1,"GOAL: look into solar energy storage and gather what you find, once that is done i need calculator and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9909,2,"GOAL: look into solar energy storage and gather what you find, once that is done i need calculator and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: look into transformer architectures and gather what you find, once that is done i need paint and then open it with two quick clicks
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9907,1,"GOAL: look into transformer architectures and gather what you find, once that is done i need paint and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9906,2,"GOAL: look into transformer architectures and gather what you find, once that is done i need paint and then open it with two quick clicks
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: read up on quantum computing, once that is done notepad please then dbl click to launch it
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9908,1,"GOAL: read up on quantum computing, once that is done notepad please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9914,2,"GOAL: read up on quantum computing, once that is done notepad please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9906,0,"GOAL: read up on solar energy storage, once that is done calculator please then dbl click to launch it
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9911,1,"GOAL: read up on solar energy storage, once that is done calculator please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9917,2,"GOAL: read up on solar energy storage, once that is done calculator please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9907,0,"GOAL: read up on transformer architectures, once that is done paint please then dbl click to launch it
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9906,1,"GOAL: read up on transformer architectures, once that is done paint please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: application"
+double_click,double_click,1,1,0.9916,2,"GOAL: read up on transformer architectures, once that is done paint please then dbl click to launch it
+DONE:
+  1. research_topic -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: research quantum computing then take a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9911,1,"GOAL: research quantum computing then take a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: research solar energy storage then take a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9913,1,"GOAL: research solar energy storage then take a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9903,0,"GOAL: research transformer architectures then take a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9911,1,"GOAL: research transformer architectures then take a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9895,0,"GOAL: look into quantum computing and gather what you find, once that is done grab a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.991,1,"GOAL: look into quantum computing and gather what you find, once that is done grab a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.99,0,"GOAL: look into solar energy storage and gather what you find, once that is done grab a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.991,1,"GOAL: look into solar energy storage and gather what you find, once that is done grab a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9899,0,"GOAL: look into transformer architectures and gather what you find, once that is done grab a screenshot
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9908,1,"GOAL: look into transformer architectures and gather what you find, once that is done grab a screenshot
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.99,0,"GOAL: read up on quantum computing, followed by capture the screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.991,1,"GOAL: read up on quantum computing, followed by capture the screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: read up on solar energy storage, followed by capture the screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9912,1,"GOAL: read up on solar energy storage, followed by capture the screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: read up on transformer architectures, followed by capture the screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9907,1,"GOAL: read up on transformer architectures, followed by capture the screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9895,0,"GOAL: find out about quantum computing, once that is done snap what is on screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9906,1,"GOAL: find out about quantum computing, once that is done snap what is on screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9894,0,"GOAL: find out about solar energy storage, once that is done snap what is on screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9912,1,"GOAL: find out about solar energy storage, once that is done snap what is on screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.99,0,"GOAL: find out about transformer architectures, once that is done snap what is on screen
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+take_screenshot,take_screenshot,1,1,0.9906,1,"GOAL: find out about transformer architectures, once that is done snap what is on screen
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9908,0,"GOAL: get notepad running then study quantum computing and keep the notes then key in hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9906,1,"GOAL: get notepad running then study quantum computing and keep the notes then key in hello world
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9917,2,"GOAL: get notepad running then study quantum computing and keep the notes then key in hello world
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9908,0,"GOAL: get calculator running then study solar energy storage and keep the notes then key in the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9908,1,"GOAL: get calculator running then study solar energy storage and keep the notes then key in the meeting notes
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.99,2,"GOAL: get calculator running then study solar energy storage and keep the notes then key in the meeting notes
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9901,0,"GOAL: bring up notepad then collect material about quantum computing, and then spell out hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9905,1,"GOAL: bring up notepad then collect material about quantum computing, and then spell out hello world
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9908,2,"GOAL: bring up notepad then collect material about quantum computing, and then spell out hello world
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9902,0,"GOAL: bring up calculator then collect material about solar energy storage, and then spell out the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9912,1,"GOAL: bring up calculator then collect material about solar energy storage, and then spell out the meeting notes
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9918,2,"GOAL: bring up calculator then collect material about solar energy storage, and then spell out the meeting notes
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.991,0,"GOAL: i need notepad then research quantum computing and then type hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9911,1,"GOAL: i need notepad then research quantum computing and then type hello world
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9909,2,"GOAL: i need notepad then research quantum computing and then type hello world
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9911,0,"GOAL: i need calculator then research solar energy storage and then type the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.992,1,"GOAL: i need calculator then research solar energy storage and then type the meeting notes
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.991,2,"GOAL: i need calculator then research solar energy storage and then type the meeting notes
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9908,0,"GOAL: notepad please and look into quantum computing and gather what you find after that write hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.991,1,"GOAL: notepad please and look into quantum computing and gather what you find after that write hello world
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9915,2,"GOAL: notepad please and look into quantum computing and gather what you find after that write hello world
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9909,0,"GOAL: calculator please and look into solar energy storage and gather what you find after that write the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+research_topic,research_topic,1,1,0.9911,1,"GOAL: calculator please and look into solar energy storage and gather what you find after that write the meeting notes
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: research"
+type_text,type_text,1,1,0.9913,2,"GOAL: calculator please and look into solar energy storage and gather what you find after that write the meeting notes
+DONE:
+  1. open_app -> OK
+  2. research_topic -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: i need background on quantum computing then go to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9915,1,"GOAL: i need background on quantum computing then go to https://github.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9895,0,"GOAL: i need background on solar energy storage then go to https://en.wikipedia.org
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9917,1,"GOAL: i need background on solar energy storage then go to https://en.wikipedia.org
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9906,0,"GOAL: i need background on transformer architectures then go to https://news.ycombinator.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9918,1,"GOAL: i need background on transformer architectures then go to https://news.ycombinator.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: study quantum computing and keep the notes then take me to https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9917,1,"GOAL: study quantum computing and keep the notes then take me to https://github.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: study solar energy storage and keep the notes then take me to https://en.wikipedia.org
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.992,1,"GOAL: study solar energy storage and keep the notes then take me to https://en.wikipedia.org
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9903,0,"GOAL: study transformer architectures and keep the notes then take me to https://news.ycombinator.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9926,1,"GOAL: study transformer architectures and keep the notes then take me to https://news.ycombinator.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: collect material about quantum computing and then visit https://github.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9914,1,"GOAL: collect material about quantum computing and then visit https://github.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: collect material about solar energy storage and then visit https://en.wikipedia.org
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9914,1,"GOAL: collect material about solar energy storage and then visit https://en.wikipedia.org
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9906,0,"GOAL: collect material about transformer architectures and then visit https://news.ycombinator.com
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9915,1,"GOAL: collect material about transformer architectures and then visit https://news.ycombinator.com
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9909,0,"GOAL: research quantum computing, and then load https://github.com in the browser
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9911,1,"GOAL: research quantum computing, and then load https://github.com in the browser
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.991,0,"GOAL: research solar energy storage, and then load https://en.wikipedia.org in the browser
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9906,1,"GOAL: research solar energy storage, and then load https://en.wikipedia.org in the browser
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9911,0,"GOAL: research transformer architectures, and then load https://news.ycombinator.com in the browser
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+open_url,open_url,1,1,0.9917,1,"GOAL: research transformer architectures, and then load https://news.ycombinator.com in the browser
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: browser"
+research_topic,research_topic,1,1,0.9907,0,"GOAL: dig into quantum computing, then recall what you already gathered about quantum computing and then open notepad and then type hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.991,1,"GOAL: dig into quantum computing, then recall what you already gathered about quantum computing and then open notepad and then type hello world
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9901,2,"GOAL: dig into quantum computing, then recall what you already gathered about quantum computing and then open notepad and then type hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9906,3,"GOAL: dig into quantum computing, then recall what you already gathered about quantum computing and then open notepad and then type hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: dig into solar energy storage, then recall what you already gathered about solar energy storage and then open calculator and then type the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9916,1,"GOAL: dig into solar energy storage, then recall what you already gathered about solar energy storage and then open calculator and then type the meeting notes
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9914,2,"GOAL: dig into solar energy storage, then recall what you already gathered about solar energy storage and then open calculator and then type the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9919,3,"GOAL: dig into solar energy storage, then recall what you already gathered about solar energy storage and then open calculator and then type the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9913,1,"GOAL: dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9905,2,"GOAL: dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.991,3,"GOAL: dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9858,0,"GOAL: gather information on quantum computing, and then read the research i saved about quantum computing then launch notepad, and then write hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9917,1,"GOAL: gather information on quantum computing, and then read the research i saved about quantum computing then launch notepad, and then write hello world
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9901,2,"GOAL: gather information on quantum computing, and then read the research i saved about quantum computing then launch notepad, and then write hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9906,3,"GOAL: gather information on quantum computing, and then read the research i saved about quantum computing then launch notepad, and then write hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: gather information on solar energy storage, and then read the research i saved about solar energy storage then launch calculator, and then write the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9921,1,"GOAL: gather information on solar energy storage, and then read the research i saved about solar energy storage then launch calculator, and then write the meeting notes
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9911,2,"GOAL: gather information on solar energy storage, and then read the research i saved about solar energy storage then launch calculator, and then write the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9907,3,"GOAL: gather information on solar energy storage, and then read the research i saved about solar energy storage then launch calculator, and then write the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9829,0,"GOAL: gather information on transformer architectures, and then read the research i saved about transformer architectures then launch paint, and then write my address
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.992,1,"GOAL: gather information on transformer architectures, and then read the research i saved about transformer architectures then launch paint, and then write my address
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9913,2,"GOAL: gather information on transformer architectures, and then read the research i saved about transformer architectures then launch paint, and then write my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9909,3,"GOAL: gather information on transformer architectures, and then read the research i saved about transformer architectures then launch paint, and then write my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9886,0,"GOAL: i need background on quantum computing and then show me more of what you stored on quantum computing and start notepad then enter hello world
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9908,1,"GOAL: i need background on quantum computing and then show me more of what you stored on quantum computing and start notepad then enter hello world
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9896,2,"GOAL: i need background on quantum computing and then show me more of what you stored on quantum computing and start notepad then enter hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9903,3,"GOAL: i need background on quantum computing and then show me more of what you stored on quantum computing and start notepad then enter hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9902,0,"GOAL: i need background on solar energy storage and then show me more of what you stored on solar energy storage and start calculator then enter the meeting notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9917,1,"GOAL: i need background on solar energy storage and then show me more of what you stored on solar energy storage and start calculator then enter the meeting notes
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9906,2,"GOAL: i need background on solar energy storage and then show me more of what you stored on solar energy storage and start calculator then enter the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.991,3,"GOAL: i need background on solar energy storage and then show me more of what you stored on solar energy storage and start calculator then enter the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9892,0,"GOAL: i need background on transformer architectures and then show me more of what you stored on transformer architectures and start paint then enter my address
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9916,1,"GOAL: i need background on transformer architectures and then show me more of what you stored on transformer architectures and start paint then enter my address
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.991,2,"GOAL: i need background on transformer architectures and then show me more of what you stored on transformer architectures and start paint then enter my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9879,3,"GOAL: i need background on transformer architectures and then show me more of what you stored on transformer architectures and start paint then enter my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9906,0,"GOAL: study quantum computing and keep the notes after that go back over the saved notes on quantum computing after that fire up notepad, followed by put hello world in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9913,1,"GOAL: study quantum computing and keep the notes after that go back over the saved notes on quantum computing after that fire up notepad, followed by put hello world in
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9909,2,"GOAL: study quantum computing and keep the notes after that go back over the saved notes on quantum computing after that fire up notepad, followed by put hello world in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9908,3,"GOAL: study quantum computing and keep the notes after that go back over the saved notes on quantum computing after that fire up notepad, followed by put hello world in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9904,0,"GOAL: study solar energy storage and keep the notes after that go back over the saved notes on solar energy storage after that fire up calculator, followed by put the meeting notes in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9922,1,"GOAL: study solar energy storage and keep the notes after that go back over the saved notes on solar energy storage after that fire up calculator, followed by put the meeting notes in
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9916,2,"GOAL: study solar energy storage and keep the notes after that go back over the saved notes on solar energy storage after that fire up calculator, followed by put the meeting notes in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9914,3,"GOAL: study solar energy storage and keep the notes after that go back over the saved notes on solar energy storage after that fire up calculator, followed by put the meeting notes in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+research_topic,research_topic,1,1,0.9901,0,"GOAL: study transformer architectures and keep the notes after that go back over the saved notes on transformer architectures after that fire up paint, followed by put my address in
+DONE: (nothing yet)
+NEXT:
+CATEGORY: research"
+read_research,read_research,1,1,0.9918,1,"GOAL: study transformer architectures and keep the notes after that go back over the saved notes on transformer architectures after that fire up paint, followed by put my address in
+DONE:
+  1. research_topic -> OK
+NEXT:
+CATEGORY: research"
+open_app,open_app,1,1,0.9904,2,"GOAL: study transformer architectures and keep the notes after that go back over the saved notes on transformer architectures after that fire up paint, followed by put my address in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9901,3,"GOAL: study transformer architectures and keep the notes after that go back over the saved notes on transformer architectures after that fire up paint, followed by put my address in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+take_screenshot,take_screenshot,1,1,0.9909,0,"GOAL: take a screenshot, once that is done how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9919,1,"GOAL: take a screenshot, once that is done how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9909,0,"GOAL: take a screenshot, once that is done how many items are in C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9917,1,"GOAL: take a screenshot, once that is done how many items are in C:\Users\KUSH\Downloads
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9908,0,"GOAL: take a screenshot, once that is done how many items are in D:\Kush\notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9915,1,"GOAL: take a screenshot, once that is done how many items are in D:\Kush\notes
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9909,0,"GOAL: grab a screenshot, and then tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9916,1,"GOAL: grab a screenshot, and then tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.991,0,"GOAL: grab a screenshot, and then tell me what C:\Users\KUSH\Downloads contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9935,1,"GOAL: grab a screenshot, and then tell me what C:\Users\KUSH\Downloads contains
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9914,0,"GOAL: grab a screenshot, and then tell me what D:\Kush\notes contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9918,1,"GOAL: grab a screenshot, and then tell me what D:\Kush\notes contains
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9901,0,"GOAL: capture the screen then contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9917,1,"GOAL: capture the screen then contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9905,0,"GOAL: capture the screen then contents of C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9922,1,"GOAL: capture the screen then contents of C:\Users\KUSH\Downloads
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9899,0,"GOAL: capture the screen then contents of D:\Kush\notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9915,1,"GOAL: capture the screen then contents of D:\Kush\notes
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9908,0,"GOAL: snap what is on screen after that read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9916,1,"GOAL: snap what is on screen after that read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.991,0,"GOAL: snap what is on screen after that read out everything under C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9916,1,"GOAL: snap what is on screen after that read out everything under C:\Users\KUSH\Downloads
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+take_screenshot,take_screenshot,1,1,0.9911,0,"GOAL: snap what is on screen after that read out everything under D:\Kush\notes
+DONE: (nothing yet)
+NEXT:
+CATEGORY: interaction"
+list_directory,list_directory,1,1,0.9915,1,"GOAL: snap what is on screen after that read out everything under D:\Kush\notes
+DONE:
+  1. take_screenshot -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_folder,open_folder,1,1,0.9925,0,"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp then open notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9914,1,"GOAL: let me see D:\Kush\2nd Year\projects\IPD\temp then open notepad
+DONE:
+  1. open_folder -> OK
+NEXT:
+CATEGORY: application"
+open_folder,open_folder,1,1,0.9917,0,"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp then launch notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9909,1,"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp then launch notepad
+DONE:
+  1. open_folder -> OK
+NEXT:
+CATEGORY: application"
+open_folder,open_folder,1,1,0.9921,0,"GOAL: i want to look at D:\Kush\2nd Year\projects\IPD\temp, once that is done start notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9914,1,"GOAL: i want to look at D:\Kush\2nd Year\projects\IPD\temp, once that is done start notepad
+DONE:
+  1. open_folder -> OK
+NEXT:
+CATEGORY: application"
+open_folder,open_folder,1,1,0.992,0,"GOAL: D:\Kush\2nd Year\projects\IPD\temp please and then fire up notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.991,1,"GOAL: D:\Kush\2nd Year\projects\IPD\temp please and then fire up notepad
+DONE:
+  1. open_folder -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9909,0,"GOAL: open https://github.com and then open notepad, then right click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_app,open_app,1,1,0.9913,1,"GOAL: open https://github.com and then open notepad, then right click
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9905,2,"GOAL: open https://github.com and then open notepad, then right click
+DONE:
+  1. open_url -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9917,0,"GOAL: go to https://github.com, once that is done launch notepad and right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_app,open_app,1,1,0.9908,1,"GOAL: go to https://github.com, once that is done launch notepad and right click to get the menu
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9912,2,"GOAL: go to https://github.com, once that is done launch notepad and right click to get the menu
+DONE:
+  1. open_url -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9916,0,"GOAL: take me to https://github.com, and then start notepad and then open the context menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_app,open_app,1,1,0.9895,1,"GOAL: take me to https://github.com, and then start notepad and then open the context menu
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9916,2,"GOAL: take me to https://github.com, and then start notepad and then open the context menu
+DONE:
+  1. open_url -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9916,0,"GOAL: visit https://github.com, and then fire up notepad and secondary click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_app,open_app,1,1,0.9909,1,"GOAL: visit https://github.com, and then fire up notepad and secondary click
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9895,2,"GOAL: visit https://github.com, and then fire up notepad and secondary click
+DONE:
+  1. open_url -> OK
+  2. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9908,0,"GOAL: take me to https://github.com, followed by launch notepad by typing it in windows search
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9921,1,"GOAL: take me to https://github.com, followed by launch notepad by typing it in windows search
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9908,0,"GOAL: visit https://github.com, and then hit the windows key and open notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9909,1,"GOAL: visit https://github.com, and then hit the windows key and open notepad
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9911,0,"GOAL: load https://github.com in the browser, once that is done find notepad through the start menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9907,1,"GOAL: load https://github.com in the browser, once that is done find notepad through the start menu
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9909,0,"GOAL: navigate to https://github.com and then use windows search to start notepad
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.991,1,"GOAL: navigate to https://github.com and then use windows search to start notepad
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9912,0,"GOAL: visit https://github.com, and then use windows search to start notepad then right click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.991,1,"GOAL: visit https://github.com, and then use windows search to start notepad then right click
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9907,2,"GOAL: visit https://github.com, and then use windows search to start notepad then right click
+DONE:
+  1. open_url -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9905,0,"GOAL: load https://github.com in the browser and then open notepad using the start menu, then right click to get the menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9919,1,"GOAL: load https://github.com in the browser and then open notepad using the start menu, then right click to get the menu
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9904,2,"GOAL: load https://github.com in the browser and then open notepad using the start menu, then right click to get the menu
+DONE:
+  1. open_url -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9912,0,"GOAL: navigate to https://github.com after that launch notepad by typing it in windows search after that open the context menu
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9921,1,"GOAL: navigate to https://github.com after that launch notepad by typing it in windows search after that open the context menu
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.9913,2,"GOAL: navigate to https://github.com after that launch notepad by typing it in windows search after that open the context menu
+DONE:
+  1. open_url -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9914,0,"GOAL: https://github.com please and then hit the windows key and open notepad and secondary click
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+open_application_gui,open_application_gui,1,1,0.9908,1,"GOAL: https://github.com please and then hit the windows key and open notepad and secondary click
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: application"
+right_click,right_click,1,1,0.99,2,"GOAL: https://github.com please and then hit the windows key and open notepad and secondary click
+DONE:
+  1. open_url -> OK
+  2. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.991,0,"GOAL: get notepad running and then load https://github.com in the browser and how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9914,1,"GOAL: get notepad running and then load https://github.com in the browser and how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9909,2,"GOAL: get notepad running and then load https://github.com in the browser and how many items are in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9906,0,"GOAL: get calculator running and then load https://en.wikipedia.org in the browser and how many items are in C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.8464,1,"GOAL: get calculator running and then load https://en.wikipedia.org in the browser and how many items are in C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9921,2,"GOAL: get calculator running and then load https://en.wikipedia.org in the browser and how many items are in C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9906,0,"GOAL: bring up notepad, then navigate to https://github.com, followed by tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9917,1,"GOAL: bring up notepad, then navigate to https://github.com, followed by tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9917,2,"GOAL: bring up notepad, then navigate to https://github.com, followed by tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9901,0,"GOAL: bring up calculator, then navigate to https://en.wikipedia.org, followed by tell me what C:\Users\KUSH\Downloads contains
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9903,1,"GOAL: bring up calculator, then navigate to https://en.wikipedia.org, followed by tell me what C:\Users\KUSH\Downloads contains
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9923,2,"GOAL: bring up calculator, then navigate to https://en.wikipedia.org, followed by tell me what C:\Users\KUSH\Downloads contains
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9911,0,"GOAL: i need notepad, followed by https://github.com please, followed by contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9894,1,"GOAL: i need notepad, followed by https://github.com please, followed by contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9913,2,"GOAL: i need notepad, followed by https://github.com please, followed by contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9904,0,"GOAL: i need calculator, followed by https://en.wikipedia.org please, followed by contents of C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.989,1,"GOAL: i need calculator, followed by https://en.wikipedia.org please, followed by contents of C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9915,2,"GOAL: i need calculator, followed by https://en.wikipedia.org please, followed by contents of C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9904,0,"GOAL: notepad please and then open https://github.com, once that is done read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.991,1,"GOAL: notepad please and then open https://github.com, once that is done read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9914,2,"GOAL: notepad please and then open https://github.com, once that is done read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9898,0,"GOAL: calculator please and then open https://en.wikipedia.org, once that is done read out everything under C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9906,1,"GOAL: calculator please and then open https://en.wikipedia.org, once that is done read out everything under C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+list_directory,list_directory,1,1,0.9912,2,"GOAL: calculator please and then open https://en.wikipedia.org, once that is done read out everything under C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_app,open_app,1,1,0.9894,0,"GOAL: open notepad, and then take me to https://github.com, then push the down arrow
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9916,1,"GOAL: open notepad, and then take me to https://github.com, then push the down arrow
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9897,2,"GOAL: open notepad, and then take me to https://github.com, then push the down arrow
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9895,0,"GOAL: open calculator, and then take me to https://en.wikipedia.org, then push the down arrow
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9906,1,"GOAL: open calculator, and then take me to https://en.wikipedia.org, then push the down arrow
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9902,2,"GOAL: open calculator, and then take me to https://en.wikipedia.org, then push the down arrow
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9898,0,"GOAL: launch notepad, and then visit https://github.com, then just hit space
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9913,1,"GOAL: launch notepad, and then visit https://github.com, then just hit space
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9886,2,"GOAL: launch notepad, and then visit https://github.com, then just hit space
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9898,0,"GOAL: launch calculator, and then visit https://en.wikipedia.org, then just hit space
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9909,1,"GOAL: launch calculator, and then visit https://en.wikipedia.org, then just hit space
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9896,2,"GOAL: launch calculator, and then visit https://en.wikipedia.org, then just hit space
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9887,0,"GOAL: start notepad after that load https://github.com in the browser after that backspace once
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9904,1,"GOAL: start notepad after that load https://github.com in the browser after that backspace once
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9836,2,"GOAL: start notepad after that load https://github.com in the browser after that backspace once
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9903,0,"GOAL: start calculator after that load https://en.wikipedia.org in the browser after that backspace once
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9909,1,"GOAL: start calculator after that load https://en.wikipedia.org in the browser after that backspace once
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9908,2,"GOAL: start calculator after that load https://en.wikipedia.org in the browser after that backspace once
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9905,0,"GOAL: fire up notepad and then navigate to https://github.com then press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9915,1,"GOAL: fire up notepad and then navigate to https://github.com then press enter
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9883,2,"GOAL: fire up notepad and then navigate to https://github.com then press enter
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9905,0,"GOAL: fire up calculator and then navigate to https://en.wikipedia.org then press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+open_url,open_url,1,1,0.9913,1,"GOAL: fire up calculator and then navigate to https://en.wikipedia.org then press enter
+DONE:
+  1. open_app -> OK
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9889,2,"GOAL: fire up calculator and then navigate to https://en.wikipedia.org then press enter
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.992,0,"GOAL: search for best laptops under 50000 after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_all_file_names,get_all_file_names,1,1,0.9929,1,"GOAL: search for best laptops under 50000 after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9924,1,"GOAL: search for best laptops under 50000 after that list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9911,0,"GOAL: google best laptops under 50000 and then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_all_file_names,get_all_file_names,1,1,0.9928,1,"GOAL: google best laptops under 50000 and then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9922,1,"GOAL: google best laptops under 50000 and then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:
+CATEGORY: browser"
+search_browser,search_browser,1,1,0.9912,0,"GOAL: look best laptops under 50000 up on the web and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_all_file_names,get_all_file_names,1,1,0.9921,1,"GOAL: look best laptops under 50000 up on the web and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: file_explorer"
+search_browser,search_browser,1,1,0.9913,0,"GOAL: find me results for best laptops under 50000, then filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+get_all_file_names,get_all_file_names,1,1,0.9934,1,"GOAL: find me results for best laptops under 50000, then filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: file_explorer"
+open_application_cmd,open_application_cmd,1,1,0.9913,0,"GOAL: start notepad from the command line and ctrl shift escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9884,1,"GOAL: start notepad from the command line and ctrl shift escape
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_cmd,open_application_cmd,1,1,0.9916,0,"GOAL: start calculator from the command line and ctrl shift escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9894,1,"GOAL: start calculator from the command line and ctrl shift escape
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_cmd,open_application_cmd,1,1,0.9918,0,"GOAL: run notepad via cmd, then hold ctrl and press v
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9883,1,"GOAL: run notepad via cmd, then hold ctrl and press v
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_cmd,open_application_cmd,1,1,0.9917,0,"GOAL: run calculator via cmd, then hold ctrl and press v
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9887,1,"GOAL: run calculator via cmd, then hold ctrl and press v
+DONE:
+  1. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_gui,open_application_gui,1,1,0.99,0,"GOAL: find notepad through the start menu and press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_key,press_key,1,1,0.9872,1,"GOAL: find notepad through the start menu and press enter
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_gui,open_application_gui,1,1,0.9901,0,"GOAL: find calculator through the start menu and press enter
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_key,press_key,1,1,0.9881,1,"GOAL: find calculator through the start menu and press enter
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_gui,open_application_gui,1,1,0.9909,0,"GOAL: use windows search to start notepad, followed by hit escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_key,search_browser,0,0,0.9652,1,"GOAL: use windows search to start notepad, followed by hit escape
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_gui,open_application_gui,1,1,0.9906,0,"GOAL: use windows search to start calculator, followed by hit escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: application"
+press_key,search_browser,0,0,0.9752,1,"GOAL: use windows search to start calculator, followed by hit escape
+DONE:
+  1. open_application_gui -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9915,0,"GOAL: web search best laptops under 50000, followed by tap the tab key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9909,1,"GOAL: web search best laptops under 50000, followed by tap the tab key
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9918,0,"GOAL: what does the internet say about best laptops under 50000 and press the printscreen key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+press_key,press_key,1,1,0.9872,1,"GOAL: what does the internet say about best laptops under 50000 and press the printscreen key
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9909,0,"GOAL: go to https://github.com, and then capture the screen, and then start notepad, then hit escape
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.9897,1,"GOAL: go to https://github.com, and then capture the screen, and then start notepad, then hit escape
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9898,2,"GOAL: go to https://github.com, and then capture the screen, and then start notepad, then hit escape
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+press_key,press_key,1,1,0.9903,3,"GOAL: go to https://github.com, and then capture the screen, and then start notepad, then hit escape
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+open_url,open_url,1,1,0.9913,0,"GOAL: take me to https://github.com, then snap what is on screen after that fire up notepad and then tap the tab key
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.7952,1,"GOAL: take me to https://github.com, then snap what is on screen after that fire up notepad and then tap the tab key
+DONE:
+  1. open_url -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9903,2,"GOAL: take me to https://github.com, then snap what is on screen after that fire up notepad and then tap the tab key
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+press_key,press_key,1,1,0.9901,3,"GOAL: take me to https://github.com, then snap what is on screen after that fire up notepad and then tap the tab key
+DONE:
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9908,0,"GOAL: web search best laptops under 50000, and then screenshot please and then open notepad, followed by the save shortcut
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.9914,1,"GOAL: web search best laptops under 50000, and then screenshot please and then open notepad, followed by the save shortcut
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9894,2,"GOAL: web search best laptops under 50000, and then screenshot please and then open notepad, followed by the save shortcut
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9867,3,"GOAL: web search best laptops under 50000, and then screenshot please and then open notepad, followed by the save shortcut
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9898,0,"GOAL: what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.9904,1,"GOAL: what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_app,open_app,1,1,0.9902,2,"GOAL: what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+press_hotkey,press_hotkey,1,1,0.9878,3,"GOAL: what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9896,0,"GOAL: look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.9897,1,"GOAL: look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_cmd,open_application_cmd,1,1,0.9903,2,"GOAL: look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9892,3,"GOAL: look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.9825,4,"GOAL: look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_cmd -> OK
+  4. type_text -> OK
+NEXT:
+CATEGORY: interaction"
+search_browser,search_browser,1,1,0.9879,0,"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE: (nothing yet)
+NEXT:
+CATEGORY: browser"
+take_screenshot,take_screenshot,1,1,0.985,1,"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE:
+  1. search_browser -> OK
+NEXT:
+CATEGORY: interaction"
+open_application_cmd,open_application_cmd,1,1,0.9896,2,"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:
+CATEGORY: application"
+type_text,type_text,1,1,0.9899,3,"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_cmd -> OK
+NEXT:
+CATEGORY: interaction"
+press_hotkey,press_hotkey,1,1,0.9861,4,"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_cmd -> OK
+  4. type_text -> OK
+NEXT:
+CATEGORY: interaction"
