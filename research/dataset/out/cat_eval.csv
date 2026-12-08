@@ -17,194 +17,199 @@ DONE:
   2. type_text -> OK
   3. press_hotkey -> OK
 NEXT:",interaction
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE:
+  1. open_app -> OK
+NEXT:",interaction
+"GOAL: open calculator, type '450 * 12', and press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",interaction
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE:
+  1. open_app -> OK
+NEXT:",interaction
+"GOAL: open calculator type 1250 + 500 and press enter
+DONE:
+  1. open_app -> OK
+  2. type_text -> OK
+NEXT:",interaction
 "GOAL: open word
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: search for peft fine tuning then take a screenshot
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: search for peft fine tuning then take a screenshot
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
 DONE:
   1. search_browser -> OK
 NEXT:",interaction
-"GOAL: search for peft fine tuning then take a screenshot
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
-DONE:
-  1. search_browser -> OK
-NEXT:",interaction
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
 NEXT:",application
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
 NEXT:",interaction
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+"GOAL: search for peft fine tuning take a screenshot open word and press ctrl v
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_app -> OK
+NEXT:",interaction
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
 DONE:
   1. search_browser -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
   4. type_text -> OK
 NEXT:",interaction
-"GOAL: search for peft fine tuning take a screenshot then open word, write 'fine tuning techniques' and hot press ctrl v
+"GOAL: fine tuning techniquessearch for peft llm fine tuning take a screenshot open word type 'fine tuning techniques' and press hotkey ctrl v
 DONE:
   1. research_topic -> OK (unverified)
 NEXT:",browser
-"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
+"GOAL: search for the weather in Mumbai and then open youtube
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
-DONE:
-  1. open_url -> OK
-NEXT:",interaction
-"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
-DONE:
-  1. open_url -> OK
-  2. take_screenshot -> OK
-NEXT:",application
-"GOAL: searchbrowser to https://github.com, take a screenshot, then open paint and press hotkey ctrl v
-DONE:
-  1. open_url -> OK
-  2. take_screenshot -> OK
-  3. open_app -> OK
-NEXT:",interaction
-"GOAL: search the web for weather in Mumbai, then open github.com
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: search the web for weather in Mumbai, then open github.com
+"GOAL: search for the weather in Mumbai and then open youtube
 DONE:
   1. search_browser -> OK
 NEXT:",browser
-"GOAL: search the web for weather in Mumbai, then open github.com
+"GOAL: search for the weather in Mumbai and then open youtube
 DONE:
   1. research_topic -> OK (unverified)
 NEXT:",browser
-"GOAL: research transformer architecture then read the stored research
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: research transformer architecture then read the stored research
-DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp and tell me if a folder named browser exists
+"GOAL: copy all the notes from D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: what all is there inside the KUSH folder in D
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: what all is there inside the KUSH folder in D
+"GOAL: copy all the notes from D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
 DONE:
-  1. search_files -> OK
+  1. list_directory -> OK
+NEXT:",file_explorer
+"GOAL: rename the folder D:\Kush\2nd Year\projects\IPD\temp to archive
+DONE: (nothing yet)
 NEXT:",file_explorer
 "GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: how big is report.pdf
+"GOAL: delete the empty folder D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: when was report.pdf last modified
+"GOAL: open the folder D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
+"GOAL: show the contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: move all the pdfs in D:\Kush\2nd Year\projects\IPD\temp into D:\Kush\archive
-DONE:
-  1. search_files -> OK
-NEXT:",file_explorer
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp
+"GOAL: how many items are in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: look for a folder named projects anywhere in c drive
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: show me everything saved in the research store
+"GOAL: research large language models
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: look up the time in tokyo on the web
+"GOAL: read up on reinforcement learning
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: i need background on quantum error correction
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: research vector databases and summarise the main points
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: research vector databases and summarise the main points
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: find me a video about the solar system on youtube
 DONE: (nothing yet)
 NEXT:",browser
 "GOAL: just open youtube for me
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: watch my inbox and tell me when something new comes in
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: watch my inbox and tell me when something new comes in
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
 "GOAL: schedule a dentist appointment for friday morning
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: read my latest emails
+"GOAL: put a reminder in my calendar for the submission deadline
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: read my latest emails
+"GOAL: put a reminder in my calendar for the submission deadline
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: show me whats in my mailbox
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: show me whats in my mailbox
 DONE:
   1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
 NEXT:",browser
-"GOAL: move the mouse to 500 300
-DONE: (nothing yet)
-NEXT:",interaction
 "GOAL: press escape
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: save with ctrl s
+"GOAL: press enter
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: watch my inbox and tell me when something lands
+"GOAL: press alt f4
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: check my calendar then write my schedule into notepad
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: watch my inbox and tell me when something lands
+"GOAL: check my calendar then write my schedule into notepad
 DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+  1. get_upcoming_events -> OK
+NEXT:",application
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. get_upcoming_events -> OK
+  2. open_app -> OK
+NEXT:",interaction
+"GOAL: check my calendar then write my schedule into notepad
+DONE:
+  1. research_topic -> OK (unverified)
 NEXT:",browser
-"GOAL: Pls watch my inbox and tell me when something lands
+"GOAL: click twice quickly
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: Pls watch my inbox and tell me when something lands
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
-"GOAL: watch my inbox and tell me when something lands now
+NEXT:",interaction
+"GOAL: please click twice quickyl
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: watch my inbox and tell me when something lands now
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
-"GOAL: pls copy report.pdf to D:\Kush\archive?
+NEXT:",interaction
+"GOAL: Click twice quickly please
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: how big is report.pdf for me
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: right click
+"GOAL: how big is report.pdf thanks
 DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: Right click when you get a sec
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: please Right click
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: dbl click to launch it
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: dbl click to launch it thanks
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: dbl clik to launch it
-DONE: (nothing yet)
-NEXT:",interaction
+NEXT:",file_explorer
 "GOAL: wehn was report.pdf last changed
 DONE: (nothing yet)
 NEXT:",file_explorer
@@ -256,57 +261,53 @@ NEXT:",application
 "GOAL: i neeed calculator
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: single click
+"GOAL: I need you to click
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: single clcik
+"GOAL: click please
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: could you single click
+"GOAL: left click the mouse
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp
+"GOAL: Left clcik the mouse
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp when you get a sec
+NEXT:",interaction
+"GOAL: lefft click the mouse
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: i need you to read out everything under D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: pencil in a call with the team on monday
+NEXT:",interaction
+"GOAL: Do i have anything scheduled tomorrow?
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: pencil in a cal with the team on monday
+"GOAL: Do i have anything scheduled tomorrow?
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: do i have anythhing scheduled tomorrow now
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: i watn you to pencil in a call with the team on monday
+"GOAL: do i have anythhing scheduled tomorrow now
+DONE:
+  1. research_topic -> OK (unverified)
+NEXT:",browser
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hey contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: Contents of D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: book time on friday for the review
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: shift report.pdf to D:\Kush\archive
+"GOAL: book time on friday for the review thanks
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: hey shift report.pdf to D:\Kush\archive
+NEXT:",browser
+"GOAL: book time on friday for the reviwe
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: shift report.pdf to D:\Kush\archive when you get a sec
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: report.pdf belongs in D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: could you report.pdf belongs in D:\Kush\archive?
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: report.pdf belongs in D:\Kush\archive?
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: move the mouse to 500 300?
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: Moev the mouse to 500 300
-DONE: (nothing yet)
-NEXT:",interaction
+NEXT:",browser
 "GOAL: drag the pointer over to 800 400
 DONE: (nothing yet)
 NEXT:",interaction
@@ -322,6 +323,42 @@ NEXT:",file_explorer
 "GOAL: Organise the files in D:\Kush\2nd Year\projects\IPD\temp thanks
 DONE:
   1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: tiy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: can you tidy up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: cleean up D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: clean up D:\Kush\2nd Year\projects\IPD\temp?
+DONE:
+  1. read_research -> OK (unverified)
+NEXT:",file_explorer
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp for me
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: declutter D:\Kush\2nd Year\projects\IPD\temp please
+DONE: (nothing yet)
 NEXT:",file_explorer
 "GOAL: D:\Kush\2nd Year\projects\IPD\temp is a mess
 DONE: (nothing yet)
@@ -341,22 +378,45 @@ NEXT:",file_explorer
 "GOAL: can you make sense of D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: rename report.pdf to final.pdf
+"GOAL: pls read my latest emails
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: renaem report.pdf to final.pdf
+NEXT:",browser
+"GOAL: pls read my latest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: Read my ltest emails
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: rename report.pdf to final.pdf?
+NEXT:",browser
+"GOAL: Read my ltest emails
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: unread mail please
 DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: what notes do you already have saved
+NEXT:",browser
+"GOAL: unread mail please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: unraed mail please?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: unraed mail please?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: can you Unread mail please
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: can you Unread mail please
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: what toics have i researched so far?
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: could you What notes do you already have saved
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: waht notes do you already have saved?
+"GOAL: Would you mind what topics have i researched so far
 DONE: (nothing yet)
 NEXT:",research
 "GOAL: have you already looked into quantum computing
@@ -386,63 +446,15 @@ NEXT:",research
 "GOAL: have you already looked into transformer architectures?
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather information on quantum computing
+"GOAL: show me what has been gathered previously
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather information on solar energy storage
+"GOAL: show me what has been gathered previously when you get a sec?
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather information on transformer architectures
+"GOAL: i want you to show me what has been gathered previously
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather informatino on quantum computing
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: gather informatino on solar energy storage
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: gather informatino on transformer architectures
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: gather information on quantum computing?
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: gather information on solar energy storage?
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: gather information on transformer architectures?
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: collect material about quantum computing
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: collect material about solar energy storage
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: collect material about transformer architectures
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: colleect material about quantum computing
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: colleect material about solar energy storage
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: colleect material about transformer architectures
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: Collect mtaerial about quantum computing
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: Collect mtaerial about solar energy storage
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: Collect mtaerial about transformer architectures
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: take a screenshot?
-DONE: (nothing yet)
-NEXT:",interaction
 "GOAL: screenshot please
 DONE: (nothing yet)
 NEXT:",interaction
@@ -452,127 +464,139 @@ NEXT:",interaction
 "GOAL: screenshot please wheen you get a sec
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: shoot an email over to the professor
+"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: shoot an email over to the professor
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
-"GOAL: Shoot an email over to the professor for me
+NEXT:",file_explorer
+"GOAL: take me to D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: Shoot an email over to the professor for me
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
-"GOAL: shoot email over to the professor
+NEXT:",file_explorer
+"GOAL: tae me to D:\Kush\2nd Year\projects\IPD\temp now
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: shoot email over to the professor
-DONE:
-  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
-NEXT:",browser
+NEXT:",file_explorer
 "GOAL: press enter?
 DONE: (nothing yet)
 NEXT:",interaction
 "GOAL: Press enter for me
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: write hello world
+"GOAL: type hello world
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: write the meeting notes
+"GOAL: type the meeting notes
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: Write hello world?
+"GOAL: type hello world for me
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: Write the meeting notes?
+"GOAL: type the meeting notes for me
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: wrrite hello world
+"GOAL: tpe hello world?
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: wrrite the meeting notes
+"GOAL: tpe the meeting notes?
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: take me to https://github.com
+"GOAL: what are the cursor coordinates
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: What are the cursor coordinates?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: would you mind What are the cursor coordinates
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: look up the weather in pune
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: taek me to https://github.com
+"GOAL: look up the weather in pune? now
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: would you mind Take me to https://github.com
+"GOAL: look up the weather in pune when you get a sec
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: best laptops under 50000 on google
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: best laptops under 50000 on google
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: could you best laptops under 50000 on google
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: could you best laptops under 50000 on google
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: best laptops under 50000 on google now
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: best laptops under 50000 on google now
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: google quantum computing
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: google quantum computing
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: hey google quantum computing thanks
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: hey google quantum computing thanks
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: google quantum computing for me
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: google quantum computing for me
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: gather information on quantum computing
+"GOAL: look into monsoon patterns in pune and save what you find
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather information on quantum computing?
+"GOAL: look into monsoon patterns in pune and saave what you find now
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: gather informmation on quantum computing
+"GOAL: look into monsoon patterns in pune and save what you find?
 DONE: (nothing yet)
 NEXT:",research
-"GOAL: look up python tutorials online
+"GOAL: find out the capital of peru
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: look up python tutorials online now
+"GOAL: please find out the capital of peru
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: look up python tutorials online? when you get a sec
+"GOAL: find out the capital of peru?
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: look up python_notes.txt on this machine
+"GOAL: find out everything about peru and store it
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: find out everything about peru and store it?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: can you find out everything about peru and store it?
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: read the latest from my inbox
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: read the latest from my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: read the latest from my inbox?
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: read the latest from my inbox?
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: i want you to read the latest from my inbox
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: i want you to read the latest from my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: Hey look up python_notes.txt on this machine
+"GOAL: can you read the file names in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: look up python_notes.txt on this mahine
+"GOAL: read the file names in D:\Kush\2nd Year\projects\IPD\temp?
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: open my inbox
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: open my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: open my inbox? thanks
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: open my inbox? thanks
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: hey open my inbox
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: hey open my inbox
+DONE:
+  1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
+NEXT:",browser
+"GOAL: can you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: could you open the folder D:\Kush\2nd Year\projects\IPD\temp thanks
 DONE: (nothing yet)
 NEXT:",file_explorer
 "GOAL: open github
@@ -590,60 +614,39 @@ NEXT:",application
 "GOAL: pls open word
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: open D:\Kush\2nd Year\projects\IPD\temp
+"GOAL: press enter now
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: press enter when you get a sec
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: press ctrl s
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: please press ctrl s
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: press ctrl s?
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: open D:\Kush\2nd Year\projects\IPD\temp now
+"GOAL: pull up D:\Kush\2nd Year\projects\IPD\temp in explorer?
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: Open D:\Kush\2nd Year\projects\IPD\temp?
+"GOAL: Pull up D:\Kush\2nd Year\projects\IPD\temp in explorer now
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: list D:\Kush\2nd Year\projects\IPD\temp
+"GOAL: read out the files in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: list D:\Kush\2nd Year\projects\IPD\temp for me
+"GOAL: please read out the files in D:\Kush\2nd Year\projects\IPD\temp for me
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: list D:\Kush\2nd Year\projects\IPD\temp now
+"GOAL: can you read out the files in D:\Kush\2nd Year\projects\IPD\temp?
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp thanks
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp?
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: Tll me whats in D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp now
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: look into solar panels
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: look into solar panels when you get sec
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: look into slar panels
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: go back over the notes on solar panels
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: go back over notes on solar panels for me
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: Go back over the notes on solar panells
-DONE: (nothing yet)
-NEXT:",research
 "GOAL: launch word
 DONE: (nothing yet)
 NEXT:",application
@@ -662,664 +665,793 @@ NEXT:",application
 "GOAL: launch word by typng it into windows search
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: what meetings do i have tomorrow
+"GOAL: type hello world
 DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: I need you to type hello world
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: type hello worlld
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: click
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: click now
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: clikc
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: enter my name in the box
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: enter my name in box
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: enter my name in the box? when you get a sec
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: right click to get the menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: could you right click to get the menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: Right click to get menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: how many items are in D:\Kush\2nd Year\projects\IPD\temp and then web search best laptops under 50000
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: how many items are in D:\Kush\2nd Year\projects\IPD\temp and then web search best laptops under 50000
+DONE:
+  1. list_directory -> OK
 NEXT:",browser
-"GOAL: what meetings do i have tomorrow
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains, once that is done what does the internet say about best laptops under 50000
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: tell me what D:\Kush\2nd Year\projects\IPD\temp contains, once that is done what does the internet say about best laptops under 50000
+DONE:
+  1. list_directory -> OK
+NEXT:",browser
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp and pull up search results for best laptops under 50000
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: contents of D:\Kush\2nd Year\projects\IPD\temp and pull up search results for best laptops under 50000
+DONE:
+  1. list_directory -> OK
+NEXT:",browser
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done best laptops under 50000 on google
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done best laptops under 50000 on google
+DONE:
+  1. list_directory -> OK
+NEXT:",browser
+"GOAL: read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done best laptops under 50000 on google
 DONE:
   1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: what meetings do i have tomorrow?
+NEXT:",file_explorer
+"GOAL: screenshot please after that how many items are in D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: what meetings do i have tomorrow?
+NEXT:",interaction
+"GOAL: screenshot please after that how many items are in D:\Kush\2nd Year\projects\IPD\temp
 DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: I want you to what meetings do i have tomorrow
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: screenshot please after that how many items are in C:\Users\KUSH\Downloads
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: I want you to what meetings do i have tomorrow
+NEXT:",interaction
+"GOAL: screenshot please after that how many items are in C:\Users\KUSH\Downloads
 DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: add a meeting tomorrow at 4pm
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: get a picture of the display then tell me what D:\Kush\2nd Year\projects\IPD\temp contains
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: add a meeting tomorrow at 4pm?
+NEXT:",interaction
+"GOAL: get a picture of the display then tell me what D:\Kush\2nd Year\projects\IPD\temp contains
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: get a picture of the display then tell me what C:\Users\KUSH\Downloads contains
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: add a meeting tomorrow at 4pm now?
+NEXT:",interaction
+"GOAL: get a picture of the display then tell me what C:\Users\KUSH\Downloads contains
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: take a screenshot, once that is done contents of D:\Kush\2nd Year\projects\IPD\temp
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: hey how big is report.pdf?
+NEXT:",interaction
+"GOAL: take a screenshot, once that is done contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: take a screenshot, once that is done contents of C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: take a screenshot, once that is done contents of C:\Users\KUSH\Downloads
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: grab a screenshot and then read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: grab a screenshot and then read out everything under D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: grab a screenshot and then read out everything under C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: grab a screenshot and then read out everything under C:\Users\KUSH\Downloads
+DONE:
+  1. take_screenshot -> OK
+NEXT:",file_explorer
+"GOAL: find report.pdf on the d drive, and then get notepad running
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: how big is report.pdf? when you get a sec
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp?
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: whats inside D:\Kush\2nd Year\projects\IPD\temp now
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: locate report.pdf for me, and then relocate report.pdf into D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: locate report.pdf for me, and then relocate report.pdf into D:\Kush\archive
+"GOAL: find report.pdf on the d drive, and then get notepad running
 DONE:
   1. search_files -> OK
-NEXT:",file_explorer
-"GOAL: hunt down report.pdf then put report.pdf in D:\Kush\archive
+NEXT:",application
+"GOAL: where is report.pdf, and then bring up notepad
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: hunt down report.pdf then put report.pdf in D:\Kush\archive
+"GOAL: where is report.pdf, and then bring up notepad
 DONE:
   1. search_files -> OK
-NEXT:",file_explorer
-"GOAL: get notepad running, followed by tap the tab key
-DONE: (nothing yet)
 NEXT:",application
-"GOAL: get notepad running, followed by tap the tab key
-DONE:
-  1. open_app -> OK
-NEXT:",interaction
-"GOAL: get calculator running, followed by tap the tab key
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: get calculator running, followed by tap the tab key
-DONE:
-  1. open_app -> OK
-NEXT:",interaction
-"GOAL: bring up notepad, and then press the printscreen key
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: bring up notepad, and then press the printscreen key
-DONE:
-  1. open_app -> OK
-NEXT:",interaction
-"GOAL: bring up calculator, and then press the printscreen key
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: bring up calculator, and then press the printscreen key
-DONE:
-  1. open_app -> OK
-NEXT:",interaction
-"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories after that move report.pdf into D:\Kush\archive
+"GOAL: locate report.pdf for me, followed by i need notepad
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories after that move report.pdf into D:\Kush\archive
+"GOAL: locate report.pdf for me, followed by i need notepad
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: hunt down report.pdf then notepad please
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hunt down report.pdf then notepad please
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, followed by open notepad
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, followed by open notepad
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",application
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and launch notepad
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and launch notepad
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",application
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories after that start notepad
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories after that start notepad
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",application
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, once that is done fire up notepad
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, once that is done fire up notepad
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",application
+"GOAL: find report.pdf on the d drive, then open notepad using the start menu
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: find report.pdf on the d drive, then open notepad using the start menu
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: where is report.pdf, then launch notepad by typing it in windows search
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: where is report.pdf, then launch notepad by typing it in windows search
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: locate report.pdf for me and then hit the windows key and open notepad
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: locate report.pdf for me and then hit the windows key and open notepad
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: hunt down report.pdf and find notepad through the start menu
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: hunt down report.pdf and find notepad through the start menu
+DONE:
+  1. search_files -> OK
+NEXT:",application
+"GOAL: get notepad running, once that is done list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: get notepad running, once that is done list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: get calculator running, once that is done list only the files in C:\Users\KUSH\Downloads, not the folders
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: get calculator running, once that is done list only the files in C:\Users\KUSH\Downloads, not the folders
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: bring up notepad and then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: bring up notepad and then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: bring up calculator and then give me just the filenames in C:\Users\KUSH\Downloads
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: bring up calculator and then give me just the filenames in C:\Users\KUSH\Downloads
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: i need notepad and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i need notepad and only the files in D:\Kush\2nd Year\projects\IPD\temp please, skip directories
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: i need calculator and only the files in C:\Users\KUSH\Downloads please, skip directories
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i need calculator and only the files in C:\Users\KUSH\Downloads please, skip directories
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: notepad please, once that is done filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: notepad please, once that is done filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: calculator please, once that is done filenames in C:\Users\KUSH\Downloads without the subfolders
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: calculator please, once that is done filenames in C:\Users\KUSH\Downloads without the subfolders
+DONE:
+  1. open_app -> OK
+NEXT:",file_explorer
+"GOAL: take me to https://github.com then screenshot please
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: take me to https://github.com then screenshot please
+DONE:
+  1. open_url -> OK
+NEXT:",interaction
+"GOAL: visit https://github.com, and then get a picture of the display
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: visit https://github.com, and then get a picture of the display
+DONE:
+  1. open_url -> OK
+NEXT:",interaction
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, once that is done i dont need report.pdf any more
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, once that is done i dont need report.pdf any more
 DONE:
   1. get_all_file_names -> OK
 NEXT:",file_explorer
-"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, and then shift report.pdf to D:\Kush\archive
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then delete report.pdf
 DONE: (nothing yet)
 NEXT:",file_explorer
-"GOAL: filenames in D:\Kush\2nd Year\projects\IPD\temp without the subfolders, and then shift report.pdf to D:\Kush\archive
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then delete report.pdf
 DONE:
   1. get_all_file_names -> OK
 NEXT:",file_explorer
-"GOAL: i need notepad, followed by https://github.com please
+"GOAL: open notepad using the start menu after that two clicks in a row
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: i need notepad, followed by https://github.com please
+"GOAL: open notepad using the start menu after that two clicks in a row
 DONE:
-  1. open_app -> OK
-NEXT:",browser
-"GOAL: i need calculator, followed by https://en.wikipedia.org please
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: i need calculator, followed by https://en.wikipedia.org please
-DONE:
-  1. open_app -> OK
-NEXT:",browser
-"GOAL: notepad please after that open https://github.com
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: notepad please after that open https://github.com
-DONE:
-  1. open_app -> OK
-NEXT:",browser
-"GOAL: calculator please after that open https://en.wikipedia.org
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: calculator please after that open https://en.wikipedia.org
-DONE:
-  1. open_app -> OK
-NEXT:",browser
-"GOAL: pull up search results for best laptops under 50000 then start notepad from the command line
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: pull up search results for best laptops under 50000 then start notepad from the command line
-DONE:
-  1. search_browser -> OK
-NEXT:",application
-"GOAL: best laptops under 50000 on google, then run notepad via cmd
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: best laptops under 50000 on google, then run notepad via cmd
-DONE:
-  1. search_browser -> OK
-NEXT:",application
-"GOAL: best laptops under 50000 on google, then run notepad via cmd
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: launch notepad through the terminal then two clicks in a row
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: launch notepad through the terminal then two clicks in a row
-DONE:
-  1. open_application_cmd -> OK
+  1. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: launch calculator through the terminal then two clicks in a row
+"GOAL: open calculator using the start menu after that two clicks in a row
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: launch calculator through the terminal then two clicks in a row
+"GOAL: open calculator using the start menu after that two clicks in a row
 DONE:
-  1. open_application_cmd -> OK
+  1. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: open notepad using the command prompt, and then double tap the icon
+"GOAL: launch notepad by typing it in windows search, followed by double tap the icon
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: open notepad using the command prompt, and then double tap the icon
+"GOAL: launch notepad by typing it in windows search, followed by double tap the icon
 DONE:
-  1. open_application_cmd -> OK
+  1. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: open calculator using the command prompt, and then double tap the icon
+"GOAL: launch calculator by typing it in windows search, followed by double tap the icon
 DONE: (nothing yet)
 NEXT:",application
-"GOAL: open calculator using the command prompt, and then double tap the icon
+"GOAL: launch calculator by typing it in windows search, followed by double tap the icon
 DONE:
-  1. open_application_cmd -> OK
+  1. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: look best laptops under 50000 up on the web, and then ctrl shift escape
+"GOAL: read my latest emails and add a meeting to my calendar tomorrow at 4pm
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: look best laptops under 50000 up on the web, and then ctrl shift escape
+"GOAL: read my latest emails and add a meeting to my calendar tomorrow at 4pm
 DONE:
-  1. search_browser -> OK
-NEXT:",interaction
-"GOAL: find me results for best laptops under 50000 then hold ctrl and press v
-DONE: (nothing yet)
+  1. get_unread_emails -> OK
 NEXT:",browser
-"GOAL: find me results for best laptops under 50000 then hold ctrl and press v
-DONE:
-  1. search_browser -> OK
-NEXT:",interaction
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp, once that is done start notepad
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: list the files in D:\Kush\2nd Year\projects\IPD\temp, once that is done start notepad
-DONE:
-  1. list_directory -> OK
-NEXT:",application
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp after that fire up notepad
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: what is inside D:\Kush\2nd Year\projects\IPD\temp after that fire up notepad
-DONE:
-  1. list_directory -> OK
-NEXT:",application
-"GOAL: start notepad from the command line and backspace once
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: start notepad from the command line and backspace once
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: start calculator from the command line and backspace once
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: start calculator from the command line and backspace once
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: run notepad via cmd and press enter
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: run notepad via cmd and press enter
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: run calculator via cmd and press enter
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: run calculator via cmd and press enter
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: keep an eye out for new mail, once that is done add a meeting to my calendar tomorrow at 4pm
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: keep an eye out for new mail, once that is done add a meeting to my calendar tomorrow at 4pm
-DONE:
-  1. wait_for_new_email -> OK
-NEXT:",browser
-"GOAL: keep an eye out for new mail, once that is done add a meeting to my calendar tomorrow at 4pm
+"GOAL: read my latest emails and add a meeting to my calendar tomorrow at 4pm
 DONE:
   1. search_files -> ERROR: directory 'Inbox' does not exist. Use a full path such as D:…
 NEXT:",browser
-"GOAL: hold until the next message comes in and schedule a dentist appointment for friday morning
+"GOAL: do i have unread messages, and then schedule a dentist appointment for friday morning
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: hold until the next message comes in and schedule a dentist appointment for friday morning
+"GOAL: do i have unread messages, and then schedule a dentist appointment for friday morning
 DONE:
-  1. wait_for_new_email -> OK
+  1. get_unread_emails -> OK
 NEXT:",browser
-"GOAL: take a screenshot, once that is done launch notepad through the terminal after that navigate to https://github.com
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and then duplicate report.pdf into D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders and then duplicate report.pdf into D:\Kush\archive
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",file_explorer
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and copy report.pdf to D:\Kush\archive
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and copy report.pdf to D:\Kush\archive
+DONE:
+  1. get_all_file_names -> OK
+NEXT:",file_explorer
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp, then rename report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: make a new folder called Reports in D:\Kush\2nd Year\projects\IPD\temp, then rename report.pdf to final.pdf
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp, followed by change the name of report.pdf to final.pdf
+DONE: (nothing yet)
+NEXT:",file_explorer
+"GOAL: create a directory named Archive inside D:\Kush\2nd Year\projects\IPD\temp, followed by change the name of report.pdf to final.pdf
+DONE:
+  1. create_folder -> OK
+NEXT:",file_explorer
+"GOAL: get notepad running and load https://github.com in the browser after that take a screenshot
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: get notepad running and load https://github.com in the browser after that take a screenshot
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: get notepad running and load https://github.com in the browser after that take a screenshot
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: get calculator running and load https://en.wikipedia.org in the browser after that take a screenshot
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: get calculator running and load https://en.wikipedia.org in the browser after that take a screenshot
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: get calculator running and load https://en.wikipedia.org in the browser after that take a screenshot
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: bring up notepad, and then navigate to https://github.com, and then grab a screenshot
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: bring up notepad, and then navigate to https://github.com, and then grab a screenshot
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: bring up notepad, and then navigate to https://github.com, and then grab a screenshot
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: bring up calculator, and then navigate to https://en.wikipedia.org, and then grab a screenshot
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: bring up calculator, and then navigate to https://en.wikipedia.org, and then grab a screenshot
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: bring up calculator, and then navigate to https://en.wikipedia.org, and then grab a screenshot
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: i need notepad and then https://github.com please, then capture the screen
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i need notepad and then https://github.com please, then capture the screen
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: i need notepad and then https://github.com please, then capture the screen
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: i need calculator and then https://en.wikipedia.org please, then capture the screen
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: i need calculator and then https://en.wikipedia.org please, then capture the screen
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: i need calculator and then https://en.wikipedia.org please, then capture the screen
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: notepad please, followed by open https://github.com after that snap what is on screen
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: notepad please, followed by open https://github.com after that snap what is on screen
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: notepad please, followed by open https://github.com after that snap what is on screen
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: calculator please, followed by open https://en.wikipedia.org after that snap what is on screen
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: calculator please, followed by open https://en.wikipedia.org after that snap what is on screen
+DONE:
+  1. open_app -> OK
+NEXT:",browser
+"GOAL: calculator please, followed by open https://en.wikipedia.org after that snap what is on screen
+DONE:
+  1. open_app -> OK
+  2. open_url -> OK
+NEXT:",interaction
+"GOAL: take a screenshot and hit the windows key and open notepad after that type hello world
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: take a screenshot, once that is done launch notepad through the terminal after that navigate to https://github.com
+"GOAL: take a screenshot and hit the windows key and open notepad after that type hello world
 DONE:
   1. take_screenshot -> OK
 NEXT:",application
-"GOAL: take a screenshot, once that is done launch notepad through the terminal after that navigate to https://github.com
+"GOAL: take a screenshot and hit the windows key and open notepad after that type hello world
 DONE:
   1. take_screenshot -> OK
-  2. open_application_cmd -> OK
-NEXT:",browser
-"GOAL: take a screenshot, once that is done launch calculator through the terminal after that navigate to https://en.wikipedia.org
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: take a screenshot, once that is done launch calculator through the terminal after that navigate to https://en.wikipedia.org
-DONE:
-  1. take_screenshot -> OK
-NEXT:",application
-"GOAL: take a screenshot, once that is done launch calculator through the terminal after that navigate to https://en.wikipedia.org
-DONE:
-  1. take_screenshot -> OK
-  2. open_application_cmd -> OK
-NEXT:",browser
-"GOAL: grab a screenshot then open notepad using the command prompt, once that is done https://github.com please
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: grab a screenshot then open notepad using the command prompt, once that is done https://github.com please
-DONE:
-  1. take_screenshot -> OK
-NEXT:",application
-"GOAL: grab a screenshot then open notepad using the command prompt, once that is done https://github.com please
-DONE:
-  1. take_screenshot -> OK
-  2. open_application_cmd -> OK
-NEXT:",browser
-"GOAL: grab a screenshot then open calculator using the command prompt, once that is done https://en.wikipedia.org please
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: grab a screenshot then open calculator using the command prompt, once that is done https://en.wikipedia.org please
-DONE:
-  1. take_screenshot -> OK
-NEXT:",application
-"GOAL: grab a screenshot then open calculator using the command prompt, once that is done https://en.wikipedia.org please
-DONE:
-  1. take_screenshot -> OK
-  2. open_application_cmd -> OK
-NEXT:",browser
-"GOAL: any appointments today and then open notepad using the start menu, and then hit ctrl c
-DONE: (nothing yet)
-NEXT:",browser
-"GOAL: any appointments today and then open notepad using the start menu, and then hit ctrl c
-DONE:
-  1. get_upcoming_events -> OK
-NEXT:",application
-"GOAL: any appointments today and then open notepad using the start menu, and then hit ctrl c
-DONE:
-  1. get_upcoming_events -> OK
   2. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: what is on my calendar this week, and then launch notepad by typing it in windows search, followed by do alt tab
+"GOAL: take a screenshot and hit the windows key and open calculator after that type the meeting notes
 DONE: (nothing yet)
-NEXT:",browser
-"GOAL: what is on my calendar this week, and then launch notepad by typing it in windows search, followed by do alt tab
+NEXT:",interaction
+"GOAL: take a screenshot and hit the windows key and open calculator after that type the meeting notes
 DONE:
-  1. get_upcoming_events -> OK
+  1. take_screenshot -> OK
 NEXT:",application
-"GOAL: what is on my calendar this week, and then launch notepad by typing it in windows search, followed by do alt tab
+"GOAL: take a screenshot and hit the windows key and open calculator after that type the meeting notes
 DONE:
-  1. get_upcoming_events -> OK
+  1. take_screenshot -> OK
   2. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: what is on my calendar this week, and then launch notepad by typing it in windows search, followed by do alt tab
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: screenshot please then contents of D:\Kush\2nd Year\projects\IPD\temp and then start notepad
+"GOAL: grab a screenshot after that find notepad through the start menu, followed by write hello world
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: screenshot please then contents of D:\Kush\2nd Year\projects\IPD\temp and then start notepad
+"GOAL: grab a screenshot after that find notepad through the start menu, followed by write hello world
 DONE:
   1. take_screenshot -> OK
-NEXT:",file_explorer
-"GOAL: screenshot please then contents of D:\Kush\2nd Year\projects\IPD\temp and then start notepad
+NEXT:",application
+"GOAL: grab a screenshot after that find notepad through the start menu, followed by write hello world
 DONE:
   1. take_screenshot -> OK
-  2. list_directory -> OK
-NEXT:",application
-"GOAL: screenshot please then contents of C:\Users\KUSH\Downloads and then start calculator
+  2. open_application_gui -> OK
+NEXT:",interaction
+"GOAL: grab a screenshot after that find calculator through the start menu, followed by write the meeting notes
 DONE: (nothing yet)
 NEXT:",interaction
-"GOAL: screenshot please then contents of C:\Users\KUSH\Downloads and then start calculator
+"GOAL: grab a screenshot after that find calculator through the start menu, followed by write the meeting notes
 DONE:
   1. take_screenshot -> OK
-NEXT:",file_explorer
-"GOAL: screenshot please then contents of C:\Users\KUSH\Downloads and then start calculator
+NEXT:",application
+"GOAL: grab a screenshot after that find calculator through the start menu, followed by write the meeting notes
 DONE:
   1. take_screenshot -> OK
-  2. list_directory -> OK
-NEXT:",application
-"GOAL: get a picture of the display after that read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done fire up notepad
-DONE: (nothing yet)
+  2. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: get a picture of the display after that read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done fire up notepad
-DONE:
-  1. take_screenshot -> OK
-NEXT:",file_explorer
-"GOAL: get a picture of the display after that read out everything under D:\Kush\2nd Year\projects\IPD\temp, once that is done fire up notepad
-DONE:
-  1. take_screenshot -> OK
-  2. list_directory -> OK
-NEXT:",application
-"GOAL: get a picture of the display after that read out everything under C:\Users\KUSH\Downloads, once that is done fire up calculator
-DONE: (nothing yet)
-NEXT:",interaction
-"GOAL: get a picture of the display after that read out everything under C:\Users\KUSH\Downloads, once that is done fire up calculator
-DONE:
-  1. take_screenshot -> OK
-NEXT:",file_explorer
-"GOAL: get a picture of the display after that read out everything under C:\Users\KUSH\Downloads, once that is done fire up calculator
-DONE:
-  1. take_screenshot -> OK
-  2. list_directory -> OK
-NEXT:",application
-"GOAL: start notepad from the command line and press alt f4 and press enter
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: start notepad from the command line and press alt f4 and press enter
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: start notepad from the command line and press alt f4 and press enter
-DONE:
-  1. open_application_cmd -> OK
-  2. press_hotkey -> OK
-NEXT:",interaction
-"GOAL: start calculator from the command line and press alt f4 and press enter
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: start calculator from the command line and press alt f4 and press enter
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: start calculator from the command line and press alt f4 and press enter
-DONE:
-  1. open_application_cmd -> OK
-  2. press_hotkey -> OK
-NEXT:",interaction
-"GOAL: run notepad via cmd and ctrl shift escape then hit escape
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: run notepad via cmd and ctrl shift escape then hit escape
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: run notepad via cmd and ctrl shift escape then hit escape
-DONE:
-  1. open_application_cmd -> OK
-  2. press_hotkey -> OK
-NEXT:",interaction
-"GOAL: run calculator via cmd and ctrl shift escape then hit escape
-DONE: (nothing yet)
-NEXT:",application
-"GOAL: run calculator via cmd and ctrl shift escape then hit escape
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: run calculator via cmd and ctrl shift escape then hit escape
-DONE:
-  1. open_application_cmd -> OK
-  2. press_hotkey -> OK
-NEXT:",interaction
-"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp and then list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders after that relocate report.pdf into D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp and then list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders after that relocate report.pdf into D:\Kush\archive
-DONE:
-  1. create_folder -> OK
-NEXT:",file_explorer
-"GOAL: set up a folder called Scans under D:\Kush\2nd Year\projects\IPD\temp and then list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders after that relocate report.pdf into D:\Kush\archive
-DONE:
-  1. create_folder -> OK
-  2. get_all_file_names -> OK
-NEXT:",file_explorer
-"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp, then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and put report.pdf in D:\Kush\archive
-DONE: (nothing yet)
-NEXT:",file_explorer
-"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp, then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and put report.pdf in D:\Kush\archive
-DONE:
-  1. create_folder -> OK
-NEXT:",file_explorer
-"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp, then give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp and put report.pdf in D:\Kush\archive
-DONE:
-  1. create_folder -> OK
-  2. get_all_file_names -> OK
-NEXT:",file_explorer
-"GOAL: do i have anything scheduled tomorrow then launch notepad through the terminal after that key in hello world
+"GOAL: am i busy later, followed by start notepad from the command line, once that is done give it a click
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: do i have anything scheduled tomorrow then launch notepad through the terminal after that key in hello world
+"GOAL: am i busy later, followed by start notepad from the command line, once that is done give it a click
 DONE:
   1. get_upcoming_events -> OK
 NEXT:",application
-"GOAL: do i have anything scheduled tomorrow then launch notepad through the terminal after that key in hello world
+"GOAL: am i busy later, followed by start notepad from the command line, once that is done give it a click
 DONE:
   1. get_upcoming_events -> OK
   2. open_application_cmd -> OK
 NEXT:",interaction
-"GOAL: do i have anything scheduled tomorrow then launch notepad through the terminal after that key in hello world
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: show my next few meetings after that open notepad using the command prompt and spell out hello world
+"GOAL: whats coming up then run notepad via cmd and then click there
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: show my next few meetings after that open notepad using the command prompt and spell out hello world
+"GOAL: whats coming up then run notepad via cmd and then click there
 DONE:
   1. get_upcoming_events -> OK
 NEXT:",application
-"GOAL: show my next few meetings after that open notepad using the command prompt and spell out hello world
+"GOAL: whats coming up then run notepad via cmd and then click there
 DONE:
   1. get_upcoming_events -> OK
   2. open_application_cmd -> OK
 NEXT:",interaction
-"GOAL: show my next few meetings after that open notepad using the command prompt and spell out hello world
+"GOAL: pull up search results for best laptops under 50000 and take a screenshot, and then hit the windows key and open notepad, followed by hit escape
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: pull up search results for best laptops under 50000 and take a screenshot, and then hit the windows key and open notepad, followed by hit escape
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction
+"GOAL: pull up search results for best laptops under 50000 and take a screenshot, and then hit the windows key and open notepad, followed by hit escape
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application
+"GOAL: pull up search results for best laptops under 50000 and take a screenshot, and then hit the windows key and open notepad, followed by hit escape
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_gui -> OK
+NEXT:",interaction
+"GOAL: best laptops under 50000 on google then grab a screenshot, once that is done find notepad through the start menu, then tap the tab key
+DONE: (nothing yet)
+NEXT:",browser
+"GOAL: best laptops under 50000 on google then grab a screenshot, once that is done find notepad through the start menu, then tap the tab key
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction
+"GOAL: best laptops under 50000 on google then grab a screenshot, once that is done find notepad through the start menu, then tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+NEXT:",application
+"GOAL: best laptops under 50000 on google then grab a screenshot, once that is done find notepad through the start menu, then tap the tab key
+DONE:
+  1. search_browser -> OK
+  2. take_screenshot -> OK
+  3. open_application_gui -> OK
+NEXT:",interaction
+"GOAL: best laptops under 50000 on google then grab a screenshot, once that is done find notepad through the start menu, then tap the tab key
 DONE:
   1. research_topic -> OK (unverified)
 NEXT:",browser
-"GOAL: visit https://github.com, then screenshot please then start notepad after that hit escape
+"GOAL: dig into quantum computing, and then recall what you already gathered about quantum computing, once that is done start notepad from the command line, once that is done enter hello world
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: dig into quantum computing, and then recall what you already gathered about quantum computing, once that is done start notepad from the command line, once that is done enter hello world
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: dig into quantum computing, and then recall what you already gathered about quantum computing, once that is done start notepad from the command line, once that is done enter hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: dig into quantum computing, and then recall what you already gathered about quantum computing, once that is done start notepad from the command line, once that is done enter hello world
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: dig into solar energy storage, and then recall what you already gathered about solar energy storage, once that is done start calculator from the command line, once that is done enter the meeting notes
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: dig into solar energy storage, and then recall what you already gathered about solar energy storage, once that is done start calculator from the command line, once that is done enter the meeting notes
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: dig into solar energy storage, and then recall what you already gathered about solar energy storage, once that is done start calculator from the command line, once that is done enter the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: dig into solar energy storage, and then recall what you already gathered about solar energy storage, once that is done start calculator from the command line, once that is done enter the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: dig into transformer architectures, and then recall what you already gathered about transformer architectures, once that is done start paint from the command line, once that is done enter my address
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: dig into transformer architectures, and then recall what you already gathered about transformer architectures, once that is done start paint from the command line, once that is done enter my address
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: dig into transformer architectures, and then recall what you already gathered about transformer architectures, once that is done start paint from the command line, once that is done enter my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: dig into transformer architectures, and then recall what you already gathered about transformer architectures, once that is done start paint from the command line, once that is done enter my address
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: gather information on quantum computing, once that is done read the research i saved about quantum computing after that run notepad via cmd, then put hello world in
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: gather information on quantum computing, once that is done read the research i saved about quantum computing after that run notepad via cmd, then put hello world in
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: gather information on quantum computing, once that is done read the research i saved about quantum computing after that run notepad via cmd, then put hello world in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: gather information on quantum computing, once that is done read the research i saved about quantum computing after that run notepad via cmd, then put hello world in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: gather information on solar energy storage, once that is done read the research i saved about solar energy storage after that run calculator via cmd, then put the meeting notes in
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: gather information on solar energy storage, once that is done read the research i saved about solar energy storage after that run calculator via cmd, then put the meeting notes in
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: gather information on solar energy storage, once that is done read the research i saved about solar energy storage after that run calculator via cmd, then put the meeting notes in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: gather information on solar energy storage, once that is done read the research i saved about solar energy storage after that run calculator via cmd, then put the meeting notes in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: gather information on transformer architectures, once that is done read the research i saved about transformer architectures after that run paint via cmd, then put my address in
+DONE: (nothing yet)
+NEXT:",research
+"GOAL: gather information on transformer architectures, once that is done read the research i saved about transformer architectures after that run paint via cmd, then put my address in
+DONE:
+  1. research_topic -> OK
+NEXT:",research
+"GOAL: gather information on transformer architectures, once that is done read the research i saved about transformer architectures after that run paint via cmd, then put my address in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application
+"GOAL: gather information on transformer architectures, once that is done read the research i saved about transformer architectures after that run paint via cmd, then put my address in
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+  3. open_application_cmd -> OK
+NEXT:",interaction
+"GOAL: load https://github.com in the browser and then screenshot please, once that is done i need notepad, followed by ctrl shift escape
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: visit https://github.com, then screenshot please then start notepad after that hit escape
+"GOAL: load https://github.com in the browser and then screenshot please, once that is done i need notepad, followed by ctrl shift escape
 DONE:
   1. open_url -> OK
 NEXT:",interaction
-"GOAL: visit https://github.com, then screenshot please then start notepad after that hit escape
+"GOAL: load https://github.com in the browser and then screenshot please, once that is done i need notepad, followed by ctrl shift escape
 DONE:
   1. open_url -> OK
   2. take_screenshot -> OK
 NEXT:",application
-"GOAL: visit https://github.com, then screenshot please then start notepad after that hit escape
+"GOAL: load https://github.com in the browser and then screenshot please, once that is done i need notepad, followed by ctrl shift escape
 DONE:
   1. open_url -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
 NEXT:",interaction
-"GOAL: load https://github.com in the browser, then get a picture of the display after that fire up notepad and tap the tab key
+"GOAL: navigate to https://github.com, followed by get a picture of the display and then notepad please, once that is done hold ctrl and press v
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: load https://github.com in the browser, then get a picture of the display after that fire up notepad and tap the tab key
+"GOAL: navigate to https://github.com, followed by get a picture of the display and then notepad please, once that is done hold ctrl and press v
 DONE:
   1. open_url -> OK
 NEXT:",interaction
-"GOAL: load https://github.com in the browser, then get a picture of the display after that fire up notepad and tap the tab key
+"GOAL: navigate to https://github.com, followed by get a picture of the display and then notepad please, once that is done hold ctrl and press v
 DONE:
   1. open_url -> OK
   2. take_screenshot -> OK
 NEXT:",application
-"GOAL: load https://github.com in the browser, then get a picture of the display after that fire up notepad and tap the tab key
+"GOAL: navigate to https://github.com, followed by get a picture of the display and then notepad please, once that is done hold ctrl and press v
 DONE:
   1. open_url -> OK
   2. take_screenshot -> OK
   3. open_app -> OK
 NEXT:",interaction
-"GOAL: show my next few meetings, and then get notepad running, then enter hello world, followed by do alt tab
+"GOAL: whats coming up, then find notepad through the start menu, followed by key in hello world, then hit ctrl c
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: show my next few meetings, and then get notepad running, then enter hello world, followed by do alt tab
+"GOAL: whats coming up, then find notepad through the start menu, followed by key in hello world, then hit ctrl c
 DONE:
   1. get_upcoming_events -> OK
 NEXT:",application
-"GOAL: show my next few meetings, and then get notepad running, then enter hello world, followed by do alt tab
+"GOAL: whats coming up, then find notepad through the start menu, followed by key in hello world, then hit ctrl c
 DONE:
   1. get_upcoming_events -> OK
-  2. open_app -> OK
+  2. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: show my next few meetings, and then get notepad running, then enter hello world, followed by do alt tab
+"GOAL: whats coming up, then find notepad through the start menu, followed by key in hello world, then hit ctrl c
 DONE:
   1. get_upcoming_events -> OK
-  2. open_app -> OK
+  2. open_application_gui -> OK
   3. type_text -> OK
 NEXT:",interaction
-"GOAL: show my next few meetings, and then get notepad running, then enter hello world, followed by do alt tab
-DONE:
-  1. research_topic -> OK (unverified)
-NEXT:",browser
-"GOAL: am i busy later then bring up notepad, once that is done put hello world in, and then press alt f4
+"GOAL: read me my schedule and then use windows search to start notepad after that spell out hello world, then do alt tab
 DONE: (nothing yet)
 NEXT:",browser
-"GOAL: am i busy later then bring up notepad, once that is done put hello world in, and then press alt f4
+"GOAL: read me my schedule and then use windows search to start notepad after that spell out hello world, then do alt tab
 DONE:
   1. get_upcoming_events -> OK
 NEXT:",application
-"GOAL: am i busy later then bring up notepad, once that is done put hello world in, and then press alt f4
+"GOAL: read me my schedule and then use windows search to start notepad after that spell out hello world, then do alt tab
 DONE:
   1. get_upcoming_events -> OK
-  2. open_app -> OK
+  2. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: am i busy later then bring up notepad, once that is done put hello world in, and then press alt f4
+"GOAL: read me my schedule and then use windows search to start notepad after that spell out hello world, then do alt tab
 DONE:
   1. get_upcoming_events -> OK
-  2. open_app -> OK
+  2. open_application_gui -> OK
   3. type_text -> OK
 NEXT:",interaction
-"GOAL: i need background on quantum computing and show me more of what you stored on quantum computing then start notepad from the command line, once that is done enter hello world
+"GOAL: visit https://github.com and then take a screenshot, then use windows search to start notepad and then ctrl shift escape
 DONE: (nothing yet)
-NEXT:",research
-"GOAL: i need background on quantum computing and show me more of what you stored on quantum computing then start notepad from the command line, once that is done enter hello world
+NEXT:",browser
+"GOAL: visit https://github.com and then take a screenshot, then use windows search to start notepad and then ctrl shift escape
 DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: i need background on quantum computing and show me more of what you stored on quantum computing then start notepad from the command line, once that is done enter hello world
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",application
-"GOAL: i need background on quantum computing and show me more of what you stored on quantum computing then start notepad from the command line, once that is done enter hello world
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
+  1. open_url -> OK
 NEXT:",interaction
-"GOAL: i need background on solar energy storage and show me more of what you stored on solar energy storage then start calculator from the command line, once that is done enter the meeting notes
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: i need background on solar energy storage and show me more of what you stored on solar energy storage then start calculator from the command line, once that is done enter the meeting notes
+"GOAL: visit https://github.com and then take a screenshot, then use windows search to start notepad and then ctrl shift escape
 DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: i need background on solar energy storage and show me more of what you stored on solar energy storage then start calculator from the command line, once that is done enter the meeting notes
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
+  1. open_url -> OK
+  2. take_screenshot -> OK
 NEXT:",application
-"GOAL: i need background on solar energy storage and show me more of what you stored on solar energy storage then start calculator from the command line, once that is done enter the meeting notes
+"GOAL: visit https://github.com and then take a screenshot, then use windows search to start notepad and then ctrl shift escape
 DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_application_gui -> OK
 NEXT:",interaction
-"GOAL: i need background on transformer architectures and show me more of what you stored on transformer architectures then start paint from the command line, once that is done enter my address
+"GOAL: load https://github.com in the browser, then grab a screenshot, and then open notepad using the start menu, and then hold ctrl and press v
 DONE: (nothing yet)
-NEXT:",research
-"GOAL: i need background on transformer architectures and show me more of what you stored on transformer architectures then start paint from the command line, once that is done enter my address
+NEXT:",browser
+"GOAL: load https://github.com in the browser, then grab a screenshot, and then open notepad using the start menu, and then hold ctrl and press v
 DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: i need background on transformer architectures and show me more of what you stored on transformer architectures then start paint from the command line, once that is done enter my address
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",application
-"GOAL: i need background on transformer architectures and show me more of what you stored on transformer architectures then start paint from the command line, once that is done enter my address
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
+  1. open_url -> OK
 NEXT:",interaction
-"GOAL: study quantum computing and keep the notes and go back over the saved notes on quantum computing, once that is done run notepad via cmd, followed by put hello world in
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: study quantum computing and keep the notes and go back over the saved notes on quantum computing, once that is done run notepad via cmd, followed by put hello world in
+"GOAL: load https://github.com in the browser, then grab a screenshot, and then open notepad using the start menu, and then hold ctrl and press v
 DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: study quantum computing and keep the notes and go back over the saved notes on quantum computing, once that is done run notepad via cmd, followed by put hello world in
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
+  1. open_url -> OK
+  2. take_screenshot -> OK
 NEXT:",application
-"GOAL: study quantum computing and keep the notes and go back over the saved notes on quantum computing, once that is done run notepad via cmd, followed by put hello world in
+"GOAL: load https://github.com in the browser, then grab a screenshot, and then open notepad using the start menu, and then hold ctrl and press v
 DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: study solar energy storage and keep the notes and go back over the saved notes on solar energy storage, once that is done run calculator via cmd, followed by put the meeting notes in
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: study solar energy storage and keep the notes and go back over the saved notes on solar energy storage, once that is done run calculator via cmd, followed by put the meeting notes in
-DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: study solar energy storage and keep the notes and go back over the saved notes on solar energy storage, once that is done run calculator via cmd, followed by put the meeting notes in
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",application
-"GOAL: study solar energy storage and keep the notes and go back over the saved notes on solar energy storage, once that is done run calculator via cmd, followed by put the meeting notes in
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
-NEXT:",interaction
-"GOAL: study transformer architectures and keep the notes and go back over the saved notes on transformer architectures, once that is done run paint via cmd, followed by put my address in
-DONE: (nothing yet)
-NEXT:",research
-"GOAL: study transformer architectures and keep the notes and go back over the saved notes on transformer architectures, once that is done run paint via cmd, followed by put my address in
-DONE:
-  1. research_topic -> OK
-NEXT:",research
-"GOAL: study transformer architectures and keep the notes and go back over the saved notes on transformer architectures, once that is done run paint via cmd, followed by put my address in
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-NEXT:",application
-"GOAL: study transformer architectures and keep the notes and go back over the saved notes on transformer architectures, once that is done run paint via cmd, followed by put my address in
-DONE:
-  1. research_topic -> OK
-  2. read_research -> OK
-  3. open_application_cmd -> OK
+  1. open_url -> OK
+  2. take_screenshot -> OK
+  3. open_application_gui -> OK
 NEXT:",interaction

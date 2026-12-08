@@ -4,24 +4,24 @@
   "recovery_rows": true,
   "ambiguous_goals_excluded": 0,
   "goal_families": {
-    "train": 370,
-    "eval": 79,
+    "train": 369,
+    "eval": 81,
     "bench": 79,
-    "total": 528
+    "total": 529
   },
   "rows": {
-    "cat_train": 1716,
-    "tool_train": 1716,
-    "done_train": 2806,
-    "cat6_train": 2806,
-    "cat_eval": 376,
-    "tool_eval": 376,
-    "done_eval": 615,
-    "cat6_eval": 615,
-    "cat_bench": 383,
-    "tool_bench": 383,
-    "done_bench": 621,
-    "cat6_bench": 621
+    "cat_train": 1959,
+    "tool_train": 1959,
+    "done_train": 3153,
+    "cat6_train": 3153,
+    "cat_eval": 408,
+    "tool_eval": 408,
+    "done_eval": 654,
+    "cat6_eval": 654,
+    "cat_bench": 408,
+    "tool_bench": 408,
+    "done_bench": 659,
+    "cat6_bench": 659
   },
   "leakage": {
     "family_overlap": 0,
@@ -30,25 +30,25 @@
   },
   "category_balance": {
     "train": {
-      "interaction": 471,
-      "browser": 391,
-      "file_explorer": 380,
-      "application": 310,
-      "research": 164
+      "interaction": 474,
+      "file_explorer": 472,
+      "browser": 441,
+      "application": 393,
+      "research": 179
     },
     "eval": {
-      "browser": 90,
-      "interaction": 86,
-      "file_explorer": 76,
-      "application": 70,
-      "research": 54
+      "interaction": 112,
+      "file_explorer": 96,
+      "browser": 84,
+      "application": 79,
+      "research": 37
     },
     "bench": {
-      "browser": 100,
-      "interaction": 99,
-      "file_explorer": 76,
-      "application": 67,
-      "research": 41
+      "browser": 99,
+      "interaction": 90,
+      "application": 85,
+      "file_explorer": 79,
+      "research": 55
     }
   },
   "underpowered_classes": {
@@ -58,57 +58,57 @@
   "min_class_rows_for_reporting": 30,
   "checklist_types": {
     "train": {
-      "TERM": 1090,
-      "STEP": 486,
-      "MFT": 368,
-      "INV_var": 351,
-      "DIR_var": 168,
-      "INV": 143,
-      "REC": 138,
-      "DIR": 62
+      "TERM": 1194,
+      "STEP": 616,
+      "MFT": 447,
+      "INV_var": 358,
+      "DIR_var": 172,
+      "INV": 151,
+      "REC": 148,
+      "DIR": 67
     },
     "eval": {
-      "TERM": 239,
-      "STEP": 109,
-      "MFT": 80,
-      "INV_var": 75,
-      "DIR_var": 36,
-      "INV": 33,
-      "REC": 27,
-      "DIR": 16
+      "TERM": 246,
+      "STEP": 135,
+      "MFT": 101,
+      "INV_var": 65,
+      "DIR_var": 40,
+      "REC": 26,
+      "INV": 24,
+      "DIR": 17
     },
     "bench": {
-      "TERM": 238,
-      "STEP": 113,
-      "INV_var": 78,
-      "MFT": 75,
-      "INV": 37,
-      "REC": 32,
-      "DIR_var": 32,
-      "DIR": 16
+      "TERM": 251,
+      "STEP": 125,
+      "MFT": 99,
+      "INV_var": 81,
+      "INV": 38,
+      "REC": 31,
+      "DIR_var": 24,
+      "DIR": 10
     }
   },
   "termination_balance": {
     "train": {
-      "continue": 1716,
-      "stop": 1090
+      "continue": 1959,
+      "stop": 1194
     },
     "eval": {
-      "continue": 376,
-      "stop": 239
+      "continue": 408,
+      "stop": 246
     },
     "bench": {
-      "continue": 383,
-      "stop": 238
+      "continue": 408,
+      "stop": 251
     }
   },
   "repeats_goals_without_termination_row": 3,
   "row_kinds": {
-    "step1": 1570,
-    "terminal": 1567,
-    "step2": 405,
-    "recovery": 197,
-    "step3": 183,
+    "step1": 1694,
+    "terminal": 1691,
+    "step2": 529,
+    "step3": 227,
+    "recovery": 205,
     "step4": 98,
     "step5": 22
   },

@@ -128,3 +128,6 @@ research/cputrain/
 research/arg_extract_report.json
 research/train_tool_head.log
 research/oldsplit/
+research/kstage/
+research/local_eval/
+research/kstage/

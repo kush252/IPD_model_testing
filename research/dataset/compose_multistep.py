@@ -207,6 +207,18 @@ GAP_TRANSITIONS = {
 }
 
 
+def uses_gap(chain, gap_edges=None):
+    """True if any consecutive pair in the chain is a gap edge.
+
+    gap_edges defaults to the raw table, but main() passes the CLOSED set --
+    testing against the raw table would class a chain built from a closure
+    variant (list_folder -> launch_via_cmd) as a non-gap chain and defeat the
+    quota that exists to keep those chains in the data.
+    """
+    g = GAP_TRANSITIONS if gap_edges is None else gap_edges
+    return any((a, b) in g for a, b in zip(chain, chain[1:]))
+
+
 def close_under_substitution(pairs):
     out = set()
     for a, b in pairs:
@@ -317,6 +329,17 @@ def main():
     ap.add_argument("--max-len", type=int, default=5,
                     help="longest chain (default 5, matching the authored goals)")
     ap.add_argument("--max-families", type=int, default=160)
+    ap.add_argument("--gap-per-family", type=int, default=4,
+                    help="phrasings per chain for chains using a gap edge "
+                         "(default 4; --per-family applies to the rest)")
+    ap.add_argument("--no-close-gap", dest="close_gap", action="store_false",
+                    help="do not close GAP_TRANSITIONS over the "
+                         "interchangeable classes (pre-2026-12-08 behaviour)")
+    ap.add_argument("--gap-share", type=float, default=0.5,
+                    help="fraction of each length quota reserved for chains that "
+                         "use a GAP_TRANSITIONS edge (default 0.5). 0.0 reproduces "
+                         "the pre-2026-12-08 behaviour, where the gap edges were "
+                         "in the graph but sampled away to a few percent of rows.")
     ap.add_argument("--holdout-transitions", default="",
                     help="comma-separated intent pairs like 'launch_app>type_something' "
                          "to EXCLUDE from the main set and emit as a probe file")
@@ -332,16 +355,38 @@ def main():
     edges = close_under_substitution(authored)
     print("after within-class closure  : %d transitions" % len(edges))
 
-    # Gap transitions are added AFTER closure and are not themselves closed over
-    # the interchangeable classes. Closure is justified for authored pairs --
-    # if someone wrote "open X via cmd then type", "open X via menu then type"
-    # is the same instruction. For these it would invent shapes no measurement
-    # asked for, and the point is to fix observed failures, not to grow the
-    # graph.
-    new_edges = GAP_TRANSITIONS - edges
-    edges = edges | GAP_TRANSITIONS
+    # Gap transitions ARE closed over the interchangeable classes, reversing an
+    # earlier decision in this file. The earlier reasoning was that closure
+    # "would invent shapes no measurement asked for". Two things make that wrong
+    # for this table specifically:
+    #
+    #  1. The table is already half-closed by hand. (launch_app, visit_site) is
+    #     written out three times, once per opener, and (.., launch_app) four
+    #     times once per listing verb. So the source side was closed manually and
+    #     the target side was not -- an inconsistency, not a principle.
+    #
+    #  2. The element that varies under closure here is the METHOD axis
+    #     (launch_method: app/cmd/menu; all_vs_files_only: list/files-only), not
+    #     the intent. "list the files in D then open notepad" and "list the files
+    #     in D then open notepad via cmd" are the same instruction, and
+    #     launch_method is an axis the bench's own minimal pairs already test.
+    #     Closure here generates those pairs instead of inventing new intents.
+    #
+    # It matters because without it there are 12 gap edges, hence exactly 12
+    # length-2 gap chains -- one per edge -- and deep chains come from
+    # authored_sequences and contain none. With --gap-share 0.5 the composer
+    # asked for 36 length-2 gap chains and could only supply 12. 12 edges is too
+    # few to put a transition in train AND measure it in bench.
+    #
+    # --no-close-gap restores the old behaviour.
+    gap_edges = (close_under_substitution(GAP_TRANSITIONS) | GAP_TRANSITIONS
+                 if args.close_gap else set(GAP_TRANSITIONS))
+    print("gap table                   : %d authored -> %d after closure"
+          % (len(GAP_TRANSITIONS), len(gap_edges)))
+    new_edges = gap_edges - edges
+    edges = edges | gap_edges
     print("gap transitions added       : %d new (%d already present)"
-          % (len(new_edges), len(GAP_TRANSITIONS) - len(new_edges)))
+          % (len(new_edges), len(gap_edges) - len(new_edges)))
     for a, b in sorted(new_edges):
         print("     + %s -> %s" % (a, b))
 
@@ -376,19 +421,46 @@ def main():
     by_len = defaultdict(list)
     for c in chains:
         by_len[len(c)].append(c)
-    chains, shortfall = [], {}
+    # Within each length bucket, reserve a share of the quota for chains that use
+    # at least one gap edge.
+    #
+    # Without this the gap transitions were added to the graph and then almost
+    # entirely sampled away: they are 13 edges out of several hundred, so chains
+    # containing one are a few percent of the enumeration and `by_len[L][:quota]`
+    # over a shuffled list keeps them at that few percent. The 2026-12-08 build
+    # is the proof -- after adding the gap table, `application -> browser` had 11
+    # train rows against 4 in bench, and before the split fix it had 3 against 8.
+    # Adding an edge to the graph is not the same as putting it in the data.
+    #
+    # Deliberately over-represented rather than merely present: the authored
+    # transitions already score 0.98+, and the gap ones are the measured failure.
+    # This DOES skew the transition distribution away from the authored mix, which
+    # is a real cost -- it is why the SAME-class slice is reported next to the GAP
+    # slice in the eval, so a gain here that was paid for there is visible.
+    chains, shortfall, gap_short = [], {}, {}
     for L in sorted(want):
         if L > args.max_len:
             continue
         quota = int(round(args.max_families * want[L] / tot))
-        got = by_len[L][:quota]
+        pool_gap = [c for c in by_len[L] if uses_gap(c, gap_edges)]
+        pool_rest = [c for c in by_len[L] if not uses_gap(c, gap_edges)]
+        want_gap = int(round(quota * args.gap_share))
+        got_gap = pool_gap[:want_gap]
+        if len(got_gap) < want_gap:
+            gap_short[L] = (len(got_gap), want_gap)
+        got = got_gap + pool_rest[:quota - len(got_gap)]
         chains.extend(got)
         if len(got) < quota:
             shortfall[L] = (len(got), quota)
+    if gap_short:
+        print("   gap-chain shortfall by length (have, wanted): %s" % gap_short)
     print("authored length mix        : %s (target for the composed set)"
           % dict(sorted(want.items())))
     if shortfall:
         print("   shortfall (graph has no more chains of that length): %s" % shortfall)
+    print("   chains containing a gap edge: %d of %d kept (%.0f%%)"
+          % (sum(1 for c in chains if uses_gap(c, gap_edges)), len(chains),
+             100.0 * sum(1 for c in chains if uses_gap(c, gap_edges)) / max(1, len(chains))))
 
     print("chains kept                 : %d   (by length: %s)"
           % (len(chains), dict(sorted(Counter(len(c) for c in chains).items()))))
@@ -398,7 +470,20 @@ def main():
     for ch in chains:
         fam = "ms:" + ">".join(ch)
         gold = [ANCHORS[i][0] for i in ch]
-        for _ in range(args.per_family):
+        # More phrasings for gap chains. The number of gap FAMILIES is capped by
+        # the graph (28 edges, so 28 length-2 chains and no deep ones), and the
+        # split is by family, so a pair carried by 3 families gets roughly 2
+        # train / 1 bench no matter how the draw goes. Phrasings are the only
+        # lever left that does not touch the leakage guarantee: they stay inside
+        # one family, so they cannot cross splits, and the paraphrase bank has
+        # 4-8 wordings for every intent in the gap table (visit_site has 7).
+        #
+        # This buys surface variety for a transition, not more transitions. It
+        # will NOT fix a pair the graph can only express three ways --
+        # application -> browser is the case to watch, since visit_site is a
+        # singleton intent and that pair was the live failure.
+        n_goals = args.gap_per_family if uses_gap(ch, gap_edges) else args.per_family
+        for _ in range(n_goals):
             goal = compose_goal(ch, rng, phrase_idx)
             if goal in seen:
                 continue

@@ -284,21 +284,54 @@ def balanced_variants(entries, cap):
     return out
 
 
-def split_families(families, seed, eval_frac, bench_frac):
-    """Split whole goal families, stratified by (first category, chain depth).
+def split_families(families, seed, eval_frac, bench_frac, fam_pairs=None):
+    """Split whole goal families, stratified by (first category, depth, transition).
 
     Depth is in the key because without it the split under-samples multi-step goals
     by chance: the first build put 18.4% non-empty-DONE rows in train but only 11.3%
     in bench, so the headline score was measured on an easier distribution than the
     one trained on (RESULTS.md, Finding 2). Stratifying on depth makes the
     state-conditioned share of each split match by construction instead of by luck.
+
+    The transition tag is in the key for the same reason one level down, and it
+    was added after the stratification on category alone was shown not to be
+    enough. Only a handful of families carry any given cross-class transition, so
+    a 70/15/15 draw over an `application`-first stratum can put every
+    `application -> browser` family in bench. That is exactly what happened on the
+    2026-12-08 build: adding gap chains to teach `open_url`-after-an-opener left
+    3 such rows in train and 8 in bench, the opposite of the intent, and the
+    failure was invisible in every split-level statistic the build already
+    printed (family_overlap 0, identical_text_overlap 0, depth shares matched).
+
+    The tag is the family's GLOBALLY RAREST transition, not all of them: keying on
+    the whole set would shatter the strata into singletons, and a stratum of 1
+    family gets no bench row at all (the n >= 4 / n >= 3 floors below), which
+    reintroduces the same blind spot by a different route. Taking the rarest means
+    the pairs most at risk of clumping are the ones that get their own stratum.
+
+    fam_pairs is optional so existing callers and tests keep working; without it
+    the behaviour is the old category+depth stratification.
     """
-    by_cat = defaultdict(list)
-    for fid, cat in families.items():
-        by_cat[cat].append(fid)
     rng = random.Random(seed)
+
+    tag = {}
+    if fam_pairs:
+        # How many families carry each pair, to decide which is rarest.
+        pair_families = Counter()
+        for fid in families:
+            for p in fam_pairs.get(fid, ()):
+                pair_families[p] += 1
+        for fid in families:
+            ps = fam_pairs.get(fid) or ()
+            # sorted() first so ties break deterministically, not by set order
+            tag[fid] = min(sorted(ps), key=lambda p: pair_families[p]) if ps else None
+
+    by_stratum = defaultdict(list)
+    for fid, cat in families.items():
+        by_stratum[(cat, tag.get(fid))].append(fid)
+
     train, ev, bench = set(), set(), set()
-    for cat, fids in sorted(by_cat.items()):
+    for key, fids in sorted(by_stratum.items(), key=lambda kv: repr(kv[0])):
         fids = sorted(fids)
         rng.shuffle(fids)
         n = len(fids)
@@ -466,6 +499,13 @@ def main():
 
     merged = Counter()
     all_rows, families, fam_depth = [], {}, {}
+    # Which cross-class transitions each family contains. Needed by
+    # split_families: stratifying on first category alone let every family
+    # carrying a rare transition land in the same split. Measured on the
+    # 2026-12-08 build, application->browser ended up with 13 train rows before
+    # the gap chains were added and 3 after, while bench had 8 -- the transition
+    # the retrain existed to teach got less training signal, not more.
+    fam_pairs = defaultdict(set)
     for ce, base in concrete:
         fid = find(base)
         if fid != base:
@@ -481,6 +521,13 @@ def main():
         if fid not in families or depth > prev:
             families[fid] = (TOOL_CATEGORY[ce["gold"][0]],
                              "multi" if depth > 1 else "single")
+        # Union, not overwrite: a merged family carries every transition of
+        # every entry folded into it, and all of them have to be represented.
+        gold = ce["gold"]
+        for a, b in zip(gold, gold[1:]):
+            ca, cb = TOOL_CATEGORY[a], TOOL_CATEGORY[b]
+            if ca != cb:
+                fam_pairs[fid].add((ca, cb))
         new = rows_for_entry(ce, fid, 1, not args.no_recovery,
                              not args.no_termination)
         for r in new:
@@ -494,7 +541,7 @@ def main():
         print("")
 
     train_f, eval_f, bench_f = split_families(
-        families, args.seed, args.eval_frac, args.bench_frac)
+        families, args.seed, args.eval_frac, args.bench_frac, fam_pairs)
 
     # A placeholder that no substitution table knows stays in the text verbatim,
     # and "open <APP>" is a sentence no user will ever type. 148 such rows shipped

@@ -1,0 +1,63 @@
+{
+ "source": "fine_tune_output/preds_bench_v3.csv",
+ "n_bench": 417,
+ "bench_note": "417-row pre-gap bench; v3 is scored on the 408-row gap-filled bench, so this is indicative not controlled",
+ "transition_counts": {
+  "none": 265,
+  "gap": 108,
+  "same": 44
+ },
+ "gap": {
+  "n": 108,
+  "acc": 0.963,
+  "majority": 0.4074
+ },
+ "same": {
+  "n": 44,
+  "acc": 0.9318,
+  "majority": 0.3864
+ },
+ "none": {
+  "n": 265,
+  "acc": 0.9887,
+  "majority": 0.2264
+ },
+ "gap_pairs": {
+  "application->browser": [
+   0,
+   4
+  ],
+  "application->interaction": [
+   34,
+   34
+  ],
+  "browser->application": [
+   4,
+   4
+  ],
+  "browser->interaction": [
+   10,
+   10
+  ],
+  "file_explorer->browser": [
+   17,
+   17
+  ],
+  "interaction->application": [
+   12,
+   12
+  ],
+  "research->application": [
+   7,
+   7
+  ],
+  "research->browser": [
+   16,
+   16
+  ],
+  "research->file_explorer": [
+   4,
+   4
+  ]
+ }
+}
