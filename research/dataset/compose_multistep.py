@@ -204,7 +204,78 @@ GAP_TRANSITIONS = {
     ("launch_app", "list_folder"),
     ("web_search", "list_folder"),
     ("screenshot", "list_folder"),
+
+    # Mid-goal starvation, found 2026-12-08 in the v3 checkpoint. v3 fixed
+    # visit_site as a FINAL step (open_url continuation 0.000 -> 0.900) and left
+    # it at 2 train rows / 0 bench rows as a MIDDLE step. A 4-arm probe scored
+    # mid-goal open_url 1/5 while well-covered tools scored 5/5 in the same goal
+    # shape, and the 4 failures sat at 0.846-0.959 confidence -- above the 0.35
+    # gate, so answered wrong rather than escalated.
+    #
+    # The cause was the graph, not the sampling: visit_site had exactly ONE
+    # out-edge (screenshot), so the only mid-goal shape it could occupy was
+    # "... -> visit_site -> screenshot", 4 placements in a 449-chain
+    # enumeration. research_new had one out-edge and ZERO mid-goal placements,
+    # which is the whole of the research_topic continuation gap.
+    #
+    # An intent with one out-edge is a near-sink, and a near-sink can only be
+    # learned at the position its single edge puts it in. These edges are what a
+    # person actually does next after landing on a page or finishing a lookup.
+    ("visit_site", "type_something"),
+    ("visit_site", "key_combo"),
+    ("visit_site", "single_key"),
+    ("visit_site", "launch_app"),
+    ("visit_site", "list_folder"),
+    ("research_new", "launch_app"),
+    ("research_new", "visit_site"),
+    ("research_new", "screenshot"),
+    ("research_new", "type_something"),
+    ("research_read", "launch_app"),
+    ("research_read", "visit_site"),
+
+    # IN-edges. The first pass here added out-edges only, which fixed visit_site
+    # (mid-goal train rows 2 -> 40) and did nothing at all for research_new:
+    # its in-degree was ZERO, so no out-edge can make it anything but the first
+    # step. Its opener count went 24 -> 110 and its mid-goal count stayed 0.
+    #
+    # The obvious predecessor, web_search -> research_new, is NOT added: MUTEX
+    # forbids those two co-occurring on purpose, because search_vs_research is
+    # the weakest measured axis (0.500) on an unsettled labelling convention,
+    # and a composite sentence would blur it further. Going through an app
+    # launch instead gets research_new a middle position without touching that.
+    # "open word, then research quantum computing, and write a summary" is the
+    # mirror of a goal already in the bench.
+    ("launch_app", "research_new"),
+
+    # show_folder had in-degree 1 and 4 mid-goal placements in the enumeration.
+    # That is too few to split: the mid-share quota pulled all 4 into bench and
+    # left train with none, i.e. the bench tested a shape training never showed
+    # -- the blind spot in reverse. These widen the pool so the family split can
+    # put some on each side.
+    ("web_search", "show_folder"),
+    ("screenshot", "show_folder"),
 }
+
+# Intents measured as starved mid-goal, with their train/bench MIDDLE counts in
+# the v3 build. --mid-share reserves part of each length bucket for chains that
+# place one of these in a middle position, for the same reason --gap-share
+# exists: adding an edge to the graph is not the same as putting it in the data.
+MID_STARVED = {
+    "visit_site":    (2, 0),     # open_url
+    "research_new":  (0, 0),     # research_topic
+    "research_read": (19, 4),    # read_research -- listed to keep it from decaying
+    "show_folder":   (0, 0),
+    "make_folder":   (0, 0),
+}
+
+
+def uses_mid_starved(chain):
+    """True if the chain places a starved intent anywhere but first or last.
+
+    Length-2 chains can never satisfy this, by definition -- every step is
+    either first or last. The quota is therefore only applied to L >= 3.
+    """
+    return any(x in MID_STARVED for x in chain[1:-1])
 
 
 def uses_gap(chain, gap_edges=None):
@@ -335,6 +406,10 @@ def main():
     ap.add_argument("--no-close-gap", dest="close_gap", action="store_false",
                     help="do not close GAP_TRANSITIONS over the "
                          "interchangeable classes (pre-2026-12-08 behaviour)")
+    ap.add_argument("--mid-share", type=float, default=0.35,
+                    help="share of each length-3+ bucket reserved for chains "
+                         "that place a MID_STARVED intent in a middle position "
+                         "(default 0.35; 0 disables)")
     ap.add_argument("--gap-share", type=float, default=0.5,
                     help="fraction of each length quota reserved for chains that "
                          "use a GAP_TRANSITIONS edge (default 0.5). 0.0 reproduces "
@@ -437,7 +512,7 @@ def main():
     # This DOES skew the transition distribution away from the authored mix, which
     # is a real cost -- it is why the SAME-class slice is reported next to the GAP
     # slice in the eval, so a gain here that was paid for there is visible.
-    chains, shortfall, gap_short = [], {}, {}
+    chains, shortfall, gap_short, mid_short = [], {}, {}, {}
     for L in sorted(want):
         if L > args.max_len:
             continue
@@ -445,15 +520,38 @@ def main():
         pool_gap = [c for c in by_len[L] if uses_gap(c, gap_edges)]
         pool_rest = [c for c in by_len[L] if not uses_gap(c, gap_edges)]
         want_gap = int(round(quota * args.gap_share))
+
+        # Reserve the mid-starved share FIRST, out of the gap pool where
+        # possible, so the two quotas compose instead of competing. A chain like
+        # web_search -> visit_site -> screenshot is both a gap chain and a
+        # mid-starved chain; spending one budget on it should not cost the other.
+        # L < 3 is skipped because a 2-chain has no middle position to fill.
+        want_mid = int(round(quota * args.mid_share)) if L >= 3 else 0
+        if want_mid:
+            mid_gap = [c for c in pool_gap if uses_mid_starved(c)]
+            mid_rest = [c for c in pool_rest if uses_mid_starved(c)]
+            got_mid = (mid_gap + mid_rest)[:want_mid]
+            if len(got_mid) < want_mid:
+                mid_short[L] = (len(got_mid), want_mid)
+            taken = set(got_mid)
+            pool_gap = [c for c in pool_gap if c not in taken]
+            pool_rest = [c for c in pool_rest if c not in taken]
+            want_gap = max(0, want_gap - sum(1 for c in got_mid
+                                             if uses_gap(c, gap_edges)))
+        else:
+            got_mid = []
+
         got_gap = pool_gap[:want_gap]
         if len(got_gap) < want_gap:
             gap_short[L] = (len(got_gap), want_gap)
-        got = got_gap + pool_rest[:quota - len(got_gap)]
+        got = got_mid + got_gap + pool_rest[:quota - len(got_mid) - len(got_gap)]
         chains.extend(got)
         if len(got) < quota:
             shortfall[L] = (len(got), quota)
     if gap_short:
         print("   gap-chain shortfall by length (have, wanted): %s" % gap_short)
+    if mid_short:
+        print("   mid-starved shortfall by length (have, wanted): %s" % mid_short)
     print("authored length mix        : %s (target for the composed set)"
           % dict(sorted(want.items())))
     if shortfall:

@@ -7,42 +7,42 @@
  },
  "rows": {
   "cat6oos_train": {
-   "total": 2361,
-   "in_scope": 1959,
+   "total": 2445,
+   "in_scope": 2043,
    "out_of_scope": 402,
    "label_order": [
+    "application",
     "interaction",
     "browser",
-    "out_of_scope",
-    "application",
+    "research",
     "file_explorer",
-    "research"
+    "out_of_scope"
    ]
   },
   "cat6oos_eval": {
-   "total": 490,
-   "in_scope": 408,
+   "total": 524,
+   "in_scope": 442,
    "out_of_scope": 82,
    "label_order": [
+    "browser",
     "file_explorer",
     "out_of_scope",
-    "browser",
     "interaction",
-    "application",
-    "research"
+    "research",
+    "application"
    ]
   },
   "cat6oos_bench": {
-   "total": 492,
-   "in_scope": 408,
+   "total": 588,
+   "in_scope": 504,
    "out_of_scope": 84,
    "label_order": [
+    "file_explorer",
+    "research",
     "out_of_scope",
     "interaction",
-    "application",
     "browser",
-    "file_explorer",
-    "research"
+    "application"
    ]
   }
  },
