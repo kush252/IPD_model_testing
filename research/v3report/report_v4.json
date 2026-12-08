@@ -1,0 +1,197 @@
+{
+ "n_bench": 408,
+ "overall_acc": 0.9951,
+ "overall_macro_f1": 0.9957,
+ "empty_done": {
+  "n": 252,
+  "acc": 0.996,
+  "majority": 0.246,
+  "prev": 0.989
+ },
+ "step": {
+  "n": 125,
+  "acc": 0.992,
+  "macro_f1": 0.9865,
+  "majority": 0.472,
+  "prev": 0.939
+ },
+ "by_depth": {
+  "0": {
+   "n": 252,
+   "acc": 0.996,
+   "majority": 0.246
+  },
+  "1": {
+   "n": 111,
+   "acc": 0.991,
+   "majority": 0.3604
+  },
+  "2": {
+   "n": 26,
+   "acc": 1.0,
+   "majority": 0.5385
+  },
+  "3": {
+   "n": 17,
+   "acc": 1.0,
+   "majority": 1.0
+  },
+  "4": {
+   "n": 2,
+   "acc": 1.0,
+   "majority": 1.0
+  }
+ },
+ "per_axis": {
+  "key_vs_capture": 1.0,
+  "move_copy_rename": 1.0,
+  "read_vs_write": 1.0,
+  "search_vs_research": 1.0,
+  "url_vs_app": 1.0
+ },
+ "per_axis_pooled": 1.0,
+ "axes_fully_correct": 5,
+ "axes_total": 5,
+ "pred_distribution": {
+  "application": 86,
+  "interaction": 91,
+  "browser": 97,
+  "research": 55,
+  "file_explorer": 79
+ },
+ "gold_distribution": {
+  "application": 85,
+  "interaction": 90,
+  "browser": 99,
+  "research": 55,
+  "file_explorer": 79
+ },
+ "threshold_candidate": 0.0,
+ "conf_separation": 0.7952,
+ "gap": {
+  "n": 127,
+  "acc": 1.0,
+  "majority": 0.3701
+ },
+ "same": {
+  "n": 29,
+  "acc": 0.9655,
+  "majority": 0.4138
+ },
+ "gap_pairs": {
+  "application->browser": [
+   8,
+   8
+  ],
+  "application->file_explorer": [
+   8,
+   8
+  ],
+  "application->interaction": [
+   37,
+   37
+  ],
+  "browser->application": [
+   6,
+   6
+  ],
+  "browser->interaction": [
+   10,
+   10
+  ],
+  "file_explorer->application": [
+   12,
+   12
+  ],
+  "file_explorer->browser": [
+   10,
+   10
+  ],
+  "interaction->application": [
+   14,
+   14
+  ],
+  "research->application": [
+   1,
+   1
+  ],
+  "research->browser": [
+   20,
+   20
+  ],
+  "research->file_explorer": [
+   1,
+   1
+  ]
+ },
+ "transition_counts": {
+  "none": 252,
+  "gap": 127,
+  "same": 29
+ },
+ "unmapped_tools": [],
+ "opener_vs_continuation": {
+  "application": {
+   "opener": {
+    "n": 52,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 33,
+    "acc": 1.0
+   }
+  },
+  "browser": {
+   "opener": {
+    "n": 59,
+    "acc": 0.9831
+   },
+   "continuation": {
+    "n": 40,
+    "acc": 0.975
+   }
+  },
+  "file_explorer": {
+   "opener": {
+    "n": 62,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 17,
+    "acc": 1.0
+   }
+  },
+  "interaction": {
+   "opener": {
+    "n": 31,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 59,
+    "acc": 1.0
+   }
+  },
+  "research": {
+   "opener": {
+    "n": 48,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 7,
+    "acc": 1.0
+   }
+  }
+ },
+ "open_url": {
+  "opener": {
+   "n": 15,
+   "acc": 1.0
+  },
+  "continuation": {
+   "n": 10,
+   "acc": 0.9,
+   "errors": 1
+  },
+  "v2_continuation_errors": 7
+ }
+}

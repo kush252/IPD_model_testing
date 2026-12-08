@@ -1,0 +1,164 @@
+{
+ "model": "lfm2.5-2.6b",
+ "rows": [
+  {
+   "label": "repeat #1",
+   "wall": 24.72,
+   "prompt_s": 11.27,
+   "decode_s": 13.35,
+   "other_s": 0.1,
+   "in_tok": 2847,
+   "out_tok": 113,
+   "prompt_tok_s": 252.5,
+   "decode_tok_s": 8.5,
+   "n_tools": 34,
+   "calls": [
+    "open_app"
+   ]
+  },
+  {
+   "label": "repeat #2",
+   "wall": 13.67,
+   "prompt_s": 0.19,
+   "decode_s": 13.23,
+   "other_s": 0.25,
+   "in_tok": 2847,
+   "out_tok": 113,
+   "prompt_tok_s": 14945.6,
+   "decode_tok_s": 8.5,
+   "n_tools": 34,
+   "calls": [
+    "open_app"
+   ]
+  },
+  {
+   "label": "repeat #3",
+   "wall": 12.96,
+   "prompt_s": 0.2,
+   "decode_s": 12.65,
+   "other_s": 0.1,
+   "in_tok": 2847,
+   "out_tok": 113,
+   "prompt_tok_s": 13940.3,
+   "decode_tok_s": 8.9,
+   "n_tools": 34,
+   "calls": [
+    "open_app"
+   ]
+  },
+  {
+   "label": "same_tools: open notepad",
+   "wall": 13.7,
+   "prompt_s": 0.22,
+   "decode_s": 13.42,
+   "other_s": 0.06,
+   "in_tok": 2847,
+   "out_tok": 113,
+   "prompt_tok_s": 12999.4,
+   "decode_tok_s": 8.4,
+   "n_tools": 34,
+   "calls": [
+    "open_app"
+   ]
+  },
+  {
+   "label": "same_tools: open notepad and type ",
+   "wall": 21.47,
+   "prompt_s": 11.63,
+   "decode_s": 9.69,
+   "other_s": 0.15,
+   "in_tok": 2851,
+   "out_tok": 85,
+   "prompt_tok_s": 245.1,
+   "decode_tok_s": 8.8,
+   "n_tools": 34,
+   "calls": [
+    "open_app"
+   ]
+  },
+  {
+   "label": "same_tools: list the files in D:\\K",
+   "wall": 21.7,
+   "prompt_s": 12.03,
+   "decode_s": 9.44,
+   "other_s": 0.24,
+   "in_tok": 2851,
+   "out_tok": 83,
+   "prompt_tok_s": 237.0,
+   "decode_tok_s": 8.8,
+   "n_tools": 34,
+   "calls": [
+    "list_directory"
+   ]
+  },
+  {
+   "label": "same_tools: take a screenshot",
+   "wall": 22.49,
+   "prompt_s": 11.56,
+   "decode_s": 10.88,
+   "other_s": 0.05,
+   "in_tok": 2847,
+   "out_tok": 89,
+   "prompt_tok_s": 246.3,
+   "decode_tok_s": 8.2,
+   "n_tools": 34,
+   "calls": [
+    "take_screenshot"
+   ]
+  },
+  {
+   "label": "vary_tools: browser (7)",
+   "wall": 85.27,
+   "prompt_s": 21.83,
+   "decode_s": 63.37,
+   "other_s": 0.07,
+   "in_tok": 924,
+   "out_tok": 512,
+   "prompt_tok_s": 42.3,
+   "decode_tok_s": 8.1,
+   "n_tools": 7,
+   "calls": []
+  },
+  {
+   "label": "vary_tools: application (3)",
+   "wall": 54.31,
+   "prompt_s": 5.53,
+   "decode_s": 48.72,
+   "other_s": 0.06,
+   "in_tok": 653,
+   "out_tok": 390,
+   "prompt_tok_s": 118.1,
+   "decode_tok_s": 8.0,
+   "n_tools": 3,
+   "calls": [
+    "open_application_gui"
+   ]
+  },
+  {
+   "label": "vary_tools: interaction (9)",
+   "wall": 73.54,
+   "prompt_s": 11.69,
+   "decode_s": 61.8,
+   "other_s": 0.05,
+   "in_tok": 943,
+   "out_tok": 512,
+   "prompt_tok_s": 80.7,
+   "decode_tok_s": 8.3,
+   "n_tools": 9,
+   "calls": []
+  },
+  {
+   "label": "vary_tools: research (3)",
+   "wall": 73.76,
+   "prompt_s": 10.36,
+   "decode_s": 63.36,
+   "other_s": 0.04,
+   "in_tok": 863,
+   "out_tok": 512,
+   "prompt_tok_s": 83.3,
+   "decode_tok_s": 8.1,
+   "n_tools": 3,
+   "calls": []
+  }
+ ]
+}

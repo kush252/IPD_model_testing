@@ -1,0 +1,15 @@
+{
+ "source": "research/v3report/preds_bench_v4.csv",
+ "n": 408,
+ "errors": 2,
+ "unguarded_error_rate": 0.004902,
+ "error_confidences": [
+  0.0867,
+  0.2123
+ ],
+ "gate_rejecting_all_errors": 0.2123,
+ "coverage_at_gate": 0.9951,
+ "correct_rows_rejected": 0,
+ "loo_caught": 1,
+ "caveat": "fitted on 2 errors; a default, not a calibrated value"
+}

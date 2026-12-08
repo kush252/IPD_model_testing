@@ -1,0 +1,436 @@
+{
+ "model": "lfm2.5-2.6b",
+ "num_predict": 512,
+ "repeats": 1,
+ "summary": {
+  "baseline": {
+   "median_latency": 17.824,
+   "mean_latency": 17.944,
+   "mean_out_tokens": 116.3,
+   "mean_in_tokens": 2865.5,
+   "mean_thinking_chars": 407.8,
+   "calls_produced": "6/6",
+   "lost_calls_on_cases": [],
+   "done_reasons": {
+    "stop": 6
+   }
+  },
+  "think_false": {
+   "median_latency": 19.088,
+   "mean_latency": 20.026,
+   "mean_out_tokens": 116.3,
+   "mean_in_tokens": 2865.5,
+   "mean_thinking_chars": 407.8,
+   "calls_produced": "6/6",
+   "lost_calls_on_cases": [],
+   "done_reasons": {
+    "stop": 6
+   }
+  },
+  "stop_think": {
+   "median_latency": 18.783,
+   "mean_latency": 19.927,
+   "mean_out_tokens": 102.7,
+   "mean_in_tokens": 2865.5,
+   "mean_thinking_chars": 407.8,
+   "calls_produced": "0/6",
+   "lost_calls_on_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "done_reasons": {
+    "stop": 6
+   }
+  },
+  "prefill_raw": {
+   "median_latency": 18.816,
+   "mean_latency": 21.926,
+   "mean_out_tokens": 122.7,
+   "mean_in_tokens": 2870.5,
+   "mean_thinking_chars": 0,
+   "calls_produced": "6/6",
+   "lost_calls_on_cases": [],
+   "done_reasons": {
+    "stop": 6
+   }
+  }
+ },
+ "rows": [
+  {
+   "latency": 9.718209266662598,
+   "eval_count": 113,
+   "prompt_eval_count": 2847,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 421,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "has_history": false
+  },
+  {
+   "latency": 16.43216633796692,
+   "eval_count": 85,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 259,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 1,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": false
+  },
+  {
+   "latency": 16.519530773162842,
+   "eval_count": 83,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [
+    "list_directory"
+   ],
+   "thinking_chars": 281,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 2,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "has_history": false
+  },
+  {
+   "latency": 24.549964427947998,
+   "eval_count": 175,
+   "prompt_eval_count": 2872,
+   "done_reason": "stop",
+   "calls": [
+    "type_text"
+   ],
+   "thinking_chars": 650,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": true
+  },
+  {
+   "latency": 19.12946081161499,
+   "eval_count": 110,
+   "prompt_eval_count": 2877,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 405,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 4,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "has_history": true
+  },
+  {
+   "latency": 21.312790870666504,
+   "eval_count": 132,
+   "prompt_eval_count": 2895,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 431,
+   "content_chars": 0,
+   "variant": "baseline",
+   "case": 5,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "has_history": true
+  },
+  {
+   "latency": 18.680091857910156,
+   "eval_count": 113,
+   "prompt_eval_count": 2847,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 421,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "has_history": false
+  },
+  {
+   "latency": 17.00564169883728,
+   "eval_count": 85,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 259,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 1,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": false
+  },
+  {
+   "latency": 16.83424401283264,
+   "eval_count": 83,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [
+    "list_directory"
+   ],
+   "thinking_chars": 281,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 2,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "has_history": false
+  },
+  {
+   "latency": 25.33818006515503,
+   "eval_count": 175,
+   "prompt_eval_count": 2872,
+   "done_reason": "stop",
+   "calls": [
+    "type_text"
+   ],
+   "thinking_chars": 650,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": true
+  },
+  {
+   "latency": 19.496402740478516,
+   "eval_count": 110,
+   "prompt_eval_count": 2877,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 405,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 4,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "has_history": true
+  },
+  {
+   "latency": 22.80256700515747,
+   "eval_count": 132,
+   "prompt_eval_count": 2895,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 431,
+   "content_chars": 0,
+   "variant": "think_false",
+   "case": 5,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "has_history": true
+  },
+  {
+   "latency": 18.243685960769653,
+   "eval_count": 99,
+   "prompt_eval_count": 2847,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 421,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "has_history": false
+  },
+  {
+   "latency": 16.898661613464355,
+   "eval_count": 71,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 259,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 1,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": false
+  },
+  {
+   "latency": 17.156253576278687,
+   "eval_count": 68,
+   "prompt_eval_count": 2851,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 281,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 2,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "has_history": false
+  },
+  {
+   "latency": 25.84668803215027,
+   "eval_count": 163,
+   "prompt_eval_count": 2872,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 650,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": true
+  },
+  {
+   "latency": 19.32296061515808,
+   "eval_count": 97,
+   "prompt_eval_count": 2877,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 405,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 4,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "has_history": true
+  },
+  {
+   "latency": 22.090843677520752,
+   "eval_count": 118,
+   "prompt_eval_count": 2895,
+   "done_reason": "stop",
+   "calls": [],
+   "thinking_chars": 431,
+   "content_chars": 0,
+   "variant": "stop_think",
+   "case": 5,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "has_history": true
+  },
+  {
+   "latency": 17.501640796661377,
+   "eval_count": 79,
+   "prompt_eval_count": 2852,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 276,
+   "variant": "prefill_raw",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "has_history": false
+  },
+  {
+   "latency": 27.987887382507324,
+   "eval_count": 192,
+   "prompt_eval_count": 2856,
+   "done_reason": "stop",
+   "calls": [
+    "open_application_gui"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 691,
+   "variant": "prefill_raw",
+   "case": 1,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": false
+  },
+  {
+   "latency": 16.393336057662964,
+   "eval_count": 66,
+   "prompt_eval_count": 2856,
+   "done_reason": "stop",
+   "calls": [
+    "list_directory"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 202,
+   "variant": "prefill_raw",
+   "case": 2,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "has_history": false
+  },
+  {
+   "latency": 18.328372478485107,
+   "eval_count": 82,
+   "prompt_eval_count": 2877,
+   "done_reason": "stop",
+   "calls": [
+    "type_text"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 286,
+   "variant": "prefill_raw",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "has_history": true
+  },
+  {
+   "latency": 19.303046941757202,
+   "eval_count": 91,
+   "prompt_eval_count": 2882,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 359,
+   "variant": "prefill_raw",
+   "case": 4,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "has_history": true
+  },
+  {
+   "latency": 32.04078984260559,
+   "eval_count": 226,
+   "prompt_eval_count": 2900,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "thinking_chars": 0,
+   "content_chars": 881,
+   "variant": "prefill_raw",
+   "case": 5,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "has_history": true
+  }
+ ]
+}

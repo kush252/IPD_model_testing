@@ -10,14 +10,37 @@ import os
 # --- Confidence threshold ---
 # Below this value, Laya's decision is considered unreliable and the SLM fallback is used.
 #
-# NOT re-fitted for the fine-tuned checkpoint, deliberately. On the 417-row bench the
-# threshold sweep returned 0.00, which is degenerate rather than a result: accuracy is
-# 0.976, so EVERY threshold clears a 10% error bar and the sweep just picks maximum
-# coverage. Confidence separation did improve (0.059 -> 0.123) but over 10 wrong rows,
-# which is too thin to fit anything on. 0.72 costs ~2% coverage at 0.985 accepted
-# accuracy, which is a defensible place to sit until there is a real abstention class.
-# See research/RESULTS.md, "Finding 1 is not resolved".
-CONFIDENCE_THRESHOLD = 0.72
+# 0.35, re-fitted for checkpoint v3. On the two previous checkpoints there was
+# nothing to fit:
+#
+#   untrained  separation 0.059 (mean conf 0.842 right / 0.783 wrong) -- no signal
+#   v2         0.976 accuracy but 6 of its 10 errors were at confidence 0.90-0.94.
+#              A gate cannot catch a confidently wrong row, and the sweep returned
+#              0.00 because at 0.976 every threshold clears a 10% error bar. 0.72
+#              was a guess with a reason, not a fit.
+#
+# v3 is the first checkpoint where the number is measurable. On the 408-row bench
+# (research/fit_gate.py, research/gate_fit.json):
+#
+#   mean confidence when right 0.945, when wrong 0.149 -> separation 0.795
+#   its 2 errors sit at 0.0867 and 0.2123
+#   the lowest CORRECT prediction sits at 0.5140
+#
+# so (0.2123, 0.5140) is an EMPTY band and every threshold inside it behaves
+# identically: 99.5% coverage, zero errors accepted, zero correct rows rejected.
+# 0.35 is near the middle of that band, so it has margin on both sides rather
+# than sitting on an observed value.
+#
+# This is faster as well as more accurate. 0.72 fell above the lowest correct
+# confidence, so it pushed ~2.2% of rows -- all of them right -- into the SLM
+# fallback, which is the slowest thing in the loop.
+#
+# HONEST LIMIT: fitted on 2 errors, so 2 points. Leave-one-out catches 1 of 2.
+# It is a defensible default, NOT a calibrated value, and the band's width is
+# doing the work rather than its centre. The external review set
+# (research/external/out/review_desktop.csv, 488 unreviewed rows) is what would
+# turn it into a fit. Abstention still has no out_of_scope CLASS to fall back to.
+CONFIDENCE_THRESHOLD = float(os.environ.get("CONFIDENCE_THRESHOLD", "0.35"))
 
 # --- Which weights ---------------------------------------------------------
 # The fine-tuned checkpoint is a different model from the stock Router in three
@@ -32,10 +55,30 @@ CONFIDENCE_THRESHOLD = 0.72
 #
 # So the spec is read from the checkpoint rather than restated here. Restating it
 # is how it drifts.
-ROUTER_CHECKPOINT = os.environ.get(
-    "ROUTER_CHECKPOINT",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "..", "..", "fine_tune_output"))
+# models/laya-router-cat-v3 is checkpoint v3. It replaces fine_tune_output/ (v2)
+# as the default because on the SAME 408-row bench, with the same training
+# recipe and only the data changed:
+#
+#                        v2      v3
+#   overall acc         0.907   0.995
+#   STEP acc            0.776   0.992
+#   GAP acc             0.795   1.000
+#   open_url as a
+#     continuation      0/10    9/10     <- v2 got every one of them wrong
+#   per-axis pooled     0.919   1.000  (5/5 axes vs 4/5)
+#
+# v2 remains on disk at fine_tune_output/ and is still the published
+# kushhhhhh16/laya-router-cat-v2, so the comparison stays reproducible:
+#   ROUTER_CHECKPOINT=fine_tune_output ./venv/Scripts/python.exe ...
+#
+# Falls back to v2 if v3 was never downloaded, so a fresh clone still runs.
+_CKPT_DEFAULTS = ["models/laya-router-cat-v3", "fine_tune_output"]
+_REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "..", "..", "..")
+ROUTER_CHECKPOINT = os.environ.get("ROUTER_CHECKPOINT") or next(
+    (os.path.join(_REPO, p) for p in _CKPT_DEFAULTS
+     if os.path.exists(os.path.join(_REPO, p, "questions.json"))),
+    os.path.join(_REPO, _CKPT_DEFAULTS[-1]))
 USE_FINETUNED = os.environ.get("USE_FINETUNED", "1") not in ("0", "", "false", "False")
 
 laya_router = None

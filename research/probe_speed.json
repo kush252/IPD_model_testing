@@ -1,0 +1,469 @@
+{
+ "model": "lfm2.5-2.6b",
+ "checkpoint": "D:\\Kush\\2nd Year\\projects\\IPD_models_testing\\src\\agent\\router\\..\\..\\..\\models/laya-router-cat-v3",
+ "num_predict": 512,
+ "summary": {
+  "core": {
+   "median_wall": 17.25,
+   "mean_wall": 20.83,
+   "mean_prompt_s": 13.23,
+   "mean_decode_s": 7.56,
+   "mean_out_tok": 100.4,
+   "mean_in_tok": 2047,
+   "correct": "6/7",
+   "escalations": 0,
+   "wrong_cases": [
+    5
+   ]
+  },
+  "flat": {
+   "median_wall": 17.87,
+   "mean_wall": 18.8,
+   "mean_prompt_s": 9.26,
+   "mean_decode_s": 9.5,
+   "mean_out_tok": 121.6,
+   "mean_in_tok": 2866,
+   "correct": "6/7",
+   "escalations": 0,
+   "wrong_cases": [
+    5
+   ]
+  },
+  "hierarchical": {
+   "median_wall": 30.87,
+   "mean_wall": 41.98,
+   "mean_prompt_s": 15.59,
+   "mean_decode_s": 26.32,
+   "mean_out_tok": 345.4,
+   "mean_in_tok": 969.7,
+   "correct": "5/7",
+   "escalations": 3,
+   "wrong_cases": [
+    1,
+    5
+   ]
+  }
+ },
+ "rows": [
+  {
+   "wall": 42.98199200630188,
+   "prompt_s": 35.235126,
+   "decode_s": 7.697754,
+   "in_tok": 2028,
+   "out_tok": 102,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "core",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "expect": "open_app",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 15.727550268173218,
+   "prompt_s": 9.390002,
+   "decode_s": 6.306081,
+   "in_tok": 2032,
+   "out_tok": 84,
+   "done_reason": "stop",
+   "calls": [
+    "list_directory"
+   ],
+   "mode": "core",
+   "case": 1,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "expect": "list_directory",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 15.26489782333374,
+   "prompt_s": 9.248357,
+   "decode_s": 5.986993,
+   "in_tok": 2028,
+   "out_tok": 80,
+   "done_reason": "stop",
+   "calls": [
+    "take_screenshot"
+   ],
+   "mode": "core",
+   "case": 2,
+   "rep": 0,
+   "goal": "take a screenshot",
+   "expect": "take_screenshot",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 17.250953912734985,
+   "prompt_s": 9.772972,
+   "decode_s": 7.446154,
+   "in_tok": 2053,
+   "out_tok": 100,
+   "done_reason": "stop",
+   "calls": [
+    "type_text"
+   ],
+   "mode": "core",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "expect": "type_text",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 16.4354088306427,
+   "prompt_s": 9.782749,
+   "decode_s": 6.620629,
+   "in_tok": 2065,
+   "out_tok": 86,
+   "done_reason": "stop",
+   "calls": [
+    "open_url"
+   ],
+   "mode": "core",
+   "case": 4,
+   "rep": 0,
+   "goal": "start notepad from the command line, and then take me to https://github.com",
+   "expect": "open_url",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 18.522327423095703,
+   "prompt_s": 9.618924,
+   "decode_s": 8.865986,
+   "in_tok": 2052,
+   "out_tok": 118,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "core",
+   "case": 5,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "expect": "open_url",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": false
+  },
+  {
+   "wall": 19.63474130630493,
+   "prompt_s": 9.588383,
+   "decode_s": 10.002218,
+   "in_tok": 2071,
+   "out_tok": 133,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "core",
+   "case": 6,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "expect": "open_app",
+   "n_tools": 22,
+   "selected": "core",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 17.643189668655396,
+   "prompt_s": 8.822575,
+   "decode_s": 8.755601,
+   "in_tok": 2847,
+   "out_tok": 113,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "flat",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "expect": "open_app",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 15.263784646987915,
+   "prompt_s": 8.799118,
+   "decode_s": 6.42232,
+   "in_tok": 2851,
+   "out_tok": 83,
+   "done_reason": "stop",
+   "calls": [
+    "list_directory"
+   ],
+   "mode": "flat",
+   "case": 1,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "expect": "list_directory",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 15.922315835952759,
+   "prompt_s": 8.929393,
+   "decode_s": 6.94754,
+   "in_tok": 2847,
+   "out_tok": 89,
+   "done_reason": "stop",
+   "calls": [
+    "take_screenshot"
+   ],
+   "mode": "flat",
+   "case": 2,
+   "rep": 0,
+   "goal": "take a screenshot",
+   "expect": "take_screenshot",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 23.234209299087524,
+   "prompt_s": 9.427847,
+   "decode_s": 13.762149,
+   "in_tok": 2872,
+   "out_tok": 175,
+   "done_reason": "stop",
+   "calls": [
+    "type_text"
+   ],
+   "mode": "flat",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "expect": "type_text",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 23.334984302520752,
+   "prompt_s": 9.703304,
+   "decode_s": 13.594569,
+   "in_tok": 2884,
+   "out_tok": 173,
+   "done_reason": "stop",
+   "calls": [
+    "open_url"
+   ],
+   "mode": "flat",
+   "case": 4,
+   "rep": 0,
+   "goal": "start notepad from the command line, and then take me to https://github.com",
+   "expect": "open_url",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 17.866726398468018,
+   "prompt_s": 9.425322,
+   "decode_s": 8.403537,
+   "in_tok": 2871,
+   "out_tok": 108,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "flat",
+   "case": 5,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "expect": "open_url",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": false
+  },
+  {
+   "wall": 18.3328115940094,
+   "prompt_s": 9.688687,
+   "decode_s": 8.603827,
+   "in_tok": 2890,
+   "out_tok": 110,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "flat",
+   "case": 6,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "expect": "open_app",
+   "n_tools": 34,
+   "selected": "all",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 16.036967992782593,
+   "prompt_s": 5.10495,
+   "decode_s": 10.873169,
+   "in_tok": 698,
+   "out_tok": 150,
+   "done_reason": "stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "hierarchical",
+   "case": 0,
+   "rep": 0,
+   "goal": "open notepad",
+   "expect": "open_app",
+   "n_tools": 4,
+   "selected": "application",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 22.58264446258545,
+   "prompt_s": 16.491662,
+   "decode_s": 6.061353,
+   "in_tok": 1337,
+   "out_tok": 84,
+   "done_reason": "stop",
+   "calls": [
+    "search_files"
+   ],
+   "mode": "hierarchical",
+   "case": 1,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush",
+   "expect": "list_directory",
+   "n_tools": 12,
+   "selected": "file_explorer",
+   "escalated": false,
+   "right": false
+  },
+  {
+   "wall": 15.466641426086426,
+   "prompt_s": 9.964978,
+   "decode_s": 5.44948,
+   "in_tok": 990,
+   "out_tok": 76,
+   "done_reason": "stop",
+   "calls": [
+    "take_screenshot"
+   ],
+   "mode": "hierarchical",
+   "case": 2,
+   "rep": 0,
+   "goal": "take a screenshot",
+   "expect": "take_screenshot",
+   "n_tools": 10,
+   "selected": "interaction",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 70.1370599269867,
+   "prompt_s": 18.788445,
+   "decode_s": 51.258703999999994,
+   "in_tok": 1015,
+   "out_tok": 687,
+   "done_reason": "length+esc:stop",
+   "calls": [
+    "type_text"
+   ],
+   "mode": "hierarchical",
+   "case": 3,
+   "rep": 0,
+   "goal": "open notepad and type hello world",
+   "expect": "type_text",
+   "n_tools": 10,
+   "selected": "interaction",
+   "escalated": true,
+   "right": true
+  },
+  {
+   "wall": 30.86602520942688,
+   "prompt_s": 17.797206,
+   "decode_s": 13.009128,
+   "in_tok": 1010,
+   "out_tok": 179,
+   "done_reason": "stop",
+   "calls": [
+    "open_url"
+   ],
+   "mode": "hierarchical",
+   "case": 4,
+   "rep": 0,
+   "goal": "start notepad from the command line, and then take me to https://github.com",
+   "expect": "open_url",
+   "n_tools": 8,
+   "selected": "browser",
+   "escalated": false,
+   "right": true
+  },
+  {
+   "wall": 64.334547996521,
+   "prompt_s": 18.404598,
+   "decode_s": 45.841147,
+   "in_tok": 997,
+   "out_tok": 620,
+   "done_reason": "length+esc:stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "hierarchical",
+   "case": 5,
+   "rep": 0,
+   "goal": "search for mumbai weather then open youtube",
+   "expect": "open_url",
+   "n_tools": 8,
+   "selected": "browser",
+   "escalated": true,
+   "right": false
+  },
+  {
+   "wall": 74.43616700172424,
+   "prompt_s": 22.589733000000003,
+   "decode_s": 51.724465,
+   "in_tok": 741,
+   "out_tok": 622,
+   "done_reason": "length+esc:stop",
+   "calls": [
+    "open_app"
+   ],
+   "mode": "hierarchical",
+   "case": 6,
+   "rep": 0,
+   "goal": "list the files in D:\\Kush, then open notepad and type done",
+   "expect": "open_app",
+   "n_tools": 4,
+   "selected": "application",
+   "escalated": true,
+   "right": true
+  }
+ ]
+}
