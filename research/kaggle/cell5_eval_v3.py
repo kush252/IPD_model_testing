@@ -74,7 +74,16 @@ else:
                            "criteria": derived}}
     print("no questions.json in the checkpoint; derived: %s" % derived)
 
-router = laya.load(OUT, device="cuda")
+# Auto-select so this same file can be re-run locally on CPU to verify the
+# Kaggle numbers. The encoder is ModernBERT at fp32, ~842 MB -- 417 rows takes a
+# few minutes on CPU, which is fine for a verification pass.
+try:
+    import torch
+    _DEV = "cuda" if torch.cuda.is_available() else "cpu"
+except ImportError:
+    _DEV = "cpu"
+print("loading %s on %s" % (OUT, _DEV))
+router = laya.load(OUT, device=_DEV)
 
 rows = list(csv.DictReader(io.open(f"{DATA}/cat_bench.csv", encoding="utf-8-sig")))
 

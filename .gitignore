@@ -111,3 +111,9 @@ models/
 
 # upload staging zips rebuilt by hand from out/*.csv
 research/dataset/out/*.zip
+
+# downloaded fine-tuned checkpoints (~1.7 GB)
+fine_tune_output/
+research/verify_v3_output.txt
+research/report_v3_local.json
+research/preds_bench_v3_local.csv
