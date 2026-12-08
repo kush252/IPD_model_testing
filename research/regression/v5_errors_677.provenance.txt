@@ -1,0 +1,30 @@
+frozen regression set: v5_errors_677
+source predictions   : research/v5report/preds_bench_v5.csv
+rows                 : 10
+note                 : the 10 rows checkpoint v5 got wrong on the 677-row bench; none are open_url -- the positional defect is fixed. These are mostly short single-clause requests and typo variants.
+
+the failures, as the source checkpoint made them:
+  gold=application    pred=interaction    conf=0.906   tool=open_app             depth=2
+     GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later'
+  gold=application    pred=browser        conf=0.9806  tool=open_app             depth=0
+     GOAL: open chrome and go to github.com | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=browser        conf=0.9717  tool=right_click          depth=0
+     GOAL: Open the conteext menu | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=application    conf=0.9504  tool=right_click          depth=0
+     GOAL: open the cnotext menu | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=application    conf=0.5721  tool=double_click         depth=0
+     GOAL: open it with two quick clicks | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=application    conf=0.5672  tool=double_click         depth=0
+     GOAL: open it wth two quick clicks | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=browser        conf=0.9332  tool=get_mouse_position   depth=0
+     GOAL: can you tell me the poniter position | DONE: (nothing yet) | NEXT:
+  gold=interaction    pred=browser        conf=0.9084  tool=press_hotkey         depth=2
+     GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, and then web search best laptops under 50000 and then press ctrl s |
+  gold=interaction    pred=browser        conf=0.9396  tool=press_hotkey         depth=2
+     GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then what does the internet say about best laptops under 50000 and hit ctrl c 
+  gold=interaction    pred=application    conf=0.5717  tool=take_screenshot      depth=1
+     GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out he
+
+This file is COMMITTED and must not be regenerated from a
+new build. Its whole value is that it does not move. Score a
+new checkpoint with research/score_regression.py.

@@ -47,7 +47,29 @@ import os
 # when wrong -- separation 0.059), and applying 0.35 to it would be a gate four
 # times looser than the one it was given, fitted on a model it has never seen.
 # The chosen value is reconciled with FINETUNED after the checkpoint load below.
-_THRESHOLD_FINETUNED = 0.35
+# 0.35 was fitted on v3, whose errors sat at 0.087/0.212 with the lowest
+# correct row at 0.514 -- a clean empty band. v5 has no such band. Its 10
+# errors on the 677-row bench run 0.567 to 0.981 and its lowest CORRECT row is
+# 0.527, so right and wrong overlap and no threshold separates them. Measured
+# tradeoff on that bench:
+#
+#     thresh   errors caught   correct deferred
+#     0.35          0/10         0            <- inert, catches nothing
+#     0.60          3/10         3  (0.4%)
+#     0.95          7/10        11  (1.6%)
+#     0.98          9/10        83  (12.4%)
+#
+# 0.95 is chosen because the two outcomes are not symmetric: a deferral costs
+# one planner round (~17 s) while an un-caught error is an action taken on the
+# user's desktop, and some of those tools delete files or send mail. Paying
+# 1.6% more latency to avoid 7 of 10 wrong actions is the right side of that
+# trade; 0.98 is not, at 12.4%.
+#
+# This is a worse gate than v3's in the one sense that matters: v3's threshold
+# sat in a band containing NO rows, so it was safe by construction. v5's sits
+# inside the overlap and is a judgement call on costs. It should be refitted
+# the moment there is a checkpoint with real separation again.
+_THRESHOLD_FINETUNED = 0.95
 _THRESHOLD_STOCK = 0.72
 _THRESHOLD_ENV = os.environ.get("CONFIDENCE_THRESHOLD")
 CONFIDENCE_THRESHOLD = (float(_THRESHOLD_ENV) if _THRESHOLD_ENV
@@ -83,7 +105,8 @@ CONFIDENCE_THRESHOLD = (float(_THRESHOLD_ENV) if _THRESHOLD_ENV
 #   ROUTER_CHECKPOINT=fine_tune_output ./venv/Scripts/python.exe ...
 #
 # Falls back to v2 if v3 was never downloaded, so a fresh clone still runs.
-_CKPT_DEFAULTS = ["models/laya-router-cat-v3", "fine_tune_output"]
+_CKPT_DEFAULTS = ["models/laya-router-cat-v5",
+                  "models/laya-router-cat-v3", "fine_tune_output"]
 _REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "..", "..", "..")
 ROUTER_CHECKPOINT = os.environ.get("ROUTER_CHECKPOINT") or next(

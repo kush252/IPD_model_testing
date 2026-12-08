@@ -1,0 +1,38 @@
+text,label
+"GOAL: search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v
+DONE:
+  1. search_browser -> OK
+  2. press_key -> OK
+NEXT:",application
+"GOAL: open chrome and go to github.com
+DONE: (nothing yet)
+NEXT:",application
+"GOAL: Open the conteext menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open the cnotext menu
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open it with two quick clicks
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: open it wth two quick clicks
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: can you tell me the poniter position
+DONE: (nothing yet)
+NEXT:",interaction
+"GOAL: list only the files in D:\Kush\2nd Year\projects\IPD\temp, not the folders, and then web search best laptops under 50000 and then press ctrl s
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:",interaction
+"GOAL: give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp, then what does the internet say about best laptops under 50000 and hit ctrl c
+DONE:
+  1. get_all_file_names -> OK
+  2. search_browser -> OK
+NEXT:",interaction
+"GOAL: find me results for best laptops under 50000, followed by get a picture of the display, once that is done run notepad via cmd, then spell out hello world then press ctrl s
+DONE:
+  1. search_browser -> OK
+NEXT:",interaction

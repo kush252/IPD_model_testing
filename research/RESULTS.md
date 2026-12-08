@@ -1296,3 +1296,91 @@ Which makes the tool head the critical path for speed, and it does not exist --
 `laya-tool-head-v1` was deleted along with the v5 kernel after both sat queued
 for hours behind an apparently exhausted GPU quota. Speed is therefore blocked
 on a training run, not on a measurement.
+
+## v5: the defect is fixed, confirmed by the one instrument that cannot drift
+
+Trained on Kaggle by the owner after the queue stalled. Two independent
+measurements agree, which matters because the generated bench alone has now
+been wrong about this three times.
+
+**The frozen regression set** -- the exact 10 rows v3 got wrong, committed and
+never regenerated, leakage-checked at every scoring (0 exact matches in train,
+max similarity 0.856):
+
+| checkpoint | frozen set |
+|---|---|
+| v3 | 0/10 (by construction) |
+| **v5** | **10/10**, confidence 0.912-0.987 |
+
+**The generated bench** (677 rows) agrees:
+
+| slice | v3 | v4 | v5 |
+|---|---|---|---|
+| overall | 0.9802 | 0.9762 | **0.9852** |
+| macro-F1 | 0.9791 | 0.9754 | 0.9862 |
+| STEP | 0.944 | 0.933 | 0.9862 |
+| STEP macro-F1 | 0.797 | 0.789 | 0.9884 |
+| position: middle | 0.8958 | 0.8854 | **0.9858** |
+| `open_url` mid-goal | 0/8 | 0/8 | **19/19** |
+| tools failing mid-goal | 2 | 2 | **none** |
+
+The v3/v4 column is on the 504-row bench and v5 on the 677-row one, so those
+are not strictly comparable -- which is exactly why the frozen set exists and
+why it, not this table, is the claim.
+
+What fixed it was not more data. It was two structural repairs: a split that
+asserts every TOOL transition in bench has train support, and a floor of 3 kept
+chains per gap edge so a transition yields enough families to appear on both
+sides. `open_application_gui -> open_url` went from 0 train rows to 12.
+
+### The gate got worse, and it is now a judgement call rather than a band
+
+v3's 0.35 threshold sat in a band containing no rows at all -- errors at
+0.087/0.212, lowest correct at 0.514 -- so it was safe by construction. v5 has
+no such band. Its errors run 0.567-0.981 and its lowest correct row is 0.527,
+so right and wrong overlap:
+
+| threshold | errors caught | correct deferred |
+|---|---|---|
+| 0.35 (v3's value) | **0/10** | 0 |
+| 0.60 | 3/10 | 3 (0.4%) |
+| **0.95** | **7/10** | 11 (1.6%) |
+| 0.98 | 9/10 | 83 (12.4%) |
+
+`CONFIDENCE_THRESHOLD` is raised to **0.95** and v5 wired as the preferred
+checkpoint. The reasoning is an asymmetry, not a ratio: a deferral costs one
+planner round (~17 s) while an un-caught error is an action on the user's
+desktop, and some of these tools delete files or send mail. 1.6% more latency
+to avoid 7 of 10 wrong actions is worth it; 12.4% is not.
+
+Stated plainly because it is easy to miss under a better headline: **on this
+axis v5 is worse than v3.** A gate chosen inside an overlap is a cost
+judgement; a gate chosen inside an empty band is a guarantee. Refit it the
+moment a checkpoint has real separation again.
+
+### One original failure survives
+
+Live `peek_category` on the five real-world cases: 4 fixed, 1 not.
+
+```
+list files then open notepad          -> application 0.990  OK
+notepad via start menu then github    -> browser     0.990  OK   (was the 0/8 family)
+search weather then open youtube      -> browser     0.972  OK
+notepad via cmd then github           -> application 0.982  OK
+search laptops then youtube then
+  take a screenshot                   -> interaction 0.969  MISMATCH, want browser
+```
+
+The survivor is the dry-run disagreement that started this whole investigation.
+Two clauses work; three clauses with a trailing screenshot still jump to the
+last clause. It is `search_browser -> open_url`, which has 15 train rows but
+only **1** bench row -- so the bench cannot see it, same shape of blind spot as
+before, one transition over. And it is now MORE confident than v3 was on it
+(0.969 against 0.923), so the raised gate does not catch it either.
+
+v5's own 10 errors are frozen as `research/regression/v5_errors_677.csv` for the
+next checkpoint. None involve `open_url`. They are mostly short single-clause
+requests and typo variants (`"Open the conteext menu"`, `"open it with two quick
+clicks"`), plus `"open chrome and go to github.com"` labelled `application` and
+predicted `browser` at 0.98 -- which is the unsettled `url_vs_app` convention
+rather than a model error, and should be resolved as a labelling decision.
