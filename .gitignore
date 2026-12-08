@@ -127,3 +127,4 @@ research/probe_latency.json
 research/cputrain/
 research/arg_extract_report.json
 research/train_tool_head.log
+research/oldsplit/

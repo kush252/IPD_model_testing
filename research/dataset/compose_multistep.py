@@ -166,6 +166,47 @@ def authored_transitions():
     return pairs, raw, skipped
 
 
+# ── Transitions added because the model demonstrably fails on them ──────────
+# Everything above is mined from sequences the owner wrote. These are not: each
+# one is here because a trained checkpoint got it wrong on held-out bench rows
+# or in a real desktop run, and the cause was traced to the shape being absent
+# from training.
+#
+# They are kept separate from authored_transitions() so the distinction stays
+# visible. Mining says "a person wrote this"; this table says "the model needs
+# this". Both are legitimate reasons for a transition to exist, but they are not
+# the same claim and should not be silently merged.
+#
+# Evidence for each is recorded in research/RESULTS.md.
+GAP_TRANSITIONS = {
+    # 7 of the 10 bench errors, 6 of them at confidence 0.90-0.94. After an
+    # opener or a web search the model answered `interaction` even when the goal
+    # said to visit a URL, because training showed interaction following
+    # open_application_cmd 46 times out of 46 and open_url never.
+    ("launch_app", "visit_site"),
+    ("launch_via_cmd", "visit_site"),
+    ("launch_via_menu", "visit_site"),
+    ("web_search", "visit_site"),
+
+    # Live desktop run, 2026-12-08. Goal: "list the files in <DIR>, then open
+    # notepad and type done". After list_directory the router stayed on
+    # file_explorer at 0.943 and 0.926 while the planner correctly moved on.
+    # Nothing in training moved OUT of a file listing into another category.
+    ("list_folder", "launch_app"),
+    ("files_only", "launch_app"),
+    ("find_file", "launch_app"),
+    ("list_folder", "web_search"),
+    ("show_folder", "launch_app"),
+
+    # The same defect in the other direction: a chain that begins elsewhere and
+    # ends in a file operation. Without these the fix would only teach the model
+    # to leave file_explorer, not to enter it mid-chain.
+    ("launch_app", "list_folder"),
+    ("web_search", "list_folder"),
+    ("screenshot", "list_folder"),
+}
+
+
 def close_under_substitution(pairs):
     out = set()
     for a, b in pairs:
@@ -290,6 +331,19 @@ def main():
         print("   unmapped (multi-tool anchor): %s" % skipped[:4])
     edges = close_under_substitution(authored)
     print("after within-class closure  : %d transitions" % len(edges))
+
+    # Gap transitions are added AFTER closure and are not themselves closed over
+    # the interchangeable classes. Closure is justified for authored pairs --
+    # if someone wrote "open X via cmd then type", "open X via menu then type"
+    # is the same instruction. For these it would invent shapes no measurement
+    # asked for, and the point is to fix observed failures, not to grow the
+    # graph.
+    new_edges = GAP_TRANSITIONS - edges
+    edges = edges | GAP_TRANSITIONS
+    print("gap transitions added       : %d new (%d already present)"
+          % (len(new_edges), len(GAP_TRANSITIONS) - len(new_edges)))
+    for a, b in sorted(new_edges):
+        print("     + %s -> %s" % (a, b))
 
     held = set()
     for s in filter(None, (x.strip() for x in args.holdout_transitions.split(","))):
