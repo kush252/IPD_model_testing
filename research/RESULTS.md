@@ -831,3 +831,73 @@ raises the stakes on the 33-way tool head accordingly.
    errors and is now untested rather than fixed.
 6. Deepen bench at depth ≥ 3 with non-`interaction` endings; depths 3 and 4 are still
    single-class (17 and 2 rows), so their 1.000 measures nothing.
+
+## The 0.995 router cannot tell when it should refuse
+
+The bench being saturated means the interesting measurements now come from
+elsewhere. `research/probe_out_of_scope.py` runs v3 over the 488 external rows.
+**421 of them were pre-judged `out_of_scope` by rule** — LibreOffice Calc editing,
+VLC control, VS Code automation, Chrome settings — tasks no tool in the registry can
+express. That judgement is the dataset builder's rule, not a model output, so this
+particular question needs no human labelling.
+
+| | n | mean conf | median | clears the 0.35 gate | clears 0.90 |
+|---|---|---|---|---|---|
+| `out_of_scope` (by rule) | 421 | 0.690 | 0.900 | **323 = 76.7%** | **210** |
+| in-scope candidates | 67 | 0.799 | 0.912 | 60 = 89.5% | 37 |
+
+```
+"Can you set VLC's max volume to 150%"          -> application   0.963
+"Use GIMP only to convert my new RAW to JPEG"   -> application   0.964
+"Browse spider-man toys for kids, sort by price"-> browser       0.964
+"Please help me use VS Code to open the project"-> application   0.963
+```
+
+So the 0.35 threshold **does not protect against input the agent cannot act on**, and
+must not be described as if it does. Confidence answers *"which of my five classes"*,
+not *"can I do this at all"* — as it must, with no `out_of_scope` class in the label
+set. This is the gap noted twice above, now with a number on it.
+
+It sharpens what a 0.995 router actually is: excellent at routing, **blind to its own
+scope**. The agent will confidently begin tasks it cannot finish, and the fix is a
+sixth class, not a better threshold.
+
+### The out-of-distribution signal, which is weaker but real
+
+The 67 in-scope rows are OSWorld/WAA sentences — nothing like the authored templates —
+so they are the closest available test of the thing the 68% clause-overlap caveat says
+is untested. Agreement with the rule label: **39/67 = 0.582** (WAA 9/10, OSWorld
+30/57).
+
+That number understates the router and should not be quoted bare. The dominant pattern
+among the 28 disagreements is the **rule** following the corpus's `app` metadata while
+the **router** follows the actual sentence:
+
+| instruction | rule | router |
+|---|---|---|
+| "Create a local folder called Promotions and create a filter to auto-move inbox emails" | `browser` (Thunderbird) | `file_explorer` |
+| "Open File Explorer and navigate to the Documents folder" | `file_explorer` | `application` |
+| "Help me convert Meeting-Agenda.docx to pdf and upload to the folder" | `browser` | `file_explorer` |
+
+The second is the unsettled `url_vs_app` convention — 3 of v2's 10 errors, still
+unsettled, and not a model error. `research/out_of_scope_preds.csv` is written sorted
+to serve as the reviewer's queue. **No accuracy is claimed for these rows:**
+`correct_tool` is empty for all 488.
+
+## Argument extraction: precision 1.000
+
+Re-measured on the new split. Coverage 0.558 → **0.608**, precision 0.998 → **1.000**
+(1352/1352 scored). Both remaining errors were real and are fixed:
+
+- A path kept a trailing `?`. `.strip(".?!")` ran on the whole regex match, which for
+  `"what is inside D:\Kush\...\temp? now"` ends in `"now"` — so it stripped nothing,
+  and the token-truncation step then kept `"...\temp?"` with the question mark welded
+  to the final token. Now stripped again *after* truncation, punctuation only.
+- `"thankks"` was not recognised as filler. `thanks` → `thank+s`, a general tolerance
+  for the doubled letter the typo augmenter produces. Written generally rather than as
+  a literal `"thankks"` alternative: a survey of every trailing word across all three
+  splits found no other misspelt filler occurring even three times, so there is no list
+  to enumerate.
+
+Precision is the gate the whole fast path rests on — a slow correct step beats a fast
+wrong one — so 1.000 on 1352 extractions matters more here than the coverage figure.
