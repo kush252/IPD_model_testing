@@ -376,12 +376,22 @@ def generate_next_action(goal: str, run_folder: str = "", model: str = None):
     model = model or config.POLICY_MODEL
 
     # ── Fast path: skip the generative planner when Laya can answer safely ──
-    # Planning is 83% of wall clock at ~26 s per step, and latency correlates
-    # +1.000 with GENERATED tokens. A Laya tool head plus deterministic argument
-    # extraction produces the same action in under a second. It returns None
-    # unless its confidence, the argument extraction and the category head all
-    # agree, so the common case is still the planner -- but the covered case is
-    # ~30x faster. See src/agent/router/fast_path.py.
+    # Planning is 83% of wall clock, and the cost is a FIXED floor per call
+    # (~9 s prompt + ~8 s decode) rather than anything proportional to the
+    # input -- six separate attempts to shrink the prompt all failed because of
+    # that. So not making the call is the whole of the remaining speed story.
+    #
+    # A Laya tool head plus deterministic argument extraction produces the
+    # action in ~0.4 s against the planner's measured 28.9 s, i.e. ~70x on the
+    # steps it covers. It returns None unless four gates agree (blast radius,
+    # confidence, argument extraction, category cross-check), so the planner
+    # still handles the rest.
+    #
+    # It is NOT a lossy shortcut: on 70 identical GOAL/DONE states the head
+    # scored 0.957 and this planner 0.543 (discordant 30 vs 1, p = 0.0000),
+    # so the covered steps get faster AND more accurate. The head does have
+    # home advantage on labelling convention -- see research/RESULTS.md.
+    # See src/agent/router/fast_path.py.
     try:
         from src.agent.router import fast_path
         from src.agent.memory.storage import get_all_steps

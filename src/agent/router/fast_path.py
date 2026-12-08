@@ -93,12 +93,39 @@ head is loaded:
                                unfrozen, so it shares no weights with the
                                category head. Agreement is then genuine
                                evidence from two independent models.
-  fine_tune_tool_head          the CPU fallback: a frozen category-checkpoint
-                               encoder with a new head on top. The two heads
-                               SHARE that encoder, so they agree partly because
-                               they share representations. Gate 3 is a weaker
-                               check here, and the preference order below exists
-                               for exactly this reason.
+  fine_tune_tool_head          DOES NOT LOAD, and should not be relied on.
+                               Checked 2026-12-08: the directory holds an
+                               842 MB model.safetensors but no questions.json,
+                               so laya cannot construct the question spec and
+                               _load() skips it -- which is why TOOL_HEAD_DIR
+                               falls through to the first default even when
+                               this path exists.
+
+                               Three further things its rl_agent_config says,
+                               against earlier notes here that claimed
+                               otherwise. (a) epochs_completed is 1 of the 4
+                               requested, so the run was interrupted. (b)
+                               freeze_encoder is false and
+                               fine_tuned_from_checkpoint is true: the encoder
+                               was NOT frozen, it was fine-tuned onward from a
+                               category checkpoint. So the two heads do not
+                               share an encoder -- they share an
+                               initialisation, and the weights then diverged.
+                               That still makes gate 3 weaker here than with a
+                               stock-trained head, but for a different reason:
+                               correlated starting points, not shared weights.
+                               (c) its only accuracy figure, 0.9826, is
+                               labelled by its own train_report as
+                               "in_sample_calibration" over 172 items with
+                               is_held_out false. It is not a held-out score
+                               and must not be quoted as one.
+
+                               Do not revive it by writing a questions.json by
+                               hand. The criteria list is positional -- laya
+                               maps criteria to prefix slots by index -- so a
+                               reconstructed order that differs from the
+                               training CSV's order of first appearance
+                               silently permutes every prediction.
 
 On the live run the category head was confidently wrong twice; requiring both
 to agree converts that from a wrong action into a planner call.
