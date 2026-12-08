@@ -1,0 +1,43 @@
+text,label
+"GOAL: hit the windows key and open notepad, once that is done https://github.com please, once that is done list the files in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: hit the windows key and open calculator, once that is done https://en.wikipedia.org please, once that is done list the files in C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: hit the windows key and open calculator, once that is done https://en.wikipedia.org please, once that is done list the files in C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+  2. open_url -> OK
+NEXT:",file_explorer
+"GOAL: find notepad through the start menu and then open https://github.com, once that is done what is inside D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: find calculator through the start menu and then open https://en.wikipedia.org, once that is done what is inside C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: use windows search to start notepad, followed by go to https://github.com, followed by whats in D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: use windows search to start calculator, followed by go to https://en.wikipedia.org, followed by whats in C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: open notepad using the start menu and then take me to https://github.com, once that is done show the contents of D:\Kush\2nd Year\projects\IPD\temp
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: open calculator using the start menu and then take me to https://en.wikipedia.org, once that is done show the contents of C:\Users\KUSH\Downloads
+DONE:
+  1. open_application_gui -> OK
+NEXT:",browser
+"GOAL: research solar energy storage, then read the research i saved about solar energy storage, followed by run calculator via cmd and spell out the meeting notes
+DONE:
+  1. research_topic -> OK
+  2. read_research -> OK
+NEXT:",application

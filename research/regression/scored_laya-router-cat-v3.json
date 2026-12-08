@@ -1,0 +1,69 @@
+{
+ "checkpoint": "laya-router-cat-v3",
+ "set": "v3_errors_504.csv",
+ "n": 10,
+ "fixed": 0,
+ "rate": 0.0,
+ "remaining": [
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.8375,
+   "goal": "hit the windows key and open notepad, once that is done https://github.com please, once that is done list the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.7582,
+   "goal": "hit the windows key and open calculator, once that is done https://en.wikipedia.org please, once that is done list the files in C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "file_explorer",
+   "pred": "interaction",
+   "conf": 0.7411,
+   "goal": "hit the windows key and open calculator, once that is done https://en.wikipedia.org please, once that is done list the files in C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.9532,
+   "goal": "find notepad through the start menu and then open https://github.com, once that is done what is inside D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.9489,
+   "goal": "find calculator through the start menu and then open https://en.wikipedia.org, once that is done what is inside C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.942,
+   "goal": "use windows search to start notepad, followed by go to https://github.com, followed by whats in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.943,
+   "goal": "use windows search to start calculator, followed by go to https://en.wikipedia.org, followed by whats in C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.9041,
+   "goal": "open notepad using the start menu and then take me to https://github.com, once that is done show the contents of D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "browser",
+   "pred": "file_explorer",
+   "conf": 0.9167,
+   "goal": "open calculator using the start menu and then take me to https://en.wikipedia.org, once that is done show the contents of C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "application",
+   "pred": "research",
+   "conf": 0.8709,
+   "goal": "research solar energy storage, then read the research i saved about solar energy storage, followed by run calculator via cmd and spell out the meeting notes"
+  }
+ ]
+}
