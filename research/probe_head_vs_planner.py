@@ -14,7 +14,7 @@ being a safety requirement and becomes a tuning knob.
 
 Measured on the SAME bench rows, so the two are answering identical questions:
 
-    tool head   one forward pass, ~0.4 s        prediction already in
+    tool head   one forward pass, MEASURED 1.4 s  prediction already in
                                                 preds_tool_bench.csv
     planner     ollama call with all 34 tools,  ~17 s per row
                 the production prompt
@@ -54,6 +54,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PREDS = os.path.join(HERE, "toolreport", "preds_tool_bench.csv")
 ALL = registry.get_slm_tool_schemas()
 NS = 1e9
+
+
+#: Measured warm cost of a fast-path step on this machine (CPU, fp32
+#: ModernBERT-large), mean over 39 calls through fast_path.next_action():
+#: mean 1.400 s, median 1.338, p90 1.691. It is NOT one forward pass -- a step
+#: that reaches gate 3 runs the tool head and then the category head.
+#:
+#: This file used to print a hardcoded "~0.4 s" here. Nothing had ever timed
+#: it; the probe reads head predictions from the Kaggle CSV and never runs the
+#: head, so there was no measurement to print. The 0.4 s propagated into
+#: RESULTS.md, planner.py and fast_path.py as a "~70x" speedup. The real
+#: ratio against the planner's 28.85 s is 20.6x.
+HEAD_SECS = 1.40
 
 
 def good(r):
@@ -150,7 +163,12 @@ def main():
     print("=" * 72)
     print(" ON THE SAME %d ROWS" % n)
     print("=" * 72)
-    print("   tool head correct : %2d/%d  (%.3f)   ~0.4 s/step" % (head_ok, n, head_ok / n))
+    # MEASURED, not assumed. This line used to print a hardcoded "~0.4 s"
+    # that nothing had ever timed; the real warm cost on this machine is
+    # ~1.4 s, because a fast-path step runs the tool head AND the category
+    # head for gate 3. See research/RESULTS.md, "Correcting the 0.4 s figure".
+    print("   tool head correct : %2d/%d  (%.3f)   %.2f s/step"
+          % (head_ok, n, head_ok / n, HEAD_SECS))
     print("   planner correct   : %2d/%d  (%.3f)   %.1f s/step avg"
           % (plan_ok, n, plan_ok / n, t_plan / n))
     print()

@@ -1288,7 +1288,7 @@ which is exactly why the verdict is computed from calls 2+ and why
 **3. The only remaining lever is not calling the planner.** Nothing about the
 call's cost is addressable from the outside. That is the whole case for the Laya
 fast path, and it is now the only candidate rather than the most promising one.
-The arithmetic: one forward pass of the category head is ~0.4 s on CPU against
+The arithmetic: one forward pass of the category head is ~1.3 s on CPU against
 ~17 s for a planner round, so a fast path that handles even half of steps is
 worth more than every input-side optimisation combined.
 
@@ -1397,7 +1397,7 @@ production `build_policy_messages()`, on a plain random sample of the bench:
 
 | | correct | per step |
 |---|---|---|
-| tool head | **67/70 (0.957)** | ~0.4 s |
+| tool head | **67/70 (0.957)** | 1.40 s (measured) |
 | planner | **38/70 (0.543)** | 28.9 s |
 
 Discordant pairs: head right on 30, planner right on 1, exact two-sided
@@ -1431,7 +1431,7 @@ head's weak confidence separation (0.1697, worst wrong row at 0.9921) is less
 alarming than it looked: a gate cannot be the safety argument if the fallback
 is worse than the thing it is guarding.
 
-The arithmetic for speed: ~0.4 s against 28.9 s is roughly 70x on the steps the
+The arithmetic for speed: a measured 1.40 s against 28.85 s is 20.6x on the steps the
 fast path handles, and it was handling 97.5% of bench steps at the 0.90
 threshold. That is the first measured speed win in this project, after six
 rejected levers, and it comes from not making the call rather than from making
@@ -1537,7 +1537,93 @@ reversible tools still reaching the fast path, and `STATS` reconciling so
 
 ### Still unmeasured
 
-The ~70x is per covered step on composed bench goals. End-to-end against the
+The 20.6x is per covered step on composed bench goals. End-to-end against the
 recorded live baseline (plan 83% of wall clock, 26–31 s/step) has not been run,
 because it needs the tool-head checkpoint on this machine. Until that runs,
 the speed claim is "measured per step, not measured per task."
+
+## Correcting the 0.4 s figure: the speedup is 20.6x, not 70x
+
+The tool head's per-step cost had never been measured. `probe_head_vs_planner.py`
+reads head predictions from the Kaggle CSV and never runs the head, so the
+"~0.4 s/step" it printed was a hardcoded string standing in for a measurement
+that did not exist. It propagated into RESULTS.md, `planner.py` and
+`fast_path.py` as a "~70x" speedup.
+
+Measured on this machine, warm, over 39 calls through `fast_path.next_action()`
+with the real checkpoint loaded:
+
+| | s/step |
+|---|---|
+| tool head alone, warm | 1.28 |
+| full gated fast-path step | **1.400** (median 1.338, p90 1.691) |
+| planner | 28.85 |
+
+**20.6x, not 70x.** Two reasons the estimate was optimistic: a step that
+reaches gate 3 runs the category head as well, so it is two ModernBERT-large
+passes and not one; and ModernBERT-large fp32 on CPU is simply not a 0.4 s
+model. Every affected line is corrected, and `probe_head_vs_planner.py` now
+carries `HEAD_SECS = 1.40` with its provenance instead of a literal.
+
+20.6x is still the first real speed win in this project. But it changes what
+the fast path is worth end-to-end, and the honest figure to quote is 1.4 s, not
+sub-second.
+
+### The checkpoint transfers
+
+Before trusting any Kaggle-measured number on this machine: 50 stratified bench
+rows re-scored locally on CPU gave **50/50 identical choices** and all 50
+confidences within 0.02 of the GPU run. `questions.json`'s criteria list is
+byte-identical in order to `tool_train.csv`'s order of first appearance, which
+matters because laya maps criteria to prefix slots by index.
+
+## The full bench agrees with the 70 paired rows, and adds one argument for gate 0
+
+Running the gate analysis over all 677 bench rows rather than the 70 paired
+ones:
+
+| | rows | head accuracy |
+|---|---|---|
+| reversible (fast-path eligible) | 518 | **0.9614** |
+| gated by consequence | 159 | **0.8994** |
+
+**The head is 6 points worse on exactly the class gate 0 declines.** That was
+not the reason for gate 0 — the reason was blast radius — but it is an
+independent argument for it: the keyboard and mouse tools are both the most
+dangerous to get wrong and the hardest to tell apart. `press_key` vs
+`press_hotkey` vs `type_text` are three ways to describe typing.
+
+Two coverage numbers, which mean different things and should not be confused:
+
+- **23.5%** of bench steps fall in the gated classes
+- **12.0%** is gate 0's *incremental* cost, because `arg_extract.DEFER` already
+  declined the rest for its own reasons
+
+### The confidence gate is inert, not just unhelpful
+
+Over the 518 reversible rows, with the planner baseline at its measured 0.543:
+
+| T | accuracy | deferrals |
+|---|---|---|
+| 0.00 | 0.9614 | 0.0% |
+| 0.90 | 0.9617 | 0.8% |
+| 0.98 | **0.9628** | 1.0% |
+| 0.99 | 0.9237 | 13.3% |
+
+The accuracy-optimal threshold on the full bench is 0.980 — but it is worth
+**+0.0014**, which is less than one row in 518. At the shipped 0.90 the net
+expected change is **+0.2 correct actions out of 518 steps**. The threshold
+choice is inside the noise.
+
+Why: **18 of the 20 reversible-class errors sit above confidence 0.976**, and
+the median error confidence is 0.989. The head is confidently wrong when it is
+wrong. There is no low-confidence tail to catch.
+
+So `FAST_PATH_CONFIDENCE` stays at 0.90 — not because 0.90 is fitted, but
+because the full bench says no value in [0, 0.98] is distinguishable from any
+other, and 0.90 is the conservative end of that range. Recording that as "the
+threshold does not matter" is more useful than moving it to 0.980 and implying
+three digits of precision that +0.0014 cannot support.
+
+Coverage with gate 0 and T=0.90, before `arg_extract` and gate 3:
+**514/677 = 75.9%** of bench steps.

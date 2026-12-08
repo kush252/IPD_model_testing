@@ -382,8 +382,10 @@ def generate_next_action(goal: str, run_folder: str = "", model: str = None):
     # that. So not making the call is the whole of the remaining speed story.
     #
     # A Laya tool head plus deterministic argument extraction produces the
-    # action in ~0.4 s against the planner's measured 28.9 s, i.e. ~70x on the
-    # steps it covers. It returns None unless four gates agree (blast radius,
+    # action in a MEASURED 1.40 s warm against the planner's measured 28.85 s,
+    # i.e. 20.6x on the steps it covers. (An earlier note here said ~0.4 s and
+    # ~70x; that 0.4 s was never measured and ignored gate 3's second encoder
+    # pass. See RESULTS.md, "Correcting the 0.4 s figure".) It returns None unless four gates agree (blast radius,
     # confidence, argument extraction, category cross-check), so the planner
     # still handles the rest.
     #

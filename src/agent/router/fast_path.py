@@ -10,7 +10,7 @@ per-request timings rather than inferring from a correlation:
     the same call, prompt already cached wall ~13.7 s = prompt 0.2 s + decode 13.4 s
 
 and from the live run, planning is 83% of wall clock. Laya generates nothing:
-one forward pass, ~0.4 s on CPU.
+one forward pass, ~1.3 s on CPU; a full gated step measures 1.40 s warm.
 
 THIS IS THE ONLY SPEED LEVER LEFT. Five others were measured and rejected:
 
@@ -56,7 +56,7 @@ head and the PLANNER, and the planner errs too.
 research/probe_head_vs_planner.py put the same GOAL/DONE states to both on 70
 bench rows:
 
-    tool head    67/70 (0.957)    ~0.4 s/step
+    tool head    67/70 (0.957)    1.40 s/step measured
     planner      38/70 (0.543)    28.9 s/step
     discordant: head right on 30, planner right on 1, exact p = 0.0000
 
