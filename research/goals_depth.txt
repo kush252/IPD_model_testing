@@ -1,0 +1,8 @@
+open notepad and type hello world
+list the files in D:\Kush\2nd Year and then open notepad
+start notepad from the command line, and then take me to https://github.com
+open notepad, type a meeting summary, then press ctrl s
+search for best laptops under 50000 then open youtube and take a screenshot
+open calculator, type 450 * 12, and press enter
+take a screenshot then list the files in D:\Kush\2nd Year
+open notepad, type the agenda, press ctrl s, then press enter

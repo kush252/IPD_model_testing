@@ -901,3 +901,44 @@ Re-measured on the new split. Coverage 0.558 → **0.608**, precision 0.998 → 
 
 Precision is the gate the whole fast path rests on — a slow correct step beats a fast
 wrong one — so 1.000 on 1352 extractions matters more here than the coverage figure.
+
+## Independent verification of v3 — and a correction about what "reproducible" means
+
+Two different checks, which say different things and were briefly conflated.
+
+**1. Determinism (same device, same seed).** The v3 kernel was pushed twice by
+accident, so it ran twice on Kaggle T4s. The two runs are **identical on all 21
+report fields**. That is determinism at a fixed seed, not seed robustness — the same
+distinction recorded for v2.
+
+**2. Cross-device reproduction (CPU fp32 vs CUDA, different torch builds).**
+`research/run_eval_local.py` executed `cell5_eval_v4.py` **unmodified** against the
+downloaded `models/laya-router-cat-v3`, on this laptop's CPU-only torch 2.14.1+cpu,
+and diffed the result against the `report_v4.json` the GPU run emitted. 1529 s.
+
+- **All 21 report fields identical.**
+- **All 408 predictions identical** — 0 rows changed class.
+- **182 of 408 confidences differ**, by up to **0.021**.
+
+The last line is the correction. The summary fields matched because no *prediction*
+changed, not because the arithmetic is bit-exact; floating-point differences between a
+CUDA kernel and a CPU one are expected and show up in the confidences. So "the GPU
+numbers reproduce on CPU" is true of the predictions and the report, and **not** of
+the per-row confidences.
+
+That drift has a consequence worth stating, because it validates a choice made for a
+different reason. The abstention band measured on each device:
+
+| | highest error | lowest correct | band width |
+|---|---|---|---|
+| Kaggle (CUDA) | 0.2123 | 0.5140 | 0.3017 |
+| local (CPU) | 0.2121 | 0.5168 | 0.3047 |
+
+The band that holds on **both** is `(0.2123, 0.5140)`. `CONFIDENCE_THRESHOLD = 0.35`
+sits 0.138 above its floor and 0.164 below its ceiling — margins an order of magnitude
+larger than the 0.021 device drift, so the gate behaves identically on either device.
+
+laya's own in-sample calibration fitted **0.5118**, which sits 0.002 *below* the lowest
+correct prediction. That value would flip rows from accepted to rejected on a device
+change. Picking the band's **middle** rather than an observed edge is what makes 0.35
+robust to this, and that is now a measured reason rather than a stylistic preference.
