@@ -67,8 +67,34 @@ to agree converts that from a wrong action into a planner call.
 NOT YET A GATE: out_of_scope. research/probe_out_of_scope.py showed the category
 head clearing its own threshold on 77% of instructions no tool can express, so
 neither gate above can tell "do this" from "this cannot be done". The 6-way head
-(research/kaggle/cell_oos_head.py) is the fix; until it lands, the fast path
+(research/kaggle/cell_oos_head.py) is the fix. That head now exists and
+classifies well -- in-scope accuracy 1.0000, 0/408 false refusals, OOS recall
+0.9881 -- but its confidence separation is 0.0616 against v3's 0.4270, so it
+cannot be gated on confidence the way this module gates everything else, and
+nodes.py has no out_of_scope branch yet. Until both are resolved the fast path
 inherits that blind spot and so does the planner path.
+
+GATE 3 IS ONLY AS GOOD AS THE CATEGORY HEAD'S WORST POSITION
+------------------------------------------------------------
+Gate 3 asks the 5-way category head to agree. Checkpoint v3 is 0.995 overall
+and still answers mid-goal `open_url` wrong 4 times out of 5 at 0.846-0.959
+confidence (research/probe_clausecount.py and RESULTS.md, "The positional
+defect is not fixed -- it moved"). Those are the goals with three or more
+clauses, which is where a multi-step run spends most of its steps.
+
+That matters here in both directions:
+
+  * a correct tool-head prediction gets REJECTED by a confidently wrong gate 3,
+    so the fast path silently degrades to the planner exactly on the goals it
+    would save the most time on; and
+  * if the tool head shares the defect -- likely, since it is trained on the
+    same composed goals -- the two can agree while both are wrong, which is the
+    one failure mode three gates are supposed to make impossible.
+
+So the v4 retrain is a PREREQUISITE for trusting this module, not a separate
+accuracy errand. Do not raise the fast path's share of decisions until the
+v4 bench reports a mid-goal `open_url` cell (v3's bench had zero such rows, so
+its 0.995 says nothing about them).
 
 Anything that fails a gate goes to the planner. The fast path is a shortcut, not
 a replacement, and it never guesses.
