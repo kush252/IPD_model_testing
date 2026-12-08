@@ -618,6 +618,13 @@ print("Paste it back into the chat -- that is the whole result.")
 # ===========================================================================
 #  TOOL x POSITION  --  the slice that would have caught the v3 defect
 # ===========================================================================
+# NL is defined HERE, in the generated cell. The first version of this file used
+# NL from the GENERATOR's scope, so the text below referenced a name that only
+# existed while writing the file and not while running it. compile() cannot see
+# that -- a NameError is a runtime event -- so build_notebook_v4.py passed it
+# and the v4 kernel errored after training and eval had already succeeded.
+# build_notebook_v4.py now runs pyflakes, which does catch it.
+NL = chr(10)
 #  opener-vs-continuation, the slice that caught v2, buckets every non-opener
 #  row as "continuation". v3 scored open_url continuation at 0.900 and was
 #  still 1/5 on mid-goal open_url, because all 10 of its continuation rows were

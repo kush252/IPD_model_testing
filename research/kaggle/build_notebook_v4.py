@@ -93,6 +93,48 @@ def main():
             print("cell %s does not compile: %s" % (name, e))
             return 1
 
+    # ── undefined-name check over the CONCATENATED notebook ─────────────────
+    # compile() per cell is not enough. It accepts any name that is spelled
+    # correctly, because a NameError is a runtime event -- which is how the v4
+    # run errored AFTER training and eval both succeeded, on an `NL` that
+    # existed only in the generator's scope. It is also how the v2 run lost a
+    # session, to a cell referencing a variable a replaced cell used to define.
+    #
+    # Both are the same bug class and both are caught by linting the cells
+    # JOINED, in execution order: that is the namespace the kernel actually
+    # builds. Linting cells separately would report every legitimate cross-cell
+    # global (DATA and OUT from the guard cell) as undefined and the real
+    # findings would be lost in the noise.
+    joined = []
+    for s in sources:
+        # notebook magics are not Python; comment them out for the lint only
+        joined.append("".join(
+            ("#MAGIC " + ln) if ln.lstrip().startswith("!") else ln
+            for ln in s.splitlines(keepends=True)))
+    blob = (chr(10).join(joined))
+    try:
+        from pyflakes.api import check
+        from pyflakes.reporter import Reporter
+    except ImportError:
+        print("WARNING: pyflakes not installed, skipping the undefined-name "
+              "check. pip install pyflakes -- this check has caught two "
+              "session-wasting bugs.")
+    else:
+        import io as _io
+        _out, _err = _io.StringIO(), _io.StringIO()
+        check(blob, "notebook", Reporter(_out, _err))
+        bad = [ln for ln in _out.getvalue().splitlines()
+               if "undefined name" in ln]
+        if bad:
+            print("FATAL: undefined names in the assembled notebook.")
+            print("These would raise NameError on Kaggle, after the GPU time "
+                  "is already spent:")
+            for ln in bad:
+                print("   " + ln)
+            return 1
+        print("undefined-name check: clean (pyflakes over %d joined cells)"
+              % len(sources))
+
     nb = {
         "cells": [cell(s) for s in sources],
         "metadata": {"kernelspec": {"display_name": "Python 3",
