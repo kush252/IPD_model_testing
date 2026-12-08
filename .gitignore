@@ -121,3 +121,9 @@ research/dryrun_out*.txt
 research/lr_*.txt
 research/live_run_results.json
 scratch_live/
+fine_tune_tool_head/
+research/tool_head_*.json
+research/probe_latency.json
+research/cputrain/
+research/arg_extract_report.json
+research/train_tool_head.log
