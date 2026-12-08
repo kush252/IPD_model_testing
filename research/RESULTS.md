@@ -463,3 +463,131 @@ model is near-perfect with one where it has no skill, and the under-tested slice
 ```
 Both exit non-zero on any leakage, contradiction or unknown-tool condition, so a clean
 exit is itself a check.
+
+---
+
+# Retrain on the expanded dataset: the gap closes, and a new one opens
+
+Run of 2026-12-08, `laya-router-cat-v2`, 240 s on a Kaggle T4. Same recipe as before
+(laya 0.4.6, 4 epochs, `micro_batch=8`, `grad_accum=8`, `loss="rlcd"`), the only change
+being the data: `cat_train.csv` 1,045 → 1,722 rows, state-conditioned share 18.4% →
+36.9%. Scored by `research/kaggle/cell5_eval_v3.py` on the 417-row bench.
+
+**These figures are the Kaggle run's own output, transcribed. They have not yet been
+independently re-scored locally the way the previous checkpoint was** (see
+"Independent verification" above). Until that is done they carry the same status as the
+0.943 did before it was checked.
+
+| slice | n | majority | before | after | Δ |
+|---|---|---|---|---|---|
+| overall accuracy | 417 | 0.245 | 0.946 \* | **0.976** | — \* |
+| overall macro-F1 | 417 | — | 0.943 \* | **0.978** | — \* |
+| empty-`DONE:` | 265 | 0.226 | 0.961 | **0.989** | +0.028 |
+| **`STEP`** | 115 | 0.513 | **0.530** | **0.939** | **+0.409** |
+| all stateful (depth ≥ 1) | 152 | 0.388 | — | 0.954 | — |
+| per-axis minimal pairs | 50 | — | 0.912 | **0.940** | +0.028 |
+| axes fully correct | 7 | — | 5/7 | **6/7** | +1 |
+
+\* Not comparable. The before-figures were measured on the old 257-row bench; the new
+bench is depth-stratified and 417 rows. Only the slice rows compare like with like.
+
+The headline claim the dataset work was meant to support holds: the state-conditioned
+slice went from **no skill** (0.530 against a 0.513 majority) to **0.939 against the
+same 0.513 majority**. Accuracy no longer decays with depth — 0.989 / 0.929 / 1.000 at
+depths 0 / 1 / 2. Depths 3 and 4 are 100% `interaction` and are not evidence of
+anything; the eval cell labels them as such.
+
+The old failure mode is gone. Predicted-to-gold ratios are now 0.93–1.07 across all
+five classes, against `application` 2.03× and `interaction` 0.40× before.
+
+## Caveat that has to travel with the 0.939
+
+**68% of the clauses in composed bench goals appear verbatim as a clause in some
+training goal** (151 of 222; measured by splitting on the nine connectors in
+`compose_multistep.py`). Zero whole goals overlap and the family split is clean — the
+*sequences* are genuinely unseen — but the building blocks are mostly shared, because
+train and bench rows come from the same 33-intent, 202-phrasing bank.
+
+So 0.939 supports a specific claim: *given clause vocabulary it has seen, recombined
+into sequences it has not, the router picks the right next category.* That is
+compositional generalisation over known primitives, which is a real result and the one
+the architecture needs. It is **not** evidence that the router handles unfamiliar
+phrasing in multi-step context. Only externally authored goals can show that, and the
+488 WAA/OSWorld rows in `research/external/out/review_desktop.csv` are still unreviewed.
+
+## The 10 errors are 2 problems, and one of them is self-inflicted
+
+Seven of the ten are a single transition, six of them at confidence 0.90–0.94:
+
+```
+gold=browser pred=interaction  'run notepad via cmd, and then visit https://github.com'
+                               DONE: 1. open_application_cmd -> OK
+gold=browser pred=interaction  'search for the weather in mumbai then open youtube'
+                               DONE: 1. search_browser -> OK
+```
+
+The cause is in the training data, and `compose_multistep.py` put it there. Counting
+what category follows each opener in `cat_train.csv`:
+
+| last completed tool | n | what comes next |
+|---|---|---|
+| `open_application_cmd` | 46 | `interaction` **46/46 — 100%** |
+| `open_app` | 82 | `interaction` 77, `browser` 5 |
+| `open_application_gui` | 52 | `interaction` 44, `browser` 8 |
+| `search_browser` | 47 | `interaction` 37, `application` 7, `browser` 3 |
+
+`open_url` is the thinnest browser continuation in training — 19 rows of 158 — and it
+is the only one that fails. The `NEEDS_WINDOW` constraint in the composer says a
+keyboard or mouse action must follow an opener, so the generator never produced
+"open an app, then navigate to a URL" and the model learned that it cannot happen.
+
+This is the **mirror image of the original defect**. Before, the router ignored the
+history and answered from the goal's first action. Now it over-trusts the transition
+prior and ignores an explicit remaining clause in the goal. Same underlying failure to
+balance the two signals, pointing the other way. It also explains the one axis still
+failing, `url_vs_app` at 8/11 — the same confusion, measured a second way.
+
+The remaining three errors are one labelling dispute, not model error:
+
+```
+gold=application pred=file_explorer  'bring up file explorer'   conf 0.67
+gold=application pred=file_explorer  'brnig up file explorer'   conf 0.55
+gold=application pred=file_explorer  'pls bring up file explorer?'  conf 0.58
+```
+
+Gold says `application` because launching File Explorer is `open_app`. The model says
+`file_explorer`. This is the unresolved `open_app` vs `file_explorer` convention
+question, now costing measurable accuracy. The low confidence (0.55–0.67) suggests the
+model finds it genuinely ambiguous too. **Settle the convention before counting these
+as errors.**
+
+## Finding 1 is not resolved — it is untestable at this error rate
+
+The threshold sweep reports "lowest threshold with ≤10% error and ≥50% coverage: 0.00".
+That is degenerate: overall accuracy is 0.976, so *every* threshold clears a 10% error
+bar, and the sweep selects the one with the most coverage. **0.00 means never abstain.**
+It is not a fitted gate.
+
+Confidence separation did improve, 0.059 → 0.123 (mean 0.932 when right, 0.808 when
+wrong), but that is computed over **10 wrong rows**. No threshold conclusion should be
+drawn from it. Laya's own `temperature` for this run is 4.776 and its calibration
+metrics (ECE 0.004) are `is_held_out: False`, in-sample over 172 items — good practice
+to note, not evidence.
+
+Abstention still has to come from an `out_of_scope` **class**, which the dataset does
+not contain. `cat6`'s sixth class is `goal_complete` — termination — which is a
+different decision.
+
+## What to do next, in order
+
+1. **Re-score the checkpoint locally**, as was done for the previous one, before any of
+   these numbers are quoted outside this file.
+2. **Fix the `open_url` gap.** Relax `NEEDS_WINDOW` in `compose_multistep.py` so an
+   opener can be followed by navigation, and add explicit "open X, then go to `<URL>`"
+   chains. This is the highest-value data change and it is small.
+3. **Settle `open_app` vs `file_explorer`**, and `search_vs_research`, as conventions.
+   Three of ten errors are the first one.
+4. **Review the 488 external rows.** They are now the only way to test the thing the
+   68% clause-overlap figure says is untested.
+5. Deepen bench at depth ≥ 3 with non-`interaction` endings, so the depth trend stays
+   readable past depth 2.
