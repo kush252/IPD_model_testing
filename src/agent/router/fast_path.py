@@ -39,13 +39,52 @@ goal with arg_extract, and only call the planner when either step declines.
 
 WHY THIS IS ALLOWED TO BE WRONG RARELY, AND MUST NEVER BE WRONG SILENTLY
 ------------------------------------------------------------------------
-Three independent gates, all of which must pass:
+Four gates, all of which must pass:
 
+  0. the tool is not in NEVER_FAST -- blast radius, see below
   1. the tool head's confidence clears FAST_PATH_CONFIDENCE
   2. arg_extract returns arguments (it returns None when unsure; measured
      precision 1.000 at 0.608 coverage over 2,775 rows -- 1352/1352 scored
      extractions correct)
   3. the 5-way category head agrees with the tool's registry category
+
+GATE 1 DOES NOT DO WHAT IT LOOKS LIKE IT DOES. It was written as a safety
+mechanism on the assumption that deferring is the safe choice. It is not: the
+gate does not choose between acting and not acting, it chooses between this
+head and the PLANNER, and the planner errs too.
+
+research/probe_head_vs_planner.py put the same GOAL/DONE states to both on 70
+bench rows:
+
+    tool head    67/70 (0.957)    ~0.4 s/step
+    planner      38/70 (0.543)    28.9 s/step
+    discordant: head right on 30, planner right on 1, exact p = 0.0000
+
+So on this bench, every deferral is a coin-flip DOWN in accuracy as well as
+~28 s of latency. Sweeping the threshold over those paired rows, the
+accuracy-optimal value is 0.0 -- never defer -- and no setting beats it. A gate
+that paid off would have to sit above the one row the head got wrong and the
+planner right (confidence 0.7954) and below every row the head got right and
+the planner wrong (lowest 0.1002). Those sets overlap, so no threshold exists.
+Crediting the planner every defensible-alternative row leaves it 3-for-24
+against. The threshold is kept env-tunable and the default is left strict, but
+it is NOT the safety argument and must not be cited as one.
+
+GATE 0 IS THE SAFETY ARGUMENT. What a confidence number cannot express is that
+being wrong costs different amounts for different tools. A wrong open_url costs
+a browser tab; a wrong organize_files moves a directory; a wrong press_hotkey
+does whatever the focused window does with that chord. Gate 0 declines the
+irreversible and keyboard/mouse classes outright, whatever the confidence,
+which costs the planner's latency on 12.0% of bench steps (81/677) and leaves
+68.2% on the fast path.
+
+The honest reason to prefer this to a threshold: the head's only
+injection-class error on the paired sample was press_hotkey -> press_key at
+0.7954, caught today only because 0.90 happens to sit above it. That is luck,
+not a guarantee, and the accuracy-optimal threshold would spend it. Note also
+that the paired sample held just 2 irreversible rows, so it does NOT license a
+claim that the head is safe on them -- that absence of evidence is itself a
+reason for gate 0 rather than against it.
 
 Gate 3 is the interesting one, and HOW MUCH it is worth depends on which tool
 head is loaded:
@@ -110,10 +149,36 @@ from typing import Any, Dict, Optional
 from src.agent.router.state_format import render_state
 from src.agent.router.arg_extract import extract_args
 
-#: Below this, defer. Set from the tool head's own gate sweep once trained; the
-#: default is deliberately strict because the cost of being wrong is an action
-#: taken on the user's desktop, while the cost of deferring is ~26 s.
+#: Below this, defer. MEASURED, and the measurement says a confidence gate
+#: cannot do the job it was added for -- see GATE 1 in the module docstring.
+#: Kept as an env-tunable escape hatch, not as the safety argument.
 FAST_PATH_CONFIDENCE = float(os.environ.get("FAST_PATH_CONFIDENCE", "0.90"))
+
+#: GATE 0, and the only gate with a defensible safety story. A confidence
+#: number cannot distinguish "wrong, costs a browser tab" from "wrong, moves
+#: 200 files"; the tool name can.
+#:
+#: Being wrong once here is not bounded by being wrong once. organize_files
+#: moves a whole directory. The keyboard tools are worse than irreversible:
+#: their effect is decided by whatever window has focus, so a wrong press_hotkey
+#: is not a wrong keystroke but an arbitrary action in an unknown application.
+#:
+#: This is not hypothetical. The head's only injection-class error on the
+#: paired sample was press_hotkey -> press_key at confidence 0.7954 -- which
+#: today's 0.90 threshold happens to catch, and which the accuracy-optimal
+#: threshold would not. Gating the class removes the dependence on that luck.
+IRREVERSIBLE = {"send_email", "delete_item", "move_file", "rename_file",
+                "organize_files", "create_event"}
+INJECTION = {"type_text", "press_key", "press_hotkey", "click",
+             "double_click", "right_click", "move_mouse"}
+
+#: arg_extract.DEFER already declines most of the above, for its own reason
+#: (two-path operations are not inferable from one sentence). It does NOT
+#: decline organize_files, type_text, press_key or press_hotkey, whose
+#: arguments are perfectly extractable -- extractability was never the
+#: question. Naming the policy here keeps it independent of that module's
+#: argument reasoning, so neither can quietly widen the other.
+NEVER_FAST = IRREVERSIBLE | INJECTION
 
 ENABLED = os.environ.get("FAST_PATH", "1") not in ("0", "", "false", "False")
 
@@ -137,7 +202,8 @@ _loaded = False
 #: increments exactly one of these, which is the only way to tell "the fast path
 #: covered 20% of steps" from "the fast path was never asked".
 STATS = {"asked": 0, "taken": 0, "no_head": 0, "low_conf": 0, "no_args": 0,
-         "category_disagree": 0, "goal_complete": 0, "error": 0}
+         "category_disagree": 0, "goal_complete": 0, "error": 0,
+         "consequence": 0}
 
 
 def _load():
@@ -204,6 +270,15 @@ def next_action(goal: str, history) -> Optional[Dict[str, Any]]:
         STATS["goal_complete"] += 1
         return None
 
+    if tool in NEVER_FAST:
+        # Gate 0: blast radius, not confidence. Deferring costs the planner's
+        # latency on ~12% of steps and bounds what a wrong answer can do.
+        STATS["consequence"] += 1
+        print("[FastPath] %s is %s -> planner (conf was %.3f)"
+              % (tool, "irreversible" if tool in IRREVERSIBLE else "injection",
+                 conf))
+        return None
+
     if conf < FAST_PATH_CONFIDENCE:
         STATS["low_conf"] += 1
         print("[FastPath] %s at %.3f < %.2f -> planner"
@@ -251,12 +326,12 @@ def report() -> str:
     if not s["asked"]:
         return "[FastPath] never asked"
     deferred = (s["low_conf"] + s["no_args"] + s["category_disagree"]
-                + s["goal_complete"] + s["error"])
-    line = ("[FastPath] taken %d/%d (%.0f%%) | low-conf %d | no-args %d | "
-            "category-disagree %d | goal_complete %d | error %d"
+                + s["goal_complete"] + s["error"] + s["consequence"])
+    line = ("[FastPath] taken %d/%d (%.0f%%) | consequence %d | low-conf %d | "
+            "no-args %d | category-disagree %d | goal_complete %d | error %d"
             % (s["taken"], s["asked"], 100.0 * s["taken"] / s["asked"],
-               s["low_conf"], s["no_args"], s["category_disagree"],
-               s["goal_complete"], s["error"]))
+               s["consequence"], s["low_conf"], s["no_args"],
+               s["category_disagree"], s["goal_complete"], s["error"]))
     # If these do not reconcile, a return path is not counted and the coverage
     # figure above is wrong -- say so rather than printing a tidy lie.
     if s["taken"] + deferred != s["asked"]:
@@ -266,4 +341,5 @@ def report() -> str:
 
 
 __all__ = ["next_action", "available", "report", "STATS",
-           "FAST_PATH_CONFIDENCE", "ENABLED"]
+           "FAST_PATH_CONFIDENCE", "ENABLED",
+           "NEVER_FAST", "IRREVERSIBLE", "INJECTION"]
