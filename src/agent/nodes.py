@@ -1,10 +1,12 @@
+import json
 import os
 import re
 from . import config
 from .state import AgentState
 from .router.brain import (categorize_with_laya, select_tool_with_laya,
-                           router_is_finetuned)
+                           router_is_finetuned, peek_category)
 from .router.parser import parse_request
+from src.tools.registry import get_tool_category
 
 # ── E-mail triage safety ─────────────────────────────────────────────────────
 # Triage replies autonomously by design. A reply is still only sent once it has passed
@@ -440,6 +442,77 @@ def categorize_request_node(state: AgentState) -> AgentState:
         print(f"[Router] note: parser said '{parser_hint}', Laya said '{category}'")
     print(f"[Laya] category='{category}'")
     return {"category": category}
+
+
+# ── Router cross-check ───────────────────────────────────────────────────────
+# When the planner emits a tool, the graph goes straight to execute_tool and the
+# router is never consulted. That makes the fine-tuned checkpoint nearly dead code
+# in autoregressive mode, where LFM2.5 returns a native tool call most steps.
+#
+# This node does NOT change what runs. It asks the router the same question the
+# planner just answered, records whether they agree, and gets out of the way. One
+# extra forward pass per step (~0.4 s on CPU, negligible on GPU) buys a dataset of
+# how often a 2.6B autoregressive planner and a 0.976 single-pass router disagree
+# -- which is the evidence needed to decide whether the router should become
+# authoritative, and is a result in its own right.
+#
+# ROUTER_CROSSCHECK=0 turns it off.
+ROUTER_CROSSCHECK = os.environ.get("ROUTER_CROSSCHECK", "1") not in (
+    "0", "", "false", "False")
+
+
+def router_crosscheck_node(state: AgentState) -> AgentState:
+    """Compare the planner's tool choice against the router. Changes nothing.
+
+    Returns {} always: the planner's tool executes either way. Every failure mode
+    is swallowed -- a measurement that can break a run is worse than no
+    measurement.
+    """
+    if not ROUTER_CROSSCHECK or not router_is_finetuned():
+        return {}
+
+    tool = state.get("selected_tool")
+    if not tool or tool == "goal_complete":
+        return {}
+
+    try:
+        planner_cat = get_tool_category(tool)
+        if planner_cat is None:
+            # A tool the registry does not own -- invented, or renamed since.
+            print(f"[Crosscheck] '{tool}' is not a registry tool; skipping")
+            return {}
+
+        goal = state.get("goal") or state.get("request", "")
+        run_folder = state.get("run_folder", "")
+        history = get_all_steps(run_folder) if run_folder else []
+
+        router_cat, conf = peek_category(goal, history)
+        if router_cat is None:
+            return {}
+
+        agree = router_cat == planner_cat
+        print("[Crosscheck] planner=%s (%s) | router=%s (%.3f) | %s"
+              % (planner_cat, tool, router_cat, conf,
+                 "agree" if agree else "DISAGREE"))
+
+        if run_folder:
+            rec = {
+                "step": state.get("step_count", 0) + 1,
+                "goal": goal,
+                "history_depth": len(history),
+                "planner_tool": tool,
+                "planner_category": planner_cat,
+                "router_category": router_cat,
+                "router_confidence": round(conf, 4),
+                "agree": agree,
+            }
+            path = os.path.join(run_folder, "router_crosscheck.jsonl")
+            with open(path, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        print(f"[Crosscheck] skipped ({exc})")
+
+    return {}
 
 
 #: A Windows path, quoted or bare: D:\temp, "C:\Program Files\x", .\reports

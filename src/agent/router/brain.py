@@ -222,6 +222,40 @@ def router_is_finetuned() -> bool:
     """
     return FINETUNED
 
+
+def peek_category(goal: str, history=None, request: str = None):
+    """The router's own opinion, with NO SLM fallback. Returns (choice, confidence).
+
+    Separate from categorize_with_laya on purpose. That function is allowed to hand
+    a low-confidence case to the SLM, which is right when something is about to be
+    executed on the answer. A cross-check wants the router's unaided judgement --
+    routing through the fallback would compare the planner against the SLM instead
+    of against the model being evaluated.
+
+    Returns (None, 0.0) if no router is loaded or the call fails. A measurement
+    must never be able to break a run.
+    """
+    if not laya_router:
+        return None, 0.0
+    try:
+        if FINETUNED:
+            text = render_state(goal, history)
+            questions, qid = LAYA_QUESTIONS, "label"
+        else:
+            text = request or goal
+            questions = {"category": {"type": "choice",
+                                      "instructions": "You are routing a user request "
+                                                      "to the correct system. Choose the "
+                                                      "single best category for this "
+                                                      "request.",
+                                      "criteria": CATEGORY_CRITERIA}}
+            qid = "category"
+        answer = laya_router.predict(text, questions)["answers"][qid]
+        return answer["choice"], float(answer.get("confidence", 1.0))
+    except Exception as exc:
+        print(f"[Router] peek failed: {exc}")
+        return None, 0.0
+
 def categorize_with_laya(request: str, goal: str = None, history=None) -> str:
     """
     Routes to one of: browser / application / interaction / research / file_explorer.

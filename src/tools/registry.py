@@ -159,3 +159,22 @@ def get_slm_tool_schemas() -> list:
         {"type": "function", "function": {"name": "get_file_metadata", "description": "Gets metadata for a file, including size (bytes) and modification time.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}},
         {"type": "function", "function": {"name": "delete_item", "description": "Deletes a file or an empty directory.", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}}}
     ]
+
+
+# ── Reverse index: tool -> category ──────────────────────────────────────────
+# Built once at import. Used by the router cross-check to turn the planner's tool
+# choice into the category the router can be compared against.
+_TOOL_CATEGORY = {
+    tool: category
+    for category, data in TOOLS_REGISTRY.items()
+    for tool in data["tools"]
+}
+
+
+def get_tool_category(tool_name: str):
+    """Category owning `tool_name`, or None if it is not a registry tool.
+
+    Returns None for `goal_complete`, which is the planner's terminal sentinel
+    rather than a tool, and for anything a model invented.
+    """
+    return _TOOL_CATEGORY.get(tool_name)

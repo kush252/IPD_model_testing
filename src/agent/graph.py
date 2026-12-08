@@ -10,6 +10,7 @@ from .nodes import (
     interaction_tool_node,
     research_tool_node,
     file_explorer_tool_node,
+    router_crosscheck_node,
     execute_tool_node,
     save_step_node,
     verify_node,
@@ -42,9 +43,11 @@ def route_after_verify(state: AgentState) -> str:
 def route_after_plan(state: AgentState) -> str:
     if state.get("goal_satisfied"):
         return END
-    # If planner provided an exact tool and arguments, skip straight to execution!
+    # Planner gave an exact tool: still skip parse/categorize, but pass through
+    # the cross-check first. It records whether the router agrees and changes
+    # nothing, so execution is unaffected.
     if state.get("selected_tool"):
-        return "execute_tool"
+        return "router_crosscheck"
     return "parse"
 
 
@@ -82,13 +85,15 @@ def build_agent_graph() -> StateGraph:
     # ── Edges ───────────────────────────────────────────────────────────────
     workflow.add_node("research_node",      research_tool_node)
     workflow.add_node("file_explorer_node", file_explorer_tool_node)
+    workflow.add_node("router_crosscheck",  router_crosscheck_node)
 
     workflow.add_edge(START, "init_run")
     workflow.add_edge("init_run", "plan")
 
     # After planning: exit if planner says GOAL_COMPLETE, else go to parse or execute
     workflow.add_conditional_edges(
-        "plan", route_after_plan, {"parse": "parse", "execute_tool": "execute_tool", END: END}
+        "plan", route_after_plan,
+        {"parse": "parse", "router_crosscheck": "router_crosscheck", END: END}
     )
 
     workflow.add_edge("parse", "categorize")
@@ -112,6 +117,7 @@ def build_agent_graph() -> StateGraph:
     workflow.add_edge("interaction_node", "execute_tool")
     workflow.add_edge("research_node",    "execute_tool")
     workflow.add_edge("file_explorer_node", "execute_tool")
+    workflow.add_edge("router_crosscheck",  "execute_tool")
 
     def route_after_execute(state: AgentState) -> str:
         if state.get("selected_tool") == "get_unread_emails":
