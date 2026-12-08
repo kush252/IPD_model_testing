@@ -4,24 +4,24 @@
   "recovery_rows": true,
   "ambiguous_goals_excluded": 0,
   "goal_families": {
-    "train": 368,
+    "train": 373,
     "eval": 82,
-    "bench": 79,
+    "bench": 74,
     "total": 529
   },
   "rows": {
-    "cat_train": 2043,
-    "tool_train": 2043,
-    "done_train": 3274,
-    "cat6_train": 3274,
+    "cat_train": 2141,
+    "tool_train": 2141,
+    "done_train": 3404,
+    "cat6_train": 3404,
     "cat_eval": 442,
     "tool_eval": 442,
     "done_eval": 705,
     "cat6_eval": 705,
-    "cat_bench": 504,
-    "tool_bench": 504,
-    "done_bench": 791,
-    "cat6_bench": 791
+    "cat_bench": 406,
+    "tool_bench": 406,
+    "done_bench": 661,
+    "cat6_bench": 661
   },
   "leakage": {
     "family_overlap": 0,
@@ -30,11 +30,11 @@
   },
   "category_balance": {
     "train": {
-      "interaction": 483,
-      "file_explorer": 436,
-      "browser": 419,
-      "application": 405,
-      "research": 300
+      "interaction": 495,
+      "file_explorer": 458,
+      "application": 437,
+      "browser": 427,
+      "research": 324
     },
     "eval": {
       "interaction": 118,
@@ -44,11 +44,11 @@
       "research": 54
     },
     "bench": {
-      "application": 115,
-      "interaction": 111,
-      "browser": 99,
-      "file_explorer": 90,
-      "research": 89
+      "interaction": 99,
+      "browser": 91,
+      "application": 83,
+      "file_explorer": 68,
+      "research": 65
     }
   },
   "underpowered_classes": {
@@ -58,9 +58,9 @@
   "min_class_rows_for_reporting": 30,
   "checklist_types": {
     "train": {
-      "TERM": 1231,
-      "STEP": 688,
-      "MFT": 507,
+      "TERM": 1263,
+      "STEP": 753,
+      "MFT": 540,
       "INV_var": 339,
       "DIR_var": 176,
       "INV": 140,
@@ -78,10 +78,10 @@
       "DIR": 10
     },
     "bench": {
-      "TERM": 287,
-      "STEP": 178,
-      "MFT": 112,
+      "TERM": 255,
+      "STEP": 113,
       "INV_var": 90,
+      "MFT": 79,
       "INV": 41,
       "REC": 38,
       "DIR_var": 32,
@@ -90,16 +90,16 @@
   },
   "termination_balance": {
     "train": {
-      "continue": 2043,
-      "stop": 1231
+      "continue": 2141,
+      "stop": 1263
     },
     "eval": {
       "continue": 442,
       "stop": 263
     },
     "bench": {
-      "continue": 504,
-      "stop": 287
+      "continue": 406,
+      "stop": 255
     }
   },
   "repeats_goals_without_termination_row": 3,

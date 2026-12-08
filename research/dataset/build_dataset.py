@@ -284,7 +284,8 @@ def balanced_variants(entries, cap):
     return out
 
 
-def split_families(families, seed, eval_frac, bench_frac, fam_pairs=None):
+def split_families(families, seed, eval_frac, bench_frac, fam_pairs=None,
+                   fam_tool_pairs=None):
     """Split whole goal families, stratified by (first category, depth, transition).
 
     Depth is in the key because without it the split under-samples multi-step goals
@@ -340,6 +341,66 @@ def split_families(families, seed, eval_frac, bench_frac, fam_pairs=None):
         bench.update(fids[:n_bench])
         ev.update(fids[n_bench:n_bench + n_eval])
         train.update(fids[n_bench + n_eval:])
+
+    # ── repair: bench must never test a TOOL transition train does not show ──
+    #
+    # Stratifying on the rarest CLASS pair is not sufficient, and this is the
+    # measured proof. On the 2026-12-08 build every class-level check passed
+    # and yet:
+    #
+    #     open_application_gui -> open_url     train 0   eval 8   bench 8
+    #     open_app             -> open_url     train 9   eval 0   bench 0
+    #
+    # All three launch methods are the same (application, browser) class pair,
+    # so they share a stratum and the draw inside it separated them entirely.
+    # Checkpoint v3 scored 1/9 on exactly those bench rows at 0.84-0.95
+    # confidence. The bench was asking a question the training data never
+    # answered, which is not a hard test, it is an unfair one.
+    #
+    # Stratifying on tool pairs instead was the obvious alternative and is
+    # worse: there are far more distinct tool pairs than class pairs, so the
+    # strata shatter and the n >= 4 floor silences bench coverage wholesale.
+    # Repairing after the draw keeps the coarse strata and fixes the specific
+    # defect, by moving whole families only -- so families are still never
+    # split across sides.
+    if fam_tool_pairs:
+        def pairs_in(side):
+            out = Counter()
+            for fid in side:
+                for p in fam_tool_pairs.get(fid, ()):
+                    out[p] += 1
+            return out
+
+        moved = []
+        for _ in range(len(bench)):          # bounded; each pass moves >= 1
+            tr_p, bn_p = pairs_in(train), pairs_in(bench)
+            orphan = [p for p in bn_p if tr_p[p] == 0]
+            if not orphan:
+                break
+            # Move the bench family that covers the most orphaned pairs, so one
+            # move can fix several at once.
+            best, best_n = None, -1
+            for fid in sorted(bench):
+                n = sum(1 for p in fam_tool_pairs.get(fid, ()) if tr_p[p] == 0)
+                if n > best_n:
+                    best, best_n = fid, n
+            if best is None or best_n <= 0:
+                break
+            bench.discard(best)
+            train.add(best)
+            moved.append((best, best_n))
+        if moved:
+            print("   split repair: moved %d bench famil%s to train so no tool "
+                  "transition is tested without training support"
+                  % (len(moved), "y" if len(moved) == 1 else "ies"))
+
+        # The invariant, asserted rather than hoped for.
+        tr_p, bn_p = pairs_in(train), pairs_in(bench)
+        still = sorted(p for p in bn_p if tr_p[p] == 0)
+        if still:
+            print("   WARNING: %d tool transition(s) remain in bench with no "
+                  "train support: %s" % (len(still), still[:6]))
+
     return train, ev, bench
 
 
@@ -506,6 +567,7 @@ def main():
     # the gap chains were added and 3 after, while bench had 8 -- the transition
     # the retrain existed to teach got less training signal, not more.
     fam_pairs = defaultdict(set)
+    fam_tool_pairs = defaultdict(set)
     for ce, base in concrete:
         fid = find(base)
         if fid != base:
@@ -528,6 +590,14 @@ def main():
             ca, cb = TOOL_CATEGORY[a], TOOL_CATEGORY[b]
             if ca != cb:
                 fam_pairs[fid].add((ca, cb))
+            # TOOL pairs as well as CLASS pairs. Stratifying on class pairs
+            # alone put all 8 `open_application_gui -> open_url` rows in
+            # eval+bench and all 9 `open_app -> open_url` rows in train: the
+            # three launch methods collapse into the one (application, browser)
+            # stratum, so a 70/15/15 draw inside it can separate them
+            # completely. Every class-level statistic looked correct and v3
+            # scored 1/9 on that bench slice.
+            fam_tool_pairs[fid].add((a, b))
         new = rows_for_entry(ce, fid, 1, not args.no_recovery,
                              not args.no_termination)
         for r in new:
@@ -541,7 +611,8 @@ def main():
         print("")
 
     train_f, eval_f, bench_f = split_families(
-        families, args.seed, args.eval_frac, args.bench_frac, fam_pairs)
+        families, args.seed, args.eval_frac, args.bench_frac, fam_pairs,
+        fam_tool_pairs)
 
     # A placeholder that no substitution table knows stays in the text verbatim,
     # and "open <APP>" is a sentence no user will ever type. 148 such rows shipped

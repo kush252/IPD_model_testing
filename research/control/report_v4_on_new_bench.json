@@ -1,0 +1,658 @@
+{
+ "n_bench": 504,
+ "overall_acc": 0.9762,
+ "overall_macro_f1": 0.9754,
+ "empty_done": {
+  "n": 288,
+  "acc": 1.0,
+  "majority": 0.2604,
+  "prev": 0.989
+ },
+ "step": {
+  "n": 178,
+  "acc": 0.9326,
+  "macro_f1": 0.7886,
+  "majority": 0.4494,
+  "prev": 0.939
+ },
+ "by_depth": {
+  "0": {
+   "n": 288,
+   "acc": 1.0,
+   "majority": 0.2604
+  },
+  "1": {
+   "n": 133,
+   "acc": 0.9173,
+   "majority": 0.3233
+  },
+  "2": {
+   "n": 52,
+   "acc": 0.9808,
+   "majority": 0.4231
+  },
+  "3": {
+   "n": 28,
+   "acc": 1.0,
+   "majority": 1.0
+  },
+  "4": {
+   "n": 3,
+   "acc": 1.0,
+   "majority": 1.0
+  }
+ },
+ "per_axis": {
+  "about_vs_inside": 1.0,
+  "all_vs_files_only": 1.0,
+  "key_vs_capture": 1.0,
+  "launch_method": 1.0,
+  "search_vs_research": 1.0,
+  "url_vs_app": 1.0,
+  "web_vs_disk": 1.0,
+  "whats_in_what": 1.0
+ },
+ "per_axis_pooled": 1.0,
+ "axes_fully_correct": 8,
+ "axes_total": 8,
+ "pred_distribution": {
+  "application": 115,
+  "interaction": 112,
+  "browser": 92,
+  "research": 88,
+  "file_explorer": 97
+ },
+ "gold_distribution": {
+  "application": 115,
+  "interaction": 111,
+  "browser": 99,
+  "research": 89,
+  "file_explorer": 90
+ },
+ "threshold_candidate": 0.0,
+ "conf_separation": 0.2562,
+ "gap": {
+  "n": 171,
+  "acc": 0.9415,
+  "majority": 0.3567
+ },
+ "same": {
+  "n": 45,
+  "acc": 0.9556,
+  "majority": 0.4222
+ },
+ "gap_pairs": {
+  "application->browser": [
+   0,
+   8
+  ],
+  "application->file_explorer": [
+   8,
+   8
+  ],
+  "application->interaction": [
+   50,
+   50
+  ],
+  "application->research": [
+   8,
+   8
+  ],
+  "browser->application": [
+   6,
+   6
+  ],
+  "browser->file_explorer": [
+   8,
+   8
+  ],
+  "browser->interaction": [
+   10,
+   11
+  ],
+  "file_explorer->application": [
+   8,
+   8
+  ],
+  "file_explorer->browser": [
+   16,
+   16
+  ],
+  "interaction->application": [
+   12,
+   13
+  ],
+  "research->application": [
+   13,
+   13
+  ],
+  "research->browser": [
+   18,
+   18
+  ],
+  "research->file_explorer": [
+   4,
+   4
+  ]
+ },
+ "transition_counts": {
+  "none": 288,
+  "gap": 171,
+  "same": 45
+ },
+ "unmapped_tools": [],
+ "opener_vs_continuation": {
+  "application": {
+   "opener": {
+    "n": 75,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 40,
+    "acc": 0.975
+   }
+  },
+  "browser": {
+   "opener": {
+    "n": 56,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 43,
+    "acc": 0.814
+   }
+  },
+  "file_explorer": {
+   "opener": {
+    "n": 64,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 26,
+    "acc": 0.9615
+   }
+  },
+  "interaction": {
+   "opener": {
+    "n": 31,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 80,
+    "acc": 0.9875
+   }
+  },
+  "research": {
+   "opener": {
+    "n": 62,
+    "acc": 1.0
+   },
+   "continuation": {
+    "n": 27,
+    "acc": 0.963
+   }
+  }
+ },
+ "open_url": {
+  "opener": {
+   "n": 7,
+   "acc": 1.0
+  },
+  "continuation": {
+   "n": 9,
+   "acc": 0.1111,
+   "errors": 8
+  },
+  "v2_continuation_errors": 7
+ },
+ "by_position": {
+  "single": {
+   "n": 204,
+   "acc": 0.9951
+  },
+  "first": {
+   "n": 116,
+   "acc": 1.0
+  },
+  "middle": {
+   "n": 96,
+   "acc": 0.8854
+  },
+  "last": {
+   "n": 88,
+   "acc": 1.0
+  }
+ },
+ "tool_position": {
+  "click": {
+   "single": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "copy_file": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "create_event": {
+   "single": {
+    "n": 2,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "create_folder": {
+   "single": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 2,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": null
+  },
+  "delete_item": {
+   "single": null,
+   "first": null,
+   "middle": null,
+   "last": {
+    "n": 2,
+    "acc": 1.0
+   }
+  },
+  "double_click": {
+   "single": {
+    "n": 2,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 3,
+    "acc": 1.0
+   }
+  },
+  "get_all_file_names": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 6,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": null
+  },
+  "get_file_metadata": {
+   "single": {
+    "n": 8,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "get_mouse_position": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "get_unread_emails": {
+   "single": {
+    "n": 20,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "get_upcoming_events": {
+   "single": {
+    "n": 9,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 6,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "last": null
+  },
+  "list_directory": {
+   "single": {
+    "n": 13,
+    "acc": 0.9231
+   },
+   "first": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 2,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 16,
+    "acc": 1.0
+   }
+  },
+  "list_research": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": null
+  },
+  "move_file": {
+   "single": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "move_mouse": {
+   "single": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "open_app": {
+   "single": {
+    "n": 18,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 16,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 1,
+    "acc": 0.0
+   },
+   "last": {
+    "n": 5,
+    "acc": 1.0
+   }
+  },
+  "open_application_cmd": {
+   "single": {
+    "n": 17,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 12,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 20,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 2,
+    "acc": 1.0
+   }
+  },
+  "open_application_gui": {
+   "single": null,
+   "first": {
+    "n": 12,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 12,
+    "acc": 1.0
+   },
+   "last": null
+  },
+  "open_folder": {
+   "single": {
+    "n": 1,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "open_url": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 8,
+    "acc": 0.0
+   },
+   "last": {
+    "n": 1,
+    "acc": 1.0
+   }
+  },
+  "organize_files": {
+   "single": {
+    "n": 15,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "press_hotkey": {
+   "single": {
+    "n": 5,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": {
+    "n": 5,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 10,
+    "acc": 1.0
+   }
+  },
+  "press_key": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": {
+    "n": 2,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 15,
+    "acc": 1.0
+   }
+  },
+  "read_research": {
+   "single": {
+    "n": 9,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": {
+    "n": 13,
+    "acc": 0.9231
+   },
+   "last": {
+    "n": 6,
+    "acc": 1.0
+   }
+  },
+  "rename_file": {
+   "single": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "research_topic": {
+   "single": {
+    "n": 12,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 37,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": {
+    "n": 8,
+    "acc": 1.0
+   }
+  },
+  "right_click": {
+   "single": {
+    "n": 5,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  },
+  "search_browser": {
+   "single": {
+    "n": 15,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 8,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 1,
+    "acc": 1.0
+   }
+  },
+  "search_files": {
+   "single": {
+    "n": 9,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": null
+  },
+  "send_email": {
+   "single": {
+    "n": 6,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 3,
+    "acc": 1.0
+   },
+   "middle": null,
+   "last": null
+  },
+  "take_screenshot": {
+   "single": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "first": {
+    "n": 4,
+    "acc": 1.0
+   },
+   "middle": {
+    "n": 8,
+    "acc": 0.875
+   },
+   "last": {
+    "n": 2,
+    "acc": 1.0
+   }
+  },
+  "type_text": {
+   "single": null,
+   "first": null,
+   "middle": {
+    "n": 17,
+    "acc": 1.0
+   },
+   "last": {
+    "n": 17,
+    "acc": 1.0
+   }
+  },
+  "wait_for_new_email": {
+   "single": {
+    "n": 6,
+    "acc": 1.0
+   },
+   "first": null,
+   "middle": null,
+   "last": null
+  }
+ },
+ "mid_goal_unmeasured_tools": [
+  "get_all_file_names",
+  "get_file_metadata",
+  "get_unread_emails",
+  "organize_files",
+  "research_topic",
+  "search_files",
+  "send_email",
+  "wait_for_new_email"
+ ],
+ "mid_goal_failing_tools": [
+  [
+   "open_app",
+   0.0,
+   1
+  ],
+  [
+   "open_url",
+   0.0,
+   8
+  ]
+ ]
+}

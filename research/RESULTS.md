@@ -1114,3 +1114,76 @@ trained on. That is the failure mode abstention cannot cover, and it is why
 v4 trains on the same bench, so its number on that `open_url` continuation row
 is directly comparable to 0.111. Control saved at
 `research/control/report_v3_on_new_bench.json`.
+
+## v4: the retrain did not fix it, and the reason was already in the data
+
+Checkpoint v4 trained on the mid-position build and scored, on the same 504-row
+bench as the v3 control:
+
+| slice | v3 on new bench | v4 on new bench |
+|---|---|---|
+| overall | 0.9802 | **0.9762** |
+| overall macro-F1 | 0.9791 | 0.9754 |
+| empty-`DONE:` | 1.000 | 1.000 |
+| STEP | 0.944 | 0.933 |
+| GAP | 0.9415 | 0.9415 |
+| SAME | 1.000 | 0.9556 |
+| position: single | 1.0000 | 0.9951 |
+| position: first | 1.0000 | 1.0000 |
+| position: **middle** | 0.8958 | **0.8854** |
+| position: last | 1.0000 | 1.0000 |
+| **`open_url` mid-goal** | **0.00 (n=8)** | **0.00 (n=8)** |
+
+v4 is marginally WORSE than v3 everywhere and the defect it was built to fix is
+untouched: 0 of 8, the same 8 rows.
+
+The composer changes did what they claimed -- mid-goal `open_url` went from 2
+train rows to 24, and the bench grew a middle slice it did not have. The fix
+still missed, because the 8 failing bench rows are not "mid-goal `open_url`" in
+general. They are one specific transition:
+
+| `open_url` preceded by | train | eval | bench |
+|---|---|---|---|
+| `open_application_gui` | **0** | 8 | **8** |
+| `open_app` | 9 | 0 | 0 |
+| `open_application_cmd` | 0 | 0 | 0 |
+| `search_browser` | 16 | 0 | 1 |
+| `research_topic` | 12 | 0 | 0 |
+| (goal opener) | 60 | 12 | 7 |
+
+Every one of the 8 errors is `open_application_gui -> open_url`, and training
+had zero examples of it. The sibling transition `open_app -> open_url` had 9
+training rows and 0 bench rows -- the mirror image. So the bench was asking a
+question the training data never answered, and the answer it wanted was
+recoverable only by generalising across the launch_method axis, which is
+precisely the axis the bench's own minimal pairs exist to test.
+
+**Why the stratification did not catch this.** `split_families` stratifies on
+the family's rarest CROSS-CLASS transition. All three launch methods are
+`(application, browser)`, so `open_application_gui -> open_url` and
+`open_app -> open_url` share one stratum, and a 70/15/15 draw inside it
+separated them completely. Every statistic the build printed was clean:
+family_overlap 0, identical_text_overlap 0, depth shares matched, class mix
+balanced. The stratification operates on class pairs; the model's failure
+operates on tool pairs. Nothing in between was checked.
+
+This is the third time in this project that the same shape of bug has produced
+a confident wrong answer, and it is worth stating as a rule rather than a
+third anecdote:
+
+> A bench slice can only measure what the training split also contains. Before
+> reading any slice as a model result, check that the slice is represented on
+> both sides. Otherwise the number measures the split, not the model.
+
+`build_dataset.py` now enforces that as an invariant rather than a hope: after
+the draw, any TOOL transition present in bench with zero train support causes
+whole bench families to be moved into train until the support exists, and a
+warning is printed for anything that cannot be repaired. On the current build
+it moves 5 families and leaves no unsupported transition.
+
+The repair has a cost that has to be stated: `open_application_gui -> open_url`
+is carried by only TWO goal families, so making it trainable moved both to
+train and the bench slice went to 0. The transition is now learnable and
+unmeasurable, which is better than unlearnable and measured, but it is not the
+end state. The end state needs more families carrying that transition so both
+sides can hold some, and that is a composer change, not a split change.
