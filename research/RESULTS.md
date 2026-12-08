@@ -612,3 +612,222 @@ different decision.
    68% clause-overlap figure says is untested.
 5. Deepen bench at depth ≥ 3 with non-`interaction` endings, so the depth trend stays
    readable past depth 2.
+
+---
+
+# Checkpoint v3 — the diagnosis was wrong, and fixing it fixed the model
+
+Everything above this line describes checkpoint **v2** and the dataset it was trained
+on. This section covers **v3**, and it starts by retracting a claim made above.
+
+## The claim that was wrong
+
+The section "The 10 errors are 2 problems" reads v2's failures as a *transition*
+defect: the router "does not follow a goal's remaining clause once the first clause
+is done." Every later decision followed from that reading — the `GAP_TRANSITIONS`
+table, the gap/same metric, the stratification work.
+
+It is not what the data says. `research/gap_v2_baseline.py` re-scores v2's own saved
+per-row predictions (`fine_tune_output/preds_bench_v3.csv`) on a transition metric —
+no GPU, no re-inference, exactly reproducible:
+
+| v2 on the 417-row bench | n | acc | majority |
+|---|---|---|---|
+| GAP (the class changes) | 108 | **0.963** | 0.407 |
+| SAME (the class stays) | 44 | 0.932 | 0.386 |
+| none (empty `DONE:`) | 265 | 0.989 | 0.226 |
+
+v2 is **100% correct on 8 of its 9 gap pairs**. It switches class perfectly well.
+All ten of its errors are two unrelated things:
+
+- **7 rows** — `gold=browser`, `pred=interaction`, `tool=open_url`. Four of them
+  follow `open_application_cmd` (a class switch); **three follow `search_browser`,
+  which is `browser → browser` and not a class switch at all.** Six of the seven are
+  at confidence 0.90–0.94, so no abstention gate could have caught them.
+- **3 rows** — `"bring up file explorer"` and two typo variants, `axis=url_vs_app`.
+  An unsettled labelling convention, not a model error.
+
+Because three of the seven do not cross a class boundary, a transition metric puts
+them in the *wrong bucket* and cannot see them. The real shape is per-tool and
+positional: `open_url` was 19 of 158 browser continuations in v2's training data, so
+the model learned it as an **opener** and never as a **next action** — whatever
+preceded it. `research/probe_continuation.py` measures this directly and is the probe
+that should have been written first.
+
+## Two data bugs that would have made the retrain a no-op
+
+Both were invisible in every split statistic the build already printed
+(`family_overlap: 0`, `identical_text_overlap: 0`, depth shares matching).
+
+**1. The split did not stratify on the transition.** `split_families` keyed on
+`(first category, multi/single)`. Only a handful of families carry any given
+cross-class transition, so a 70/15/15 draw can put all of them in one split. Adding
+gap chains to teach `application → browser` took it from **13 train rows to 3, with 8
+in bench** — the exact opposite of the intent. Now stratified on the family's
+globally *rarest* transition as well. Keying on the whole transition set instead
+would shatter the strata into singletons, and a stratum of one family gets no bench
+row at all, which reintroduces the blind spot by another route.
+
+**2. Gap edges were added to the graph and then sampled away.** 12 edges produce 12
+length-2 chains out of 419 enumerated, and `by_len[L][:quota]` over a shuffled list
+keeps them at that few percent. Deep chains come from `authored_sequences` and contain
+none at all. **Adding an edge to the graph is not the same as putting it in the data.**
+Fixed three ways: `--gap-share 0.5` reserves half of each length quota,
+`--gap-per-family 4` gives those chains more phrasings (families stay whole, so the
+leakage guarantee is untouched), and `GAP_TRANSITIONS` is now closed over the
+interchangeable classes, 12 → 28 edges.
+
+That last one reverses a decision recorded in `compose_multistep.py` not to close the
+gap table. The old reasoning was that closure "would invent shapes no measurement
+asked for". Two things make that wrong for this table: it was **already half-closed by
+hand** (`(launch_app, visit_site)` written out once per opener), and what varies under
+closure here is the *method* axis — `app`/`cmd`/`menu`, `list`/`files-only` — not the
+intent. "List the files in D then open notepad" and "...then open notepad via cmd" are
+the same instruction, and `launch_method` is an axis the bench's own minimal pairs
+already test.
+
+Measured effect: `open_url` as a continuation went from **19/158 (12%) to 34/70
+(48.6%)**, and bench gained 10 `open_url` continuation rows — enough to detect the
+failure.
+
+## The result, as a controlled comparison
+
+The new bench is 408 rows, not 417, so v3-vs-v2 is not comparable as published.
+`research/run_eval_local.py` executes the eval cell **unmodified** against v2 on the
+**new** bench, which holds the bench fixed and leaves the training data as the only
+variable. Same recipe both sides: laya 0.4.6, 4 epochs, `rlcd`, seed 0.
+
+| slice | v2 | v3 | |
+|---|---|---|---|
+| overall accuracy | 0.907 | **0.995** | |
+| overall macro-F1 | 0.911 | **0.996** | |
+| empty-`DONE:` | 0.960 | **0.996** | |
+| **STEP** | 0.776 | **0.992** | |
+| STEP macro-F1 | 0.654 | **0.987** | |
+| GAP (class switch) | 0.795 | **1.000** | all 11 pairs 11/11 |
+| SAME (class stays) | 0.931 | **0.966** | went *up* — GAP was not bought here |
+| per-axis pooled | 0.919 | **1.000** | 5/5 axes vs 4/5 |
+| `open_url` as **opener** | 1.000 | 1.000 | |
+| `open_url` as **continuation** | **0.000** | **0.900** | v2: 0/10. v3: 9/10 |
+
+The `open_url` row is the whole result. v2 scored **15/15 as an opener and 0/10 as a
+continuation** — about as clean a confirmation of "learned positionally, not
+semantically" as a bench can give.
+
+Depth decay is gone: 0.996 / 0.991 / 1.000 at depths 0 / 1 / 2. Prediction skew is
+gone: every class within 1 of its gold count. Two independent Kaggle sessions at the
+same seed produced **identical values on all 21 report fields**, so this is
+determinism, not seed robustness — the same distinction recorded for v2.
+
+The three failures seen outside the bench are fixed in the live agent code path:
+
+| goal, first step already done | v2 | v3 |
+|---|---|---|
+| list files in `D:\Kush`, **then open notepad** | `file_explorer` 0.943 ✗ | `application` 0.944 ✓ |
+| notepad via cmd, **then github.com** | `interaction` 0.940 ✗ | `browser` 0.878 ✓ |
+| search weather, **then open youtube** | `interaction` ✗ | `browser` 0.764 ✓ |
+
+## Finding 1 is resolved — confidence is now a usable gate
+
+The two earlier attempts failed for opposite reasons: untrained, confidence carried no
+signal (separation 0.059); at v2, six of ten errors sat at 0.90–0.94, and a gate
+cannot catch a confidently wrong row.
+
+v3's two errors sit at **0.087 and 0.212**. Its lowest *correct* prediction sits at
+**0.514**. Separation **0.795**. So `(0.2123, 0.5140)` is an **empty band**, and every
+threshold inside it behaves identically: 99.5% coverage, zero errors accepted, zero
+correct rows needlessly rejected. `CONFIDENCE_THRESHOLD` is now **0.35**, near the
+band's middle, so it has margin on both sides rather than sitting on an observed value.
+
+0.72 was also costing *speed*: it fell above the lowest correct confidence, so ~2.2% of
+rows — all of them right — were being pushed into the SLM fallback, the slowest thing
+in the loop. laya's own in-sample calibration independently fitted 0.5118, the bottom
+edge of the same distribution.
+
+**Honest limit:** fitted on 2 errors, which is 2 points. Leave-one-out catches 1 of 2.
+This is a defensible default, not a calibrated value, and the band's *width* is doing
+the work rather than its centre. Abstention still has no `out_of_scope` class to fall
+back on.
+
+## The bench is now saturated, and that is the binding limitation
+
+Two errors in 408 rows. At that error rate the bench can no longer discriminate between
+a good checkpoint and a better one, and the 68% clause-overlap caveat recorded for v2
+becomes the dominant constraint rather than a footnote: 0.995 demonstrates composition
+over **known primitives**, not robustness to unfamiliar phrasing.
+
+The one remaining error worth reading is `"pencil in a cal with the team on monday"` —
+gold `browser` (`create_event`), predicted `interaction` at 0.212. The correctly spelt
+`"pencil in a call..."` is right at 0.571. A single typo flips it, which is a real
+robustness finding on the `INV` axis and the kind of thing the external review set
+exists to measure.
+
+`research/probe_continuation.py` also reports a gap this build did **not** close:
+`research_topic` has 97 opener rows and **0** continuation rows in train, and 37/0 in
+bench. "Research X after doing Y" is therefore neither trained nor testable — the same
+shape as the `open_url` failure, still open. It was left alone deliberately:
+`research_new` is MUTEX with `web_search`, and the `search_vs_research` convention is
+unsettled, so fixing it blind would bake in a labelling choice nobody has made.
+
+## Speed: five levers measured, five rejected
+
+`research/probe_prefix.py` replaces the correlation-only reading above
+(`correlation(latency, OUTPUT tokens) = +1.000`) with Ollama's own per-request
+breakdown, which does not need inferring:
+
+```
+34 tools, cold prompt      wall 24.7s = prompt 11.3s + decode 13.4s
+the same prompt again      wall 13.7s = prompt  0.2s + decode 13.4s
+```
+
+So prompt processing is roughly **half** a call, not a negligible part of it — and the
+earlier reading was measured over a range where that half was partly hidden. But it
+cannot be cached away: **Ollama reuses the KV cache only on an exact prompt match, not
+on a shared prefix.** Four calls sharing an identical 34-tool system prefix and
+differing only in the user message each paid the full ~11.6 s. "Stable prefix" buys
+nothing here, which also disposes of one of the stated reasons for the `core` mode.
+
+| lever | result |
+|---|---|
+| `hierarchical` (small per-step tool list) | **+79% slower**, 5/7 vs 6/7 correct, 3 escalations |
+| `flat` (34) vs `core` (22) | +3.6% — nothing |
+| `think=False` | output tokens 116.3 **both ways**. Inert |
+| stop sequence on `</think>` | −12% tokens, **lost all 6 tool calls** |
+| assistant prefill with a closed empty think block | thinking field 0 chars, output tokens **up** (122.7 vs 116.3) |
+
+The `hierarchical` result is worth stating properly, because `config.py` rules that
+mode out on a premise v3 invalidates ("Laya can't reliably predict the next-step
+category in an autoregressive loop" — true at 0.776 STEP, false at 0.992). Re-measured
+with the accurate router, the categories were right in **every** case. The mode is
+still much worse, and the reason is the model, not the router: given fewer tools it
+generates **more**, 620–687 output tokens against ~100, hitting the 512 cap, returning
+no call, and escalating. A smaller prompt makes this model ramble. `core` stays.
+
+The prefill result is the instructive one. Suppressing the `thinking` field does not
+remove the reasoning; it **relocates it into `content`**, and the token count goes up.
+The thinking is intrinsic to this model.
+
+So there is exactly one lever left: **do not call the planner at all.** That makes the
+Laya fast path the entire speed story rather than one option among several, and it
+raises the stakes on the 33-way tool head accordingly.
+
+## What to do next, in order
+
+1. **Finish the tool head** and fit `FAST_PATH_CONFIDENCE` from its gate sweep instead
+   of the current 0.90, which has no data behind it. It is training on Kaggle from
+   **stock laya**, not from the category checkpoint, so `fast_path`'s third gate
+   ("the category head agrees with `get_tool_category(tool)`") compares two
+   *independent* models — two heads sharing an encoder would agree partly because
+   they share representations, which is not the check that gate is meant to be.
+2. **Re-run `research/live_run.py`** against the recorded baseline (plan 83% of wall
+   clock, 26–31 s/step, 8/8 steps, agreement 6/8). This is now the only measurement
+   that can show whether the fast path delivers, because the bench is saturated.
+3. **Review the 488 external rows** (`research/external/out/review_desktop.csv`). At
+   2 errors in 408 this has gone from "the only way to test the untested" to the only
+   way to test anything further.
+4. **Close the `research_topic` continuation gap**, which means settling
+   `search_vs_research` first.
+5. **Settle `open_app` vs `file_explorer`** (`url_vs_app`) — it was 3 of v2's 10
+   errors and is now untested rather than fixed.
+6. Deepen bench at depth ≥ 3 with non-`interaction` endings; depths 3 and 4 are still
+   single-class (17 and 2 rows), so their 1.000 measures nothing.
