@@ -39,6 +39,8 @@ def main():
                     default=os.path.join(HERE, "regression",
                                          "v3_errors_504.csv"))
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--train", default="research/dataset/out/cat_train.csv",
+                    help="checked for leakage; pass empty to skip")
     args = ap.parse_args()
 
     ckpt = args.ckpt if os.path.isabs(args.ckpt) \
@@ -63,6 +65,40 @@ def main():
     print("checkpoint : %s" % ckpt)
     print("labels     : %s" % labels)
     print("set        : %s  (%d rows)" % (args.rset, len(rows)))
+
+    # ── leakage check ───────────────────────────────────────────────────────
+    # A frozen set is a fixed target. If later training data contains these
+    # rows verbatim, a pass measures memorisation and nothing else, and the
+    # whole instrument is void. So this is checked every time rather than once.
+    tp = args.train if os.path.isabs(args.train)         else os.path.join(REPO, args.train)
+    if args.train and os.path.exists(tp):
+        import difflib
+        tr = [r["text"] for r in csv.DictReader(
+            io.open(tp, encoding="utf-8-sig"))]
+        trs = set(tr)
+        exact = sum(1 for r in rows if r["text"] in trs)
+        worst, worst_pair = 0.0, None
+        for r in rows:
+            for t in tr:
+                ratio = difflib.SequenceMatcher(None, r["text"], t).ratio()
+                if ratio > worst:
+                    worst, worst_pair = ratio, (r["text"], t)
+        print("leakage    : %d exact match(es) in train, max similarity %.3f"
+              % (exact, worst))
+        if exact:
+            print("  VOID: these rows are IN the training data.")
+            print("  A score here measures memorisation. Rebuild the "
+                  "frozen set from a checkpoint's errors on data it did "
+                  "not train on.")
+            return 1
+        if worst > 0.97:
+            print("  WARNING: a train row is %.3f similar to a frozen "
+                  "row." % worst)
+            print("  That is close enough that a pass may be recall "
+                  "rather than generalisation. Inspect it before "
+                  "believing the number.")
+    else:
+        print("leakage    : NOT CHECKED (no %s)" % args.train)
 
     router = laya.load(ckpt, device=args.device)
 
