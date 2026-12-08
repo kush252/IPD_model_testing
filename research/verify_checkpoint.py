@@ -27,8 +27,21 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-MODEL = os.path.join(ROOT, "models", "laya-router-cat")
+# Which checkpoint to re-score. Pass a directory as argv[1] to check a different
+# one -- there is more than one now, and silently verifying the wrong checkpoint
+# would be worse than not verifying at all.
+MODEL = (sys.argv[1] if len(sys.argv) > 1
+         else os.path.join(ROOT, "models", "laya-router-cat-v2"))
 DATA = os.path.join(HERE, "dataset", "out")
+
+if not os.path.isdir(MODEL):
+    raise SystemExit(
+        "no checkpoint at %s\n"
+        "download it first:\n"
+        "  ./venv/Scripts/kaggle.exe datasets download "
+        "kushhhhhh16/laya-router-cat-v2 -p models/laya-router-cat-v2 --unzip"
+        % MODEL)
+print("verifying checkpoint: %s" % MODEL)
 
 
 def macro_f1(gold, preds):
