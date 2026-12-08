@@ -117,3 +117,4 @@ fine_tune_output/
 research/verify_v3_output.txt
 research/report_v3_local.json
 research/preds_bench_v3_local.csv
+research/dryrun_out*.txt

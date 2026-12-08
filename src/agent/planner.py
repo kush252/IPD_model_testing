@@ -207,10 +207,36 @@ def _pick_category_laya(goal: str, run_folder: str):
     signal 'send all tools' (Laya unavailable or not confident enough).
     """
     try:
-        from src.agent.router.brain import laya_router, CATEGORY_CRITERIA
+        from src.agent.router.brain import (laya_router, CATEGORY_CRITERIA,
+                                            router_is_finetuned, peek_category)
     except Exception:
         return None
     if not laya_router:
+        return None
+
+    # This asks exactly what the fine-tuned checkpoint was trained on: given the
+    # goal and what is already done, which category comes next. So when that
+    # checkpoint is loaded, ask it in the format it was trained on -- the
+    # GOAL:/DONE:/NEXT: text from render_state, bare label names, question id
+    # "label" -- via peek_category.
+    #
+    # The prose-criteria branch below is for the stock Router only. Running it
+    # against the fine-tuned head would be exactly the silent mismatch the rest
+    # of this wiring was fixed to avoid: it would still return a category, and
+    # it would look just like a real answer.
+    if router_is_finetuned():
+        try:
+            from src.agent.memory.storage import get_all_steps
+            steps = get_all_steps(run_folder) if run_folder else []
+        except Exception:
+            steps = []
+        choice, conf = peek_category(goal, steps)
+        if choice is None:
+            return None
+        print(f"[ToolRouter/Laya-ft] next-category='{choice}' confidence={conf:.2f}")
+        if conf >= config.TOOL_ROUTING_CONFIDENCE:
+            return choice
+        print("[ToolRouter] low confidence -> sending ALL tools")
         return None
 
     history = _format_history_for_policy(run_folder)

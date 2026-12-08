@@ -797,7 +797,15 @@ def email_triage_node(state: AgentState) -> AgentState:
     import re
     from src.agent.planner import OLLAMA_MODEL
     from src.agent.router.brain import laya_router, CONFIDENCE_THRESHOLD
-    
+
+    # The shared router is the fine-tuned 5-way category head when a checkpoint is
+    # loaded. SCHEDULE/REPLY/IGNORE is a different question over different text, so
+    # asking it here is off-distribution -- it answers, confidently or not, and the
+    # answer means nothing. Skip straight to the SLM, which was already the fallback.
+    # (Same reasoning as verifier.py; see the note there.)
+    if router_is_finetuned():
+        laya_router = None
+
     # 1. Decision using Laya
     decision = "IGNORE"
     if laya_router:
