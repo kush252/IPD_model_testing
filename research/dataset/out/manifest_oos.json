@@ -1,0 +1,54 @@
+{
+ "seed": 20261208,
+ "depth_frac": 0.35,
+ "include_clinc": false,
+ "sources": {
+  "oos_unsupported": "review_desktop.csv rows judged out_of_scope by rule (OSWorld Apache-2.0, WAA MIT)"
+ },
+ "rows": {
+  "cat6oos_train": {
+   "total": 2361,
+   "in_scope": 1959,
+   "out_of_scope": 402,
+   "label_order": [
+    "interaction",
+    "browser",
+    "out_of_scope",
+    "application",
+    "file_explorer",
+    "research"
+   ]
+  },
+  "cat6oos_eval": {
+   "total": 490,
+   "in_scope": 408,
+   "out_of_scope": 82,
+   "label_order": [
+    "file_explorer",
+    "out_of_scope",
+    "browser",
+    "interaction",
+    "application",
+    "research"
+   ]
+  },
+  "cat6oos_bench": {
+   "total": 492,
+   "in_scope": 408,
+   "out_of_scope": 84,
+   "label_order": [
+    "out_of_scope",
+    "interaction",
+    "application",
+    "browser",
+    "file_explorer",
+    "research"
+   ]
+  }
+ },
+ "caveats": [
+  "oos_unsupported labels are the harvester's RULE, not human gold; correct_tool is empty for all 488 review rows.",
+  "CLINC-OOS was REJECTED as a source: 66.8% of its utterances are web-searchable questions and some are outright in scope here (\"open up internet browser\"), so its out_of_scope label does not transfer to this agent. SOURCES.md still lists it as an abstention benchmark; that is right for a voice assistant and wrong here.",
+  "bench has only 84 out_of_scope rows, so one error moves recall by 0.012 and the slice cannot support a tight claim."
+ ]
+}
