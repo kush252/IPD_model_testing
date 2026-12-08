@@ -76,7 +76,11 @@ def cell(src):
 
 
 def main():
-    guard = io.open(os.path.join(HERE, "cell4_data_guard_v3.py"),
+    # v5, not v3: the v3 guard pins cat_train=1959 / eval=408 / bench=408
+    # and would halt on the current dataset (3198/785/677). The tool head
+    # needs the same data fingerprint as the category head or the two are
+    # not trained on the same split, which is what gate 3 assumes.
+    guard = io.open(os.path.join(HERE, "cell4_data_guard_v5.py"),
                     encoding="utf-8").read()
     if TRAIN_MARKER not in guard:
         print("could not find the train block marker in the v3 guard; it was "
@@ -85,7 +89,11 @@ def main():
         return 1
     guard = guard[:guard.index(TRAIN_MARKER)] + GUARD_TAIL
 
-    tool = io.open(os.path.join(HERE, "cell_tool_head.py"),
+    # _v2: adds tool x position. The v1 cell reports opener vs
+    # continuation, which is the slice that missed the v3 category defect
+    # (0.900 continuation while 0/8 mid-goal). This head is the fast
+    # path's gate 1, so the same blind spot here costs a wrong action.
+    tool = io.open(os.path.join(HERE, "cell_tool_head_v2.py"),
                    encoding="utf-8").read()
 
     sources = [INSTALL, GPU, BASE, guard, tool]
