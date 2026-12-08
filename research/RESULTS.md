@@ -1240,3 +1240,59 @@ is worth settling before anyone optimises in either direction.
 Running total: six speed levers measured, six rejected. Not calling the SLM at
 all -- the Laya fast path -- remains the only candidate, and it is blocked on the
 tool head.
+
+## Why all six speed levers failed: prompt cost is fixed, not per-token
+
+`probe_prefix2.py` was written to resolve a contradiction between two of my own
+measurements. It resolved it and invalidated the framing I had been using.
+
+| arm | tokens | prompt | ms/token |
+|---|---|---|---|
+| A identical prompt, call 1 | 2849 | 8.60 s | 3.02 |
+| A identical prompt, calls 2-5 | 2849 | **0.13 s** | 0.05 |
+| B same 34 tools, new user text, calls 2-5 | 2848 | 9.41 s | 3.33 |
+| C a different tool subset each call | **980** | **9.30 s** | 9.49 |
+
+Three conclusions, in order of importance.
+
+**1. Prompt cost is a fixed overhead, not a per-token charge.** C sends 980
+tokens and B sends 2848 -- 2.9x more -- and they cost the same, 9.30 s against
+9.41 s. Cutting the tool payload by two thirds buys 0.1 s. This retracts the
+headline of the previous section: "prompt eval is 47% of the call at a linear
+7.4 ms/token" is wrong. The 7.4 ms/token figure came from dividing one arm's
+total by its token count in a run where the model was cold and the arms differed
+in more than size, and a per-token rate derived that way predicts nothing. The
+honest model is `prompt ~= 9 s + epsilon*tokens` with epsilon small enough to
+ignore at these sizes.
+
+This one fact explains all six rejected levers at once, which is why it belongs
+above them rather than beside them. Every lever tried to make the planner call
+CHEAPER -- fewer tools, shorter prompt, suppressed thinking, prefill, stop
+sequences, narrower categories. The call has a floor of roughly 9 s prompt plus
+8 s decode regardless of what it is handed, and squeezing the inputs cannot
+reach it. Worse, two of the levers made it slower, because a model given too few
+tools deliberates to the 512-token cap and returns no call at all.
+
+**2. Exact-match reuse is real and total; prefix reuse does not exist.** The
+identical prompt repeated costs 0.13 s after the first call, a 98% saving. The
+same 34-tool prefix with different user text costs full price every time. So
+`probe_prefix.py`'s original conclusion stands and the twocat anomaly was NOT
+caching -- it was the fixed overhead above, plus the large run-to-run variance
+visible in arm C (2.42 s to 16.32 s at similar token counts).
+
+Arm B's own call 1 reads 0.13 s, which is a cache hit on arm A's last prompt --
+same goal, same tools. That is an artifact of running the arms in one process,
+which is exactly why the verdict is computed from calls 2+ and why
+`probe_twocat.py` now carries a cache detector.
+
+**3. The only remaining lever is not calling the planner.** Nothing about the
+call's cost is addressable from the outside. That is the whole case for the Laya
+fast path, and it is now the only candidate rather than the most promising one.
+The arithmetic: one forward pass of the category head is ~0.4 s on CPU against
+~17 s for a planner round, so a fast path that handles even half of steps is
+worth more than every input-side optimisation combined.
+
+Which makes the tool head the critical path for speed, and it does not exist --
+`laya-tool-head-v1` was deleted along with the v5 kernel after both sat queued
+for hours behind an apparently exhausted GPU quota. Speed is therefore blocked
+on a training run, not on a measurement.
