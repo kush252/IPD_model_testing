@@ -182,87 +182,87 @@ NEXT:",out_of_scope,oos_unsupported,0,libreoffice_impress
 "GOAL: Could you help me compress this video to MPEG-4 format and save with name with prefix _?
 DONE: (nothing yet)
 NEXT:",out_of_scope,oos_unsupported,0,vlc
-"GOAL: whhats stored in the research folder for me, and then update file explorer view settings to show hidden and system files.
+"GOAL: show me more of what you stored on transformer architectures? after that show side effects of Tamiflu.
 DONE:
-  1. list_research -> OK
+  1. read_research -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: screenshot please wheen you get a sec, then i have been practicing professional writing lately. Now I am writing essay which requires one paragraph each for introduction, body and conclusion with single-space for introduction, double-space for body then one-and-a-half-space for conclusion. The font size of this essay is 12. Could you help me on this?
+"GOAL: two clicks in a row after that blue is my favorite color, so could you help me change the color theme of GIMP to ""Blue""?
 DONE:
-  1. take_screenshot -> OK
+  1. double_click -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: shoot email over to the professor, then show side effects of Tamiflu.
+"GOAL: i want you to give me just the filenames in D:\Kush\2nd Year\projects\IPD\temp then the information are mixed in one field. Help me split them and fill in the columns of First Name, Last Name and Rank. Finish the work and don't touch the original data.
 DONE:
-  1. send_email -> OK
+  1. get_all_file_names -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: shoot email over to the professor, and then blue is my favorite color, so could you help me change the color theme of GIMP to ""Blue""?
-DONE:
-  1. send_email -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: screenshot please wheen you get a sec, then the information are mixed in one field. Help me split them and fill in the columns of First Name, Last Name and Rank. Finish the work and don't touch the original data.
-DONE:
-  1. take_screenshot -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: have you already looked into quantum computing, and then please help me change the display language of VS Code to ""Arabic"" without using any extensions.
-DONE:
-  1. list_research -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: notepad please thanks, then change the representation of column ""Parameter"" to show in Millions (M) in Column B and Billions (B) in Column C. The numbers should be rounded to one decimal place, and half should be rounded up. Then remember to place a white space between the digits and the unit.
-DONE:
-  1. open_app -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp? then i would like to pad all the numbers in the 'Old ID' column with zeros in front, to fill them up to seven digits in the 'New 7 Digit ID' column.
-DONE:
-  1. open_folder -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: group the stuff in D:\Kush\2nd Year\projects\IPD\temp into folders for me?, followed by help me fill in the Gross profit column by subtracting all the available expenses including discounts, allowances, material and labor charges, and overhead from the actual sale, i.e., the sales after deducting the returns. Then under column A named ""Year_Profit"" in a new sheet ""Sheet2"", display the Year Column…
-DONE:
-  1. organize_files -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: type the meeting notes, followed by please add Munich, Germany to my list of world clocks in the Clock app.
+"GOAL: type hello world, and then please help me change the display language of VS Code to ""Arabic"" without using any extensions.
 DONE:
   1. type_text -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: i neeed calculator, then reorder the columns to be ""Date"", ""First Name"", ""Last Name"", ""Order ID"", ""Sales"". Finish the work and don't touch irrelevant regions, even if they are blank.
-DONE:
-  1. open_app -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: is there a folder named 'KUSH' anywhere in D drive then help me to install Orchis theme from gnome-look.org and change to it for my GNOME desktop.
-DONE:
-  1. search_files -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: clikc, followed by i browsed a lot of interesting blog articles today. I hope to store these articles in my local designated folder just like zotero stores papers. Please download the blogs opening now in pdf format and save them in their title to /home/user/Documents/Blog.
-DONE:
-  1. click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: tpe hello world?, and then create a summary table in a new sheet named ""Indicator Summary"" showing the values summed over all countries of each indicator from the years 2010 to 2013. Then, create a clustered bar chart in this sheet to visualize the table with the legends at the bottom
-DONE:
-  1. type_text -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: show me D:\Kush\2nd Year\projects\IPD\temp thanks, followed by i am a Chinese citizen and I want to go to Macau to watch a concert recently, but I have not yet applied for a visa for Macau. I live in Futian District, Shenzhen City. I heard that Shenzhen currently has 24-hour self-service check-in machines. Please help me find the addresses of 5 24-hour self-service check-in machines in Futian Dist…
-DONE:
-  1. open_folder -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: click now then do you have any suggestions on how to modify the font for all text boxes in an Impress presentation? I want to standardize the font to 'Liberation Sans Narrow', but I don't want to manually select each individual text box.
-DONE:
-  1. click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: take me to https://github.com, followed by fill the Sequence Numbers as ""No. #"" in the ""Seq No."" column. Finish the work and don't touch irrelevant regions, even if they are blank.
-DONE:
-  1. open_url -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: press enter now, then find electric cars with a maximum price of $50,000 within 50 miles of 10001.
+"GOAL: backspace once, then change the representation of column ""Parameter"" to show in Millions (M) in Column B and Billions (B) in Column C. The numbers should be rounded to one decimal place, and half should be rounded up. Then remember to place a white space between the digits and the unit.
 DONE:
   1. press_key -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: right click to get the menu, then i have been practicing professional writing lately. Now I am writing an essay which requires one paragraph each for introduction, body, and conclusion with single-space for introduction, double-space for body then one-and-a-half-space for conclusion. The font size of this essay is 12. Could you help me on this?
+"GOAL: show me more of what you stored on quantum computing?, and then i would like to pad all the numbers in the 'Old ID' column with zeros in front, to fill them up to seven digits in the 'New 7 Digit ID' column.
 DONE:
-  1. right_click -> OK
+  1. read_research -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: type hello world, and then i want to calculate the revenue for each transaction in the sales table considering corresponding retail price and discount. Please help me do this in a new column with header ""Revenue"". Then create a pivot table in a new sheet to show the counts of the websites on which boomerangs were sold. Finally, plot a bar chart in this new sheet for the pivot table with chart titl…
+"GOAL: launch calculator through the terminal, then help me fill in the Gross profit column by subtracting all the available expenses including discounts, allowances, material and labor charges, and overhead from the actual sale, i.e., the sales after deducting the returns. Then under column A named ""Year_Profit"" in a new sheet ""Sheet2"", display the Year Column in Sheet 1 as text appended by a ""_"" with t…
+DONE:
+  1. open_application_cmd -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: Coopy report.pdf to D:\Kush\archive then please add Munich, Germany to my list of world clocks in the Clock app.
+DONE:
+  1. copy_file -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: move the mouse to 500 300?, followed by could you please review the 'case study.docx' file located in the 'students work' folder on the Desktop? The References section at the end of the document is supposed to follow APA 7th edition style, but right now it does not: several entries are written in a different citation style, and some entries contain inaccurate or incomplete publication details. Ple…
+DONE:
+  1. move_mouse -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: type the meeting notes for me, followed by help me to install Orchis theme from gnome-look.org and change to it for my GNOME desktop.
 DONE:
   1. type_text -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: D:\Kush\2nd Year\projects\IPD\temp is a mess please, followed by i've prepared some grammar tests and placed them in the 'Grammar test' folder. I've already provided the multiple-choice answers for Test 1 in the 'answer doc' file. Could you please follow the same format to write out the answers for the remaining two tests in the doc file? This way, I can distribute them to the students as a refere…
+"GOAL: pls press alt f4, then i browsed a lot of interesting blog articles today. I hope to store these articles in my local designated folder just like zotero stores papers. Please download the blogs opening now in pdf format and save them in their title to /home/user/Documents/Blog.
 DONE:
-  1. organize_files -> OK
+  1. press_hotkey -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: take screenshot then create a summary table in a new sheet named ""Indicator Summary"" showing the values summed over all countries of each indicator from the years 2010 to 2013. Then, create a clustered bar chart in this sheet to visualize the table with the legends at the bottom
+DONE:
+  1. take_screenshot -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: pls show me everything you have researched?, followed by could you help me save my slides as pre.pptx on the Desktop?
+DONE:
+  1. list_research -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: tpe the meeting notes?, and then i am a Chinese citizen and I want to go to Macau to watch a concert recently, but I have not yet applied for a visa for Macau. I live in Futian District, Shenzhen City. I heard that Shenzhen currently has 24-hour self-service check-in machines. Please help me find the addresses of 5 24-hour self-service check-in machines in Futian District and save them in Chinese…
+DONE:
+  1. type_text -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: copy report.pdf to D:\Kush\archive, followed by i have been practicing professional writing lately. Now I am writing essay which requires one paragraph each for introduction, body and conclusion with single-space for introduction, double-space for body then one-and-a-half-space for conclusion. The font size of this essay is 12. Could you help me on this?
+DONE:
+  1. copy_file -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: click now, followed by fill the Sequence Numbers as ""No. #"" in the ""Seq No."" column. Finish the work and don't touch irrelevant regions, even if they are blank.
+DONE:
+  1. click -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: navigate to https://github.com, followed by i'm a huge movie fan and have kept a record of all the movies I've watched. I'm curious to find out if there are any films released before 2024 from the IMDB Top 30 list that I haven't seen yet. Help me create another sheet 'unseen_movies' in the opened Excel. This sheet should share the same headers and sort the results according to IMDB rankings from h…
+DONE:
+  1. open_url -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: tell me whats in D:\Kush\2nd Year\projects\IPD\temp, then i have been practicing professional writing lately. Now I am writing an essay which requires one paragraph each for introduction, body, and conclusion with single-space for introduction, double-space for body then one-and-a-half-space for conclusion. The font size of this essay is 12. Could you help me on this?
+DONE:
+  1. list_directory -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: launch word by typing it into windows search, then i want to calculate the revenue for each transaction in the sales table considering corresponding retail price and discount. Please help me do this in a new column with header ""Revenue"". Then create a pivot table in a new sheet to show the counts of the websites on which boomerangs were sold. Finally, plot a bar chart in this new sheet for the piv…
+DONE:
+  1. open_application_gui -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: type hello world for me, and then i've prepared some grammar tests and placed them in the 'Grammar test' folder. I've already provided the multiple-choice answers for Test 1 in the 'answer doc' file. Could you please follow the same format to write out the answers for the remaining two tests in the doc file? This way, I can distribute them to the students as a reference. Thank you.
+DONE:
+  1. type_text -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: I need you to type hello world, and then i've received a request from my friend who asked for assistance in editing an image. The document with the requirements and the picture to be adjusted are on the Desktop. Please make the necessary modifications to the image as his instructions and save the edited picture as ""pic.jpg"" on the Desktop. Thank you!
+DONE:
+  1. type_text -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported

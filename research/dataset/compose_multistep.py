@@ -406,6 +406,11 @@ def main():
     ap.add_argument("--no-close-gap", dest="close_gap", action="store_false",
                     help="do not close GAP_TRANSITIONS over the "
                          "interchangeable classes (pre-2026-12-08 behaviour)")
+    ap.add_argument("--min-per-gap-edge", type=int, default=3,
+                    help="every gap edge must be carried by at least this many "
+                         "kept chains, so the transition yields enough goal "
+                         "families to appear on BOTH sides of the split "
+                         "(default 3; 0 disables)")
     ap.add_argument("--mid-share", type=float, default=0.35,
                     help="share of each length-3+ bucket reserved for chains "
                          "that place a MID_STARVED intent in a middle position "
@@ -512,13 +517,62 @@ def main():
     # This DOES skew the transition distribution away from the authored mix, which
     # is a real cost -- it is why the SAME-class slice is reported next to the GAP
     # slice in the eval, so a gain here that was paid for there is visible.
-    chains, shortfall, gap_short, mid_short = [], {}, {}, {}
+    # ── pass 1: a floor of kept chains per gap edge ──────────────────────────
+    #
+    # --gap-share got gap chains into the data; it did not get EACH gap edge
+    # into the data. On the previous build the enumeration carried 15 chains
+    # with `launch_via_menu -> visit_site` and the length quotas kept 2 of
+    # them, so the transition had two goal families. Two families cannot be put
+    # on both sides of a 70/15/15 draw, so it landed entirely in eval+bench,
+    # training saw none of it, and checkpoints v3 and v4 both scored 0/8 on
+    # exactly those bench rows.
+    #
+    # Every gap edge has at least 12 chains available, so this floor is cheap.
+    # It costs length mix: the floor prefers short chains, because a length-2
+    # chain carries one edge and spends one slot. The mix is reported below so
+    # the skew is visible rather than silent.
+    floor = []
+    edge_short = {}
+    if args.min_per_gap_edge > 0:
+        have = Counter()
+        for e in sorted(gap_edges):
+            pool = [c for c in chains
+                    if (e in zip(c, c[1:])) and c not in floor]
+            # shortest first: a shorter chain spends less of the budget and is
+            # less likely to drift incoherently (see authored_sequences)
+            pool.sort(key=lambda c: (len(c), c))
+            # NOT named `want`: that is the authored length-mix Counter in
+            # this same function, and shadowing it made the length quota loop
+            # raise TypeError on an int.
+            want_e = args.min_per_gap_edge - have[e]
+            take = pool[:max(0, want_e)]
+            for c in take:
+                floor.append(c)
+                for p in zip(c, c[1:]):
+                    if p in gap_edges:
+                        have[p] += 1
+            if have[e] < args.min_per_gap_edge:
+                edge_short[e] = (have[e], args.min_per_gap_edge)
+        print("per-edge floor              : %d chains cover %d/%d gap edges "
+              "at >= %d each"
+              % (len(floor), sum(1 for e in gap_edges
+                                 if have[e] >= args.min_per_gap_edge),
+                 len(gap_edges), args.min_per_gap_edge))
+        if edge_short:
+            print("   edges below the floor (have, wanted): %s"
+                  % {("%s>%s" % k): v for k, v in list(edge_short.items())[:6]})
+
+    chains, shortfall, gap_short, mid_short = list(floor), {}, {}, {}
     for L in sorted(want):
         if L > args.max_len:
             continue
         quota = int(round(args.max_families * want[L] / tot))
-        pool_gap = [c for c in by_len[L] if uses_gap(c, gap_edges)]
-        pool_rest = [c for c in by_len[L] if not uses_gap(c, gap_edges)]
+        _taken = set(chains)
+        pool_gap = [c for c in by_len[L]
+                    if uses_gap(c, gap_edges) and c not in _taken]
+        pool_rest = [c for c in by_len[L]
+                     if not uses_gap(c, gap_edges) and c not in _taken]
+        quota = max(0, quota - sum(1 for c in chains if len(c) == L))
         want_gap = int(round(quota * args.gap_share))
 
         # Reserve the mid-starved share FIRST, out of the gap pool where

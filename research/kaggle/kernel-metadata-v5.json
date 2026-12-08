@@ -1,0 +1,18 @@
+{
+ "id": "kushhhhhh16/laya-router-train-v5",
+ "title": "laya_router_train_v5",
+ "code_file": "laya-router-train-v5.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "keywords": [],
+ "dataset_sources": [
+  "kushhhhhh16/new-version-laya-routing-data"
+ ],
+ "kernel_sources": [],
+ "competition_sources": [],
+ "model_sources": []
+}

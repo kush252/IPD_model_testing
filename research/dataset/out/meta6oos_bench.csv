@@ -185,91 +185,91 @@ NEXT:",out_of_scope,oos_unsupported,0,libreoffice_impress
 "GOAL: I am currently using a ubuntu system. Could you help me set the default video player as VLC?
 DONE: (nothing yet)
 NEXT:",out_of_scope,oos_unsupported,0,multi_apps
-"GOAL: i need you to keep an eye out for new mail, then hey, could you turn this video the right way up for me? And once it's flipped around, could you save it for me with the name '1984_Apple_Macintosh_Commercial.mp4' under 'C:\Users\Docker\Downloads'?
+"GOAL: Open the conteext menu, then navigate to slide 5 and set the font color of all textboxes to yellow. Use exactly 'yellow'—no variations such as light yellow, dark yellow, or any other color.
 DONE:
-  1. wait_for_new_email -> OK
+  1. right_click -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: show me more of what you stored on solar energy storage and then can you use the calculator app to find how many days are between Jan 3, 2024 and Aug 20 2024? Save the result in a file called 'numdays.txt' on the Desktop (e.g. X days)
+"GOAL: shoot email over to the professor and then find a Hotel in New York City with lowest price possible for 2 adults next weekend. Sort the search results by price and stay on the results page.
 DONE:
-  1. read_research -> OK
+  1. send_email -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: single click then check the names in column ""Names with duplicates"" and put the unique ones in column ""Unique Names"". Keep the original order.
+"GOAL: Right click to get menu and then hey, could you turn this video the right way up for me? And once it's flipped around, could you save it for me with the name '1984_Apple_Macintosh_Commercial.mp4' under 'C:\Users\Docker\Downloads'?
 DONE:
-  1. click -> OK
+  1. right_click -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: Launch youtube? then can you make my computer bring back the last tab I shut down?
+"GOAL: pls book friday morning for the review, followed by can you use the calculator app to find how many days are between Jan 3, 2024 and Aug 20 2024? Save the result in a file called 'numdays.txt' on the Desktop (e.g. X days)
+DONE:
+  1. create_event -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: open https://github.com thanks, and then can you make my computer bring back the last tab I shut down?
 DONE:
   1. open_url -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: Email my teammate that the build is fixed when you get a sec, and then i want to see the battery percentage. Can you help me display it on my screen?
-DONE:
-  1. send_email -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: left click mouse, followed by could you assist me in enhancing the color vibrancy of my photo?
-DONE:
-  1. click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: Email my teammate that the build is fixed when you get a sec, followed by could you help me download the logo of the University of Hong Kong in '.png' format using only GIMP's built-in features, without launching a separate web browser?
-DONE:
-  1. send_email -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: waht is on my calendar?, followed by i am making PPT about the history of baseball. I want to add an introduction audio named ""Baseball.mp3"" on the Desktop into my PPT, but I do not know how. Could you help me add audio into my presentation file?
-DONE:
-  1. get_upcoming_events -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: whtas in my mailbox and then help me center align the heading in LibreOffice.
-DONE:
-  1. get_unread_emails -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: cleean up D:\Kush\2nd Year\projects\IPD\temp after that can you make Bing the main search thingy when I look stuff up on the internet?
-DONE:
-  1. organize_files -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: hey right click to get the menu, followed by i'm really enjoying this paper. Could you please locate the personal webpages of the initial author and the last three authors? Please include them in a browser bookmark folder titled 'Liked Authors.'
-DONE:
-  1. right_click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: i need background on solar energy storage thanks after that merge the contents of all .txt files from your vscode project into a single document ""concat.docx"" on Desktop with libreoffice writer. No merging separator is needed. Ensure to set the overall font size of the document to 10.
-DONE:
-  1. research_topic -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: what is in D:\Kush\2nd Year\projects\IPD\temp, then i need to change my system time zone to 'Pacific (US & Canada)'. Can you help me do that?
-DONE:
-  1. list_directory -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: pls what is in D:\Kush\2nd Year\projects\IPD\temp and then i found Italic font very hard to discern from the normal text for me, as it is also dark black with the same size. Current font size is 12 and I want to change the font size of italicized words to 14 to make it more discernible. Can you help me on this?
-DONE:
-  1. list_directory -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: open word using cmd, then in a new sheet (""Sheet2"") with 4 headers ""Year"", ""CA changes"", ""FA changes"", and ""OA changes"", calculate the percentage annual changes compared to last year in 2015 to 2019 for the Current Assets, Fixed Assets, and Other Assets columns.
-DONE:
-  1. open_application_cmd -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: double click at 400 250, followed by sort the data according to column A in an ascending order and then create a line chart with the ""Date Time"" column on the X-axis and quantity on the Y-axis.
-DONE:
-  1. double_click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: hey right click to get the menu, and then please update my bookkeeping sheet with the recent transactions from the provided folder, detailing my expenses over the past few days.
-DONE:
-  1. right_click -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: show me more of what you stored on solar energy storage, then i want Chrome to warn me whenever I visit a potentially harmful or unsafe website. Can you enable this safety feature?
-DONE:
-  1. read_research -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: show me more of what you stored on quantum computing? after that could you play the music video that's saved on my desktop for me via vlc?
-DONE:
-  1. read_research -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: start calculator now, then navigate to slide 5 and set the font color of all textboxes to yellow. Use exactly 'yellow'—no variations such as light yellow, dark yellow, or any other color.
-DONE:
-  1. open_app -> OK
-NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: find ipad_notes.txt on the d drive thanks then check the names in column ""Names with duplicates"" and put the unique ones in column ""Unique Names"". Keep the original order of the first occurrences. Finish the work and don't touch irrelevant regions, even if they are blank.
+"GOAL: what all is there inside the KUSH folder in D, followed by i want to see the battery percentage. Can you help me display it on my screen?
 DONE:
   1. search_files -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
-"GOAL: i want you to launch notepad through the terminal? then calculate how many years, months, weeks and days are between 10/08/1980 (MM/DD/YYYY) and 8/2/2024 using the calculator app, and save the result in a file called 'Differences.txt' on the Desktop (e.g. X years, Y months, Z weeks, W days)
+"GOAL: open https://github.com thanks, followed by could you assist me in enhancing the color vibrancy of my photo?
+DONE:
+  1. open_url -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: Press windows shift s thanks, followed by could you help me download the logo of the University of Hong Kong in '.png' format using only GIMP's built-in features, without launching a separate web browser?
+DONE:
+  1. press_hotkey -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: have you already loooked into solar energy storage thanks and then i am making PPT about the history of baseball. I want to add an introduction audio named ""Baseball.mp3"" on the Desktop into my PPT, but I do not know how. Could you help me add audio into my presentation file?
+DONE:
+  1. list_research -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: call report.pdf something else, final.pdf? after that help me center align the heading in LibreOffice.
+DONE:
+  1. rename_file -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: open it with two quick clicks, followed by can you make Bing the main search thingy when I look stuff up on the internet?
+DONE:
+  1. double_click -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: email my teammate that the build is fixed? after that i'm really enjoying this paper. Could you please locate the personal webpages of the initial author and the last three authors? Please include them in a browser bookmark folder titled 'Liked Authors.'
+DONE:
+  1. send_email -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: capture the screen, then merge the contents of all .txt files from your vscode project into a single document ""concat.docx"" on Desktop with libreoffice writer. No merging separator is needed. Ensure to set the overall font size of the document to 10.
+DONE:
+  1. take_screenshot -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: capture the screen when you get a sec and then hey, could you turn this video the right way up for me? And once it's flipped around, could you save it for me with the name '1984_Apple_Macintosh_Commercial.mp4' on the main screen where all my files are?
+DONE:
+  1. take_screenshot -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: left click mouse, then i found Italic font very hard to discern from the normal text for me, as it is also dark black with the same size. Current font size is 12 and I want to change the font size of italicized words to 14 to make it more discernible. Can you help me on this?
+DONE:
+  1. click -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: press ctrl shift escape, followed by in a new sheet (""Sheet2"") with 4 headers ""Year"", ""CA changes"", ""FA changes"", and ""OA changes"", calculate the percentage annual changes compared to last year in 2015 to 2019 for the Current Assets, Fixed Assets, and Other Assets columns.
+DONE:
+  1. press_hotkey -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: open it with two quick clicks, and then sort the data according to column A in an ascending order and then create a line chart with the ""Date Time"" column on the X-axis and quantity on the Y-axis.
+DONE:
+  1. double_click -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: shoot email over to the professor, then please update my bookkeeping sheet with the recent transactions from the provided folder, detailing my expenses over the past few days.
+DONE:
+  1. send_email -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: Can you i want to look at D:\Kush\2nd Year\projects\IPD\temp after that i want Chrome to warn me whenever I visit a potentially harmful or unsafe website. Can you enable this safety feature?
+DONE:
+  1. open_folder -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: open notepad using the command prompt?, then could you play the music video that's saved on my desktop for me via vlc?
 DONE:
   1. open_application_cmd -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: gather information on quantum computing? then check the names in column ""Names with duplicates"" and put the unique ones in column ""Unique Names"". Keep the original order of the first occurrences. Finish the work and don't touch irrelevant regions, even if they are blank.
+DONE:
+  1. research_topic -> OK
+NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
+"GOAL: new folder Backups in D:\Kush\2nd Year\projects\IPD\temp? then calculate how many years, months, weeks and days are between 10/08/1980 (MM/DD/YYYY) and 8/2/2024 using the calculator app, and save the result in a file called 'Differences.txt' on the Desktop (e.g. X years, Y months, Z weeks, W days)
+DONE:
+  1. create_folder -> OK
 NEXT:",out_of_scope,oos_unsupported,1,composed: in-scope first clause then unsupported
