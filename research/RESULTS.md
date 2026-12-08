@@ -1766,3 +1766,80 @@ more (1.46x → 1.90x) than making the head twice as fast (which would move
 1.46x to about 1.49x, since the head is a rounding error against a 53 s
 planner). The levers on coverage are `arg_extract`'s 0.608 answer rate and the
 category cross-check, not the head.
+
+## Coverage is the ceiling, and `arg_extract` is 63.5% of the loss
+
+If end-to-end speed is capped by coverage rather than latency, the question is
+where the uncovered 66% goes. Simulating the chain over all 677 bench rows
+(gate 0 off, threshold 0.90):
+
+| outcome | rows | share |
+|---|---|---|
+| gate 2: extractor declined | 307 | **45.3%** |
+| **TAKEN** | 230 | **34.0%** |
+| gate 2: tool in `arg_extract.DEFER` | 123 | 18.2% |
+| gate 1: confidence < 0.90 | 17 | 2.5% |
+| gate 3: category head disagreed | 0 | 0.0% |
+
+**`arg_extract` accounts for 430 of the 447 uncovered rows — 63.5% of the
+bench.** The confidence gate, which this document spent a lot of effort on,
+costs 2.5%. Gate 3 rejected nothing at all on this bench.
+
+That is a clear ranking of where the remaining speed lives. If `arg_extract`
+answered for even half the rows it currently declines, coverage goes
+34.0% → 65.7%, i.e. **1.46x → 2.71x** end-to-end.
+
+### The declines are not about argument regexes
+
+The tools it declines most are the safe, common ones:
+
+| tool | declined |
+|---|---|
+| `open_app` | 59 |
+| `research_topic` | 58 |
+| `open_url` | 39 |
+| `list_directory` | 34 |
+| `type_text` | 25 |
+| `open_application_cmd` | 20 |
+| `search_browser` | 19 |
+
+`open_app` has a working extractor and "open notepad" is not a hard string to
+parse. It declines because **`clause_for_step` hands it the wrong clause** —
+the same root cause found in the keyboard class, where gold `press_hotkey`
+arrived with the clause "run notepad via cmd". On a multi-clause goal, one
+clause expands to several steps, so a function that maps step → clause by
+counting cannot stay aligned once any clause produces more than one action.
+
+So the real lever is **clause alignment, not argument extraction**. Writing
+more regexes would not move this; `arg_extract` is declining correctly, given
+wrong input. It deserves credit here rather than blame: its 1.000 measured
+precision is exactly why these rows turn into deferrals instead of actions
+taken against the wrong clause.
+
+This also means the fast path is currently strongest on single-clause goals and
+weakest on the multi-step goals that motivated the whole project — which is
+worth stating plainly, because every coverage number above is an average over
+a bench whose composition this project chose.
+
+### Live run, contaminated — recorded with its flaw
+
+The first A/B (`research/live_fastpath_ab.log`) is not trustworthy and is kept
+only for the fast-path decision trace. CPU-heavy probes of mine ran *during*
+arm A and not during arm B, inflating A and flattering B:
+
+| | steps | wall | s/step |
+|---|---|---|---|
+| A, planner only | 8 | 447.1 s | 55.9 |
+| B, fast path | 9 | 393.6 s | 43.7 |
+
+Also unequal step counts (goal 3 took 4 steps in B, 3 in A), and `plan` time
+includes the terminal `goal_complete` call, which is not counted as a step — so
+per-*call* cost is 423.9/11 = 38.5 s, not the 52.99 s per *step* used earlier.
+A clean alternating run is in `research/run_ab_clean.sh`.
+
+What the run does establish, because it does not depend on timing: the fast
+path took **4 of ~12** planner opportunities on live goals — ~33%, matching the
+bench's 34.0% closely. And every gate fired at least once in anger:
+`arg_extract` declined twice, the confidence gate four times, and gate 3 once
+(`type_text` as interaction against the category head's `application` at
+0.986).
