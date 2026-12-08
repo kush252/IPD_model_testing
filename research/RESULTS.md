@@ -1627,3 +1627,88 @@ three digits of precision that +0.0014 cannot support.
 
 Coverage with gate 0 and T=0.90, before `arg_extract` and gate 3:
 **514/677 = 75.9%** of bench steps.
+
+## Gate 0 was 22-for-0 against, and I shipped it before measuring it
+
+The section above argues for gating on blast radius instead of confidence, and
+quotes "12.0% incremental cost, 68.2% still on the fast path". Both numbers are
+wrong, and the conclusion they support does not hold. Correcting it here rather
+than editing it away, because the mistake is instructive.
+
+**The coverage numbers were computed at the wrong layer.** 12.0% and 68.2% came
+from counting bench rows by gold label. That ignores gates 1, 2 and 3, which
+already decline most rows for their own reasons. Simulating the *whole chain*
+over all 677 rows:
+
+| | rows | coverage | accuracy |
+|---|---|---|---|
+| gates 1+2+3 alone | 230 | **34.0%** | 0.9913 |
+| after gate 0 | 208 | **30.7%** | 0.9904 |
+
+So real fast-path coverage is 34.0%, not 75.9% or 68.2% — those figures were
+measured before `arg_extract` and the category cross-check, which between them
+decline about half the rows that clear the confidence gate.
+
+**Gate 0 blocked 22 rows and every one of them was correct:**
+
+| predicted tool | blocked | of which wrong |
+|---|---|---|
+| `organize_files` | 16 | 0 |
+| `type_text` | 3 | 0 |
+| `press_hotkey` | 2 | 0 |
+| `press_key` | 1 | 0 |
+
+Zero errors prevented, 22 correct actions sent to a 28.85 s planner instead of
+a 1.4 s head.
+
+### The reasoning error, which is the part worth keeping
+
+Gate 0 commits the exact mistake I had just finished diagnosing in the
+confidence gate. Declining returns `None`, and `None` means "use the planner".
+The planner measured **0.543** against this head's **0.957**. So gate 0 does
+not prevent a risky action — it hands the decision to a less reliable decider.
+
+**A gate bounds blast radius only if its fallback is safer than the thing it
+guards.** Nothing in this system currently is. I wrote that sentence about the
+confidence gate and then built gate 0 without applying it.
+
+And the fast path does not create the exposure in the first place.
+`organize_files`, `delete_item` and `send_email` were already fired unattended
+by the planner before this module existed. `grep -rn "confirm" src/` finds
+nothing: **there is no confirmation path anywhere in the agent, on either
+route.** That is the actual safety hole, and it is larger than anything the
+fast path introduced. Gate 0 was addressing a 3.3% slice of a problem that
+exists on 100% of the planner's steps too.
+
+Gate 0 is therefore **off by default**, behind
+`FAST_PATH_GATE_CONSEQUENCE=1`, with `research/test_gate0.py` pinning its
+behaviour for anyone who turns it on. The `IRREVERSIBLE` / `INJECTION`
+classification stays exported, because it is the basis for the confirmation
+work that would actually fix this.
+
+### Two findings that do survive
+
+**`arg_extract` already refuses the dangerous case.** Of 64 keyboard-class
+bench rows it declines 58 (90.6%). The 6 it answers have the keystroke written
+literally in the user's own clause — "press ctrl shift escape" →
+`{'keys': ['ctrl','shift','escape']}`. Inventing a chord, which is the
+unbounded case, is already refused. A hand-written gate on top of that was
+redundant.
+
+**Keyboard steps come from clause decomposition, not clause text**, which is
+why the head is 6 points worse on them (0.8994 vs 0.9614) and why a
+deterministic rule cannot help. A goal like "use windows search to start
+notepad" expands to press `win` → type `notepad` → press `enter`, and contains
+no keyboard verb at all. `clause_for_step` consequently returns a *different*
+clause for these rows: gold `press_hotkey` with clause "run notepad via cmd".
+I tested a syntactic rule on the class anyway — 0.600 precision at 23.4%
+coverage against the head's 0.9062. Negative result, recorded: one clause maps
+to several steps, so no amount of reading the clause recovers which step this
+is.
+
+### What I should have done
+
+Measured the chain before changing it. The 70-row paired sample was enough to
+kill the confidence gate but far too small to evaluate a replacement: it held
+2 irreversible rows, and I noted that at the time, then built a gate on them
+anyway.

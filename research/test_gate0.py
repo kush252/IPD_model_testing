@@ -1,4 +1,9 @@
-"""Gate 0 must decline every unbounded tool, at ANY confidence.
+"""Gate 0, WHEN ENABLED, must decline every unbounded tool at ANY confidence.
+
+Gate 0 ships off: measured over the full bench it blocked 22 correct rows and
+zero wrong ones, and deferring hands the decision to a less accurate planner.
+This test pins the behaviour of the opt-in path so that anyone who turns it on
+gets what the docstring promises.
 
 Stubs the tool head so this runs without the 842 MB checkpoint. The point is
 the policy, not the model: if gate 0 can be passed by a confident enough
@@ -7,6 +12,11 @@ collapses.
 """
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+# The gate is OFF by default (it blocked 22 correct bench rows and 0 wrong
+# ones). Turn it on for this test, which checks that WHEN enabled it behaves
+# as specified -- not that it should be enabled.
+os.environ["FAST_PATH_GATE_CONSEQUENCE"] = "1"
 
 from src.agent.router import fast_path as fp
 

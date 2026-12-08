@@ -70,21 +70,36 @@ Crediting the planner every defensible-alternative row leaves it 3-for-24
 against. The threshold is kept env-tunable and the default is left strict, but
 it is NOT the safety argument and must not be cited as one.
 
-GATE 0 IS THE SAFETY ARGUMENT. What a confidence number cannot express is that
-being wrong costs different amounts for different tools. A wrong open_url costs
-a browser tab; a wrong organize_files moves a directory; a wrong press_hotkey
-does whatever the focused window does with that chord. Gate 0 declines the
-irreversible and keyboard/mouse classes outright, whatever the confidence,
-which costs the planner's latency on 12.0% of bench steps (81/677) and leaves
-68.2% on the fast path.
+GATE 0 IS NOT THE SAFETY ARGUMENT EITHER, AND IS OFF BY DEFAULT. It was added
+on the reasoning that a confidence number cannot express how much being wrong
+costs -- a wrong open_url costs a browser tab, a wrong organize_files moves a
+directory, a wrong press_hotkey does whatever the focused window does. That
+reasoning is sound. The gate built from it was not.
 
-The honest reason to prefer this to a threshold: the head's only
-injection-class error on the paired sample was press_hotkey -> press_key at
-0.7954, caught today only because 0.90 happens to sit above it. That is luck,
-not a guarantee, and the accuracy-optimal threshold would spend it. Note also
-that the paired sample held just 2 irreversible rows, so it does NOT license a
-claim that the head is safe on them -- that absence of evidence is itself a
-reason for gate 0 rather than against it.
+Simulating the whole chain over the 677-row bench: gates 1+2+3 alone take 230
+rows (34.0% coverage) at 0.9913. Gate 0 blocks 22 of those, and ALL 22 WERE
+CORRECT -- 16 organize_files, 3 type_text, 2 press_hotkey, 1 press_key. It
+prevented zero errors.
+
+And it repeats the very error it was written to fix: declining returns None,
+which means "use the planner", and the planner measured 0.543 against this
+head's 0.957. Gate 0 therefore does not prevent a risky action, it hands the
+decision to a worse decider. A gate bounds blast radius only if its fallback
+is SAFER than the thing it guards.
+
+Nor does this module create the exposure. organize_files, delete_item and
+send_email were already fired unattended by the planner before the fast path
+existed; src/ contains no confirmation path at all. THAT is the real hole, and
+it is larger than anything the fast path introduced.
+
+Two things that do survive from the attempt, and are worth keeping in mind:
+arg_extract already declines 90.6% of keyboard-class rows, and the ~9% it
+answers have the keystroke written literally in the user's own clause, so the
+dangerous case -- inventing a chord -- is already refused. And the head is 6
+points worse on the gated class (0.8994 vs 0.9614), because press_key,
+press_hotkey and type_text are three ways to describe typing and the step
+often comes from decomposing a clause like "use windows search to start
+notepad", which contains no keyboard verb at all.
 
 Gate 3 is the interesting one, and HOW MUCH it is worth depends on which tool
 head is loaded:
@@ -207,6 +222,32 @@ INJECTION = {"type_text", "press_key", "press_hotkey", "click",
 #: argument reasoning, so neither can quietly widen the other.
 NEVER_FAST = IRREVERSIBLE | INJECTION
 
+#: OFF BY DEFAULT, because measurement did not support it. Shipping it on was
+#: a mistake I made and then measured; the numbers are in RESULTS.md under
+#: "Gate 0 was 22-for-0 against".
+#:
+#: Simulating the whole gate chain over the 677-row bench: gates 1+2+3 alone
+#: take 230 rows (34.0% coverage) at 0.9913 accuracy. Gate 0 blocks 22 of
+#: those 230 -- and all 22 were CORRECT. It prevented zero errors.
+#:
+#: The deeper problem is that gate 0 repeats the exact error it was written to
+#: fix. Declining here returns None, which means "use the planner", and the
+#: planner measured 0.543 against this head's 0.957. So gate 0 does not stop a
+#: risky action; it hands the decision to a less reliable decider. A gate can
+#: only bound blast radius if the fallback is SAFER than what it is guarding,
+#: and nothing in this system currently is.
+#:
+#: Nor does the fast path newly create the exposure. organize_files,
+#: delete_item and send_email were already fired unattended by the planner
+#: before this module existed; there is no confirmation path anywhere in src/.
+#: That missing path is the real safety hole, and it is bigger than anything
+#: the fast path introduced -- see RESULTS.md.
+#:
+#: The classification above is kept because it is the basis for that work, and
+#: the gate is kept behind this flag so it can be turned on deliberately.
+GATE_CONSEQUENCE = os.environ.get("FAST_PATH_GATE_CONSEQUENCE",
+                                  "0") not in ("0", "", "false", "False")
+
 ENABLED = os.environ.get("FAST_PATH", "1") not in ("0", "", "false", "False")
 
 #: Preference order, and the order matters for gate 3 rather than for accuracy:
@@ -297,9 +338,10 @@ def next_action(goal: str, history) -> Optional[Dict[str, Any]]:
         STATS["goal_complete"] += 1
         return None
 
-    if tool in NEVER_FAST:
-        # Gate 0: blast radius, not confidence. Deferring costs the planner's
-        # latency on ~12% of steps and bounds what a wrong answer can do.
+    if GATE_CONSEQUENCE and tool in NEVER_FAST:
+        # Opt-in only. See GATE_CONSEQUENCE above for why this is off by
+        # default: it blocked 22 correct rows and 0 wrong ones, and deferring
+        # hands the decision to a less accurate model.
         STATS["consequence"] += 1
         print("[FastPath] %s is %s -> planner (conf was %.3f)"
               % (tool, "irreversible" if tool in IRREVERSIBLE else "injection",
@@ -369,4 +411,5 @@ def report() -> str:
 
 __all__ = ["next_action", "available", "report", "STATS",
            "FAST_PATH_CONFIDENCE", "ENABLED",
-           "NEVER_FAST", "IRREVERSIBLE", "INJECTION"]
+           "NEVER_FAST", "IRREVERSIBLE", "INJECTION",
+           "GATE_CONSEQUENCE"]
