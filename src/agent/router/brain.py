@@ -40,7 +40,18 @@ import os
 # doing the work rather than its centre. The external review set
 # (research/external/out/review_desktop.csv, 488 unreviewed rows) is what would
 # turn it into a fit. Abstention still has no out_of_scope CLASS to fall back to.
-CONFIDENCE_THRESHOLD = float(os.environ.get("CONFIDENCE_THRESHOLD", "0.35"))
+#
+# TWO VALUES, because 0.35 is a property of checkpoint v3 and not of the module.
+# The band it sits in was measured on v3's predictions; the stock Router has a
+# completely different confidence distribution (mean 0.842 when right, 0.783
+# when wrong -- separation 0.059), and applying 0.35 to it would be a gate four
+# times looser than the one it was given, fitted on a model it has never seen.
+# The chosen value is reconciled with FINETUNED after the checkpoint load below.
+_THRESHOLD_FINETUNED = 0.35
+_THRESHOLD_STOCK = 0.72
+_THRESHOLD_ENV = os.environ.get("CONFIDENCE_THRESHOLD")
+CONFIDENCE_THRESHOLD = (float(_THRESHOLD_ENV) if _THRESHOLD_ENV
+                        else _THRESHOLD_FINETUNED)
 
 # --- Which weights ---------------------------------------------------------
 # The fine-tuned checkpoint is a different model from the stock Router in three
@@ -115,6 +126,14 @@ try:
 except ImportError:
     laya_router = None
     print("Warning: 'laya' package not found. Routing will use SLM fallback only.")
+
+# Now that it is known WHICH weights loaded, pick the threshold they were fitted
+# for. An explicit CONFIDENCE_THRESHOLD in the environment always wins.
+if _THRESHOLD_ENV is None and not FINETUNED:
+    CONFIDENCE_THRESHOLD = _THRESHOLD_STOCK
+    print("[Brain] stock Router -> CONFIDENCE_THRESHOLD %.2f "
+          "(0.35 was fitted on checkpoint v3 and does not transfer)"
+          % CONFIDENCE_THRESHOLD)
 
 from src.tools.registry import get_top_level_categories, get_category_tools
 from src.agent.router.slm_fallback import slm_categorize, slm_select_tool
