@@ -1,0 +1,29 @@
+{
+ "n_goals": 10,
+ "arms": {
+  "all 34": {
+   "wall_median": 18.21301794052124,
+   "prompt_median": 9.5126675,
+   "decode_median": 8.516725000000001,
+   "correct": 8,
+   "capped": 1,
+   "mean_tools": 34
+  },
+  "top-1 cat": {
+   "wall_median": 26.07302153110504,
+   "prompt_median": 8.9951355,
+   "decode_median": 8.9768695,
+   "correct": 6,
+   "capped": 4,
+   "mean_tools": 8
+  },
+  "top-2 cats": {
+   "wall_median": 22.143808007240295,
+   "prompt_median": 13.614146,
+   "decode_median": 9.4198355,
+   "correct": 7,
+   "capped": 1,
+   "mean_tools": 13.2
+  }
+ }
+}

@@ -75,9 +75,19 @@ def ranked_categories(goal, history):
     """The router's classes, best first, from the raw per-class scores."""
     text = render_state(goal, history)
     r = brain.laya_router.predict(text, brain.LAYA_QUESTIONS)["answers"]["label"]
-    scores = r.get("scores") or r.get("choice_scores") or {}
+    # The key is "probabilities". An earlier version of this probe looked for
+    # "scores"/"choice_scores", found neither, and silently fell back to the
+    # single top choice -- so the top-2 arm sent the SAME tool set as top-1,
+    # Ollama matched the identical prompt in its KV cache, prompt eval came
+    # back as 0.12 s, and the arm looked 43.6% faster. That number was my bug,
+    # not a speedup. Hence the hard failure here instead of a fallback.
+    scores = r.get("probabilities") or {}
     if not scores:
-        return [r["choice"]], {}
+        raise RuntimeError(
+            "no per-class probabilities in the router answer (keys: %s). "
+            "Do not fall back to the top choice: that silently makes the "
+            "top-2 arm identical to top-1 and the timing meaningless."
+            % sorted(r))
     return sorted(scores, key=lambda k: -scores[k]), scores
 
 
@@ -100,6 +110,12 @@ def ask(goal, history, tools, note):
         "out_tok": r.get("eval_count", 0),
         "calls": calls,
         "capped": r.get("done_reason") == "length",
+        # Ollama reuses the KV cache only on an EXACT prompt match. A prompt
+        # of hundreds of tokens that evaluates in under a second did not get
+        # evaluated -- it was served from cache, and its timing says nothing
+        # about what this arm costs.
+        "cached": (r.get("prompt_eval_duration", 0) / NS < 1.0
+                   and r.get("prompt_eval_count", 0) > 100),
     }
 
 
@@ -116,6 +132,14 @@ def main():
         order, scores = ranked_categories(goal, hist)
         top1 = registry.get_tool_schemas_for_categories(order[:1])
         top2 = registry.get_tool_schemas_for_categories(order[:2])
+        # Guard the thing that broke this probe once: if two arms end up with
+        # the same tool set their prompts are byte-identical, the second is a
+        # cache hit, and the comparison is void.
+        if len(top2) <= len(top1):
+            raise RuntimeError(
+                "top-2 (%d tools, %s) is not larger than top-1 (%d tools, %s) "
+                "for %r -- the arms would send identical prompts"
+                % (len(top2), order[:2], len(top1), order[:1], goal))
         row = {"goal": goal, "want": want, "cats": order[:2]}
         for name, tools in (("all 34", ALL), ("top-1 cat", top1),
                             ("top-2 cats", top2)):
@@ -140,20 +164,26 @@ def main():
     print("=" * 76)
     print(" SUMMARY  (%d goals)" % len(CASES))
     print("=" * 76)
-    print(" %-12s %6s %9s %9s %9s %7s %7s"
-          % ("arm", "tools", "wall med", "prompt", "decode", "correct", "capped"))
+    print(" %-12s %6s %9s %9s %9s %7s %7s %7s"
+          % ("arm", "tools", "wall med", "prompt", "decode", "correct",
+             "capped", "CACHED"))
     base_med = None
     for name in ("all 34", "top-1 cat", "top-2 cats"):
         rs = arms[name]
         med = statistics.median(r["wall"] for r in rs)
         if base_med is None:
             base_med = med
-        print(" %-12s %6.1f %8.2fs %8.2fs %8.2fs %6d/%d %7d"
+        print(" %-12s %6.1f %8.2fs %8.2fs %8.2fs %6d/%d %7d %7d"
               % (name, statistics.mean(r["n_tools"] for r in rs), med,
                  statistics.median(r["prompt_s"] for r in rs),
                  statistics.median(r["decode_s"] for r in rs),
                  sum(r["correct"] for r in rs), len(rs),
-                 sum(r["capped"] for r in rs)))
+                 sum(r["capped"] for r in rs),
+                 sum(r["cached"] for r in rs)))
+        if any(r["cached"] for r in rs):
+            print("      ^ %d cache hit(s): this arm sent a prompt an"
+                  " earlier arm had already sent. Timing VOID."
+                  % sum(r["cached"] for r in rs))
     print()
     for name in ("top-1 cat", "top-2 cats"):
         rs = arms[name]

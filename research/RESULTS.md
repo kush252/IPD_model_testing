@@ -1187,3 +1187,56 @@ train and the bench slice went to 0. The transition is now learnable and
 unmeasurable, which is better than unlearnable and measured, but it is not the
 end state. The end state needs more families carrying that transition so both
 sides can hold some, and that is a composer change, not a split change.
+
+## Speed: a sixth lever measured and rejected, and a retraction
+
+`probe_prompt_cost.py` showed prompt eval is 47% of a planner call at a linear
+7.4 ms/token, which made narrowing the per-step tool set look like the one
+untouched half of the budget. A 3-goal run put 13 tools at 24.59 s against 48.24 s
+for all 34, both 3/3 correct, and I reported that as a 49% speed lead.
+
+**That was my own bug.** The probe read the router's per-class scores from
+`scores`/`choice_scores`; the actual key is `probabilities`. Finding neither, it
+fell back to the single top choice, so the top-2 arm sent the SAME tool set as
+top-1, Ollama matched the byte-identical prompt in its KV cache, prompt eval came
+back as 0.12 s, and the arm looked fast. The number measured a duplicate request.
+
+`probe_twocat.py` now raises instead of falling back, refuses to run if two arms
+would produce the same tool set, and flags any arm whose prompt evaluates too
+fast for its token count. Re-run over 10 goals with a correctness gate:
+
+| arm | tools | prompt | decode | wall median | correct | capped |
+|---|---|---|---|---|---|---|
+| all 34 | 34.0 | 9.51 s | 8.52 s | 18.21 s | **8/10** | 1 |
+| top-1 category | 8.0 | 9.00 s | 8.98 s | 26.07 s (+43.2%) | 6/10 | 4 |
+| top-2 categories | 13.2 | 13.61 s | 9.42 s | 22.14 s (+21.6%) | 7/10 | 1 |
+
+Both narrowing arms are slower AND less correct, so the lever is rejected. The
+baseline's 18.21 s median matches the ~17 s recorded earlier, which is the check
+that this run is comparable at all -- the 48 s figures in the 3-goal run were a
+cold model and should not be compared to anything.
+
+The `capped` column is the mechanism, and it is the same one that killed
+`hierarchical`: given too few tools the model deliberates to the 512-token cap
+and returns NO tool call. Four of ten at top-1. A missed call escalates and pays
+a second planner round, so an arm that drops calls is not faster even when its
+own wall time is lower.
+
+**An observation that needs its own measurement.** Sending 13 tools cost MORE
+prompt time (13.61 s) than sending 34 (9.51 s), despite roughly half the tokens.
+At 7.4 ms/token the 34-tool prompt (~2853 tokens) should cost ~21 s and it cost
+9.5 s. The consistent explanation is that the full 34-tool block is byte-identical
+on every call and is partially reused, while a per-step subset changes on every
+call and never is -- which would contradict `probe_prefix.py`'s conclusion that a
+stable prefix buys nothing because Ollama requires an exact match. One of those
+two results is wrong and I have not yet determined which. Recorded as an open
+question, not a finding.
+
+If the prefix explanation holds it inverts the design: the constant 34-tool
+payload is not the cost to remove, it is the thing making the prompt cheap, and
+any router that varies the tool list per step would make the system slower. That
+is worth settling before anyone optimises in either direction.
+
+Running total: six speed levers measured, six rejected. Not calling the SLM at
+all -- the Laya fast path -- remains the only candidate, and it is blocked on the
+tool head.
