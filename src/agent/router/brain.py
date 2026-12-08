@@ -4,19 +4,66 @@ Architecture:
   Laya (System-1, fast) → confidence check → SLM fallback (qwen2.5:1.5b via Ollama) if low confidence
 """
 
+import json
+import os
+
 # --- Confidence threshold ---
 # Below this value, Laya's decision is considered unreliable and the SLM fallback is used.
+#
+# NOT re-fitted for the fine-tuned checkpoint, deliberately. On the 417-row bench the
+# threshold sweep returned 0.00, which is degenerate rather than a result: accuracy is
+# 0.976, so EVERY threshold clears a 10% error bar and the sweep just picks maximum
+# coverage. Confidence separation did improve (0.059 -> 0.123) but over 10 wrong rows,
+# which is too thin to fit anything on. 0.72 costs ~2% coverage at 0.985 accepted
+# accuracy, which is a defensible place to sit until there is a real abstention class.
+# See research/RESULTS.md, "Finding 1 is not resolved".
 CONFIDENCE_THRESHOLD = 0.72
 
-# Single shared Laya instance for the whole agent (verifier.py imports THIS one —
-# creating a second Router loads another full copy of the weights, ~2.3 GB).
-# device=None lets Laya auto-detect: cuda -> mps -> xpu -> cpu.
+# --- Which weights ---------------------------------------------------------
+# The fine-tuned checkpoint is a different model from the stock Router in three
+# ways that all have to be honoured together or the output is silently wrong:
+#
+#   1. question id is "label", not "category"
+#   2. `criteria` is a LIST of bare label names in training-CSV order, not a dict
+#      of prose. laya derives labels by order of appearance in the training csv,
+#      so the order is part of the model, not a presentation choice.
+#   3. the input is render_state(goal, history), not the raw request string.
+#      Even a first step is "GOAL: x\nDONE: (nothing yet)\nNEXT:", not a sentence.
+#
+# So the spec is read from the checkpoint rather than restated here. Restating it
+# is how it drifts.
+ROUTER_CHECKPOINT = os.environ.get(
+    "ROUTER_CHECKPOINT",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                 "..", "..", "..", "fine_tune_output"))
+USE_FINETUNED = os.environ.get("USE_FINETUNED", "1") not in ("0", "", "false", "False")
+
+laya_router = None
+FINETUNED = False
+LAYA_QUESTIONS = None
+
 try:
     import torch
+    import laya as _laya
     from laya import Router
     from src.agent import config
 
-    laya_router = Router(preload=True, device=config.LAYA_DEVICE)
+    _ckpt = os.path.abspath(ROUTER_CHECKPOINT)
+    _spec = os.path.join(_ckpt, "questions.json")
+
+    if USE_FINETUNED and os.path.isdir(_ckpt) and os.path.exists(_spec):
+        laya_router = _laya.load(_ckpt, device=config.LAYA_DEVICE or (
+            "cuda" if torch.cuda.is_available() else "cpu"))
+        LAYA_QUESTIONS = json.load(open(_spec, encoding="utf-8"))
+        FINETUNED = True
+        print(f"[Laya] fine-tuned checkpoint: {_ckpt}")
+        print(f"[Laya] categories: {LAYA_QUESTIONS['label']['criteria']}")
+    else:
+        if USE_FINETUNED:
+            print(f"[Laya] no checkpoint at {_ckpt} -> stock Router "
+                  "(state conditioning OFF)")
+        laya_router = Router(preload=True, device=config.LAYA_DEVICE)
+
     _dev = getattr(getattr(laya_router, "device", None), "type", config.LAYA_DEVICE or "auto")
     if torch.cuda.is_available():
         print(f"[Laya] GPU detected ({torch.cuda.get_device_name(0)}) -> device={_dev}")
@@ -28,6 +75,7 @@ except ImportError:
 
 from src.tools.registry import get_top_level_categories, get_category_tools
 from src.agent.router.slm_fallback import slm_categorize, slm_select_tool
+from src.agent.router.state_format import render_state
 
 # ---------------------------------------------------------------------------
 # Rich Laya criteria (guide Section 8: explicit descriptions + examples + contrasts)
@@ -66,7 +114,18 @@ CATEGORY_CRITERIA = {
         "Examples: 'press enter', 'press alt tab', 'click here', 'move the mouse', 'type hello', "
         "'press ctrl+c', 'scroll down', 'switch the app', 'hold shift'. "
         "NOT for opening apps or searching the internet."
-    )
+    ),
+    "file_explorer": (
+        "Requests to work with files and folders on this computer \u2014 finding, listing, "
+        "moving, copying, renaming, deleting, organising, or opening a folder to look "
+        "inside it. "
+        "Examples: 'what files are in D:\\\\temp', 'find report.pdf', 'move X to Y', "
+        "'rename this file', 'organise my downloads', 'show me that folder', "
+        "'delete the old logs', 'how big is this file'. "
+        "The key signal is a path, a filename, or a folder being the thing acted on. "
+        "NOT for launching the File Explorer application itself with no folder in mind "
+        "\u2014 that is 'application'."
+    ),
 }
 
 TOOL_CRITERIA = {
@@ -154,31 +213,62 @@ TOOL_CRITERIA = {
 # Public routing functions
 # ---------------------------------------------------------------------------
 
-def categorize_with_laya(request: str) -> str:
+def router_is_finetuned() -> bool:
+    """True when the state-conditioned checkpoint is loaded.
+
+    Callers use this to decide whether passing goal+history is worth anything,
+    and whether to keep deterministic short-circuits that exist only because the
+    stock router was unreliable.
     """
-    Routes a user request to one of: 'browser', 'application', 'interaction'.
-    
+    return FINETUNED
+
+def categorize_with_laya(request: str, goal: str = None, history=None) -> str:
+    """
+    Routes to one of: browser / application / interaction / research / file_explorer.
+
     Fast path: Laya (non-autoregressive, single forward pass).
     Fallback:  qwen2.5:1.5b via Ollama if Laya's confidence < CONFIDENCE_THRESHOLD.
+
+    Args:
+        request: the sub-request for this step. Used as the goal if `goal` is None,
+            and as the whole input when running on the stock Router.
+        goal: the user's ORIGINAL request. With the fine-tuned checkpoint this is
+            what belongs in GOAL:, not the current step — the model's job is to
+            decide what comes next given the goal and what is already done, so
+            passing the step would ask it a question it was not trained on.
+        history: steps already executed, oldest first (the dicts in steps.json).
+
+    `goal`/`history` are ignored on the stock Router, which was never trained on
+    the state format. Both are keyword-optional so existing single-argument calls
+    keep working.
     """
     if not laya_router:
         # No Laya — go straight to SLM
         print("[Brain] Laya unavailable → SLM fallback")
         return slm_categorize(request, CATEGORY_CRITERIA)
 
-    questions = {
-        "category": {
-            "type": "choice",
-            "instructions": (
-                "You are routing a user request to the correct system. "
-                "Choose the single best category for this request."
-            ),
-            "criteria": CATEGORY_CRITERIA
+    if FINETUNED:
+        # The checkpoint's own spec. Do not rebuild it from CATEGORY_CRITERIA:
+        # the label ORDER is part of the trained model.
+        questions = LAYA_QUESTIONS
+        qid = "label"
+        text = render_state(goal or request, history)
+    else:
+        questions = {
+            "category": {
+                "type": "choice",
+                "instructions": (
+                    "You are routing a user request to the correct system. "
+                    "Choose the single best category for this request."
+                ),
+                "criteria": CATEGORY_CRITERIA
+            }
         }
-    }
+        qid = "category"
+        text = request
 
-    result = laya_router.predict(request, questions)
-    answer = result["answers"]["category"]
+    result = laya_router.predict(text, questions)
+    answer = result["answers"][qid]
     choice = answer["choice"]
     confidence = answer.get("confidence", 1.0)
 
@@ -207,6 +297,15 @@ def select_tool_with_laya(request: str, category: str) -> str:
 
     if not laya_router:
         print("[Brain] Laya unavailable → SLM fallback for tool selection")
+        return slm_select_tool(request, category, tools)
+
+    # The fine-tuned checkpoint has ONE head, fitted to the 5-way category question
+    # in its questions.json. tool_train.csv exists but no run has trained a tool
+    # head yet. Asking this checkpoint a tool question would still return a choice
+    # -- it is a choice head over text -- but the answer would be off-distribution
+    # and look exactly like a real one. Use the SLM until the head is trained.
+    if FINETUNED:
+        print("[Brain] tool head not fine-tuned → SLM for tool selection")
         return slm_select_tool(request, category, tools)
 
     questions = {

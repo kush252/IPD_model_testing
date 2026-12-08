@@ -473,10 +473,16 @@ Run of 2026-12-08, `laya-router-cat-v2`, 240 s on a Kaggle T4. Same recipe as be
 being the data: `cat_train.csv` 1,045 → 1,722 rows, state-conditioned share 18.4% →
 36.9%. Scored by `research/kaggle/cell5_eval_v3.py` on the 417-row bench.
 
-**These figures are the Kaggle run's own output, transcribed. They have not yet been
-independently re-scored locally the way the previous checkpoint was** (see
-"Independent verification" above). Until that is done they carry the same status as the
-0.943 did before it was checked.
+**Independently verified.** The checkpoint was downloaded and re-scored on this
+laptop's CPU, and the local run matched the Kaggle report on **all 49 fields** of
+`report_v3.json` -- every slice, every per-axis figure, both prediction distributions,
+the threshold candidate and the confidence separation.
+
+The check deliberately does not reimplement the metric: `research/verify_v3.py`
+executes `research/kaggle/cell5_eval_v3.py` unmodified against the downloaded weights
+and diffs the result field by field, exiting non-zero on any difference. Computing
+accuracy a second way and getting 0.976 would only show that two implementations
+agree; the claim being tested is that the published run reproduces.
 
 | slice | n | majority | before | after | Δ |
 |---|---|---|---|---|---|

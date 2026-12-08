@@ -2,7 +2,8 @@ import os
 import re
 from . import config
 from .state import AgentState
-from .router.brain import categorize_with_laya, select_tool_with_laya
+from .router.brain import (categorize_with_laya, select_tool_with_laya,
+                           router_is_finetuned)
 from .router.parser import parse_request
 
 # ── E-mail triage safety ─────────────────────────────────────────────────────
@@ -43,7 +44,8 @@ def _is_echo(body, source):
     shingles = {" ".join(s[i:i + 7]) for i in range(max(0, len(s) - 6))}
     return any(" ".join(b[i:i + 7]) in shingles for i in range(len(b) - 6))
 
-from .memory.storage import create_run, append_step, update_step_verified, get_recent_steps
+from .memory.storage import (create_run, append_step, update_step_verified,
+                             get_recent_steps, get_all_steps)
 from .planner import (
     generate_full_plan, generate_next_action, GOAL_COMPLETE_SIGNAL,
     STATUS_ACTION, STATUS_COMPLETE, STATUS_STUCK,
@@ -397,21 +399,120 @@ def parse_request_node(state: AgentState) -> AgentState:
     }
 
 
+# When the regex parser is confident it answers and Laya is never consulted. That
+# was right while Laya was the stock zero-shot model at 22% accuracy. With a
+# fine-tuned state-conditioned checkpoint it is backwards: the parser sees only the
+# current sub-request and cannot know what has already been done, which is exactly
+# the information the checkpoint was trained to use.
+#
+# TRUST_PARSER=1 restores the old short-circuit, so the two paths can be A/B'd on
+# the same goals rather than argued about.
+TRUST_PARSER = os.environ.get("TRUST_PARSER", "0") not in ("0", "", "false", "False")
+
+
 def categorize_request_node(state: AgentState) -> AgentState:
     """
-    Node 2: Trust the parser if confident; otherwise ask Laya.
+    Node 2: route this step to a category.
+
+    With the fine-tuned checkpoint the router is asked "given the GOAL and what is
+    already DONE, what comes NEXT" -- so it needs the original goal and the step
+    history, not just the current sub-request.
     """
     raw = state["request"]
     parser_hint = state.get("likely_category", "unknown")
 
-    if parser_hint != "unknown":
+    if parser_hint != "unknown" and (TRUST_PARSER or not router_is_finetuned()):
         print(f"[Router] Parser confident: '{parser_hint}' (Laya skipped)")
         return {"category": parser_hint}
 
-    print(f"[Router] Ambiguous → Laya: '{raw}'")
-    category = categorize_with_laya(raw)
+    goal = state.get("goal") or raw
+    history = []
+    run_folder = state.get("run_folder", "")
+    if run_folder:
+        try:
+            history = get_all_steps(run_folder)
+        except Exception as exc:          # a broken history must not kill the run
+            print(f"[Router] could not load history ({exc}); routing without it")
+
+    print(f"[Router] → Laya | goal='{goal[:60]}' | {len(history)} step(s) done")
+    category = categorize_with_laya(raw, goal=goal, history=history)
+    if parser_hint != "unknown" and parser_hint != category:
+        print(f"[Router] note: parser said '{parser_hint}', Laya said '{category}'")
     print(f"[Laya] category='{category}'")
     return {"category": category}
+
+
+#: A Windows path, quoted or bare: D:\temp, "C:\Program Files\x", .\reports
+_PATH_RE = re.compile(r'"([^"]+)"|\'([^\']+)\'|([A-Za-z]:\\[^\s,;]*|\.{1,2}\\[^\s,;]*)')
+
+#: Single-argument file tools, keyed by the parameter name they expect. Tools that
+#: need two paths (move/copy/rename) or a second value (create_folder) are NOT here:
+#: guessing a destination from one sentence is how files end up in the wrong place.
+_FILE_SINGLE_ARG = {
+    "list_directory": "directory",
+    "get_all_file_names": "directory",
+    "open_folder": "directory",
+    "organize_files": "directory",
+    "get_file_metadata": "path",
+    "delete_item": "path",
+}
+
+
+def _extract_path(text: str) -> str:
+    """First quoted string or Windows path in `text`, or "" if there is none."""
+    m = _PATH_RE.search(text or "")
+    if not m:
+        return ""
+    return next((g for g in m.groups() if g), "").strip()
+
+
+def file_explorer_tool_node(state: AgentState) -> AgentState:
+    """Node 3F: pick a file-system tool.
+
+    The router can now return `file_explorer`, which previously fell through to
+    `browser_node` and silently opened a web search instead.
+
+    Tool choice goes through select_tool_with_laya, which routes to the SLM: the
+    fine-tuned checkpoint has a category head only, no tool head.
+
+    Multi-path operations (move, copy, rename) and create_folder are deliberately
+    NOT resolved here. They need a source AND a destination, and inferring the
+    second from one sentence risks writing to the wrong place. The planner supplies
+    both when it emits the tool directly, which is the path those should take.
+    """
+    target = state.get("parsed_target", state["request"])
+    raw = str(state.get("request", ""))
+    print("[Node] Routing file_explorer tool\u2026")
+
+    tool_name = select_tool_with_laya(raw, "file_explorer")
+    path = _extract_path(raw) or _extract_path(str(target))
+
+    if tool_name == "search_files":
+        # Needs a directory AND a name; without both the search is meaningless.
+        name = ""
+        m = re.search(r"(?:find|search for|locate)\s+([^\s,]+)", raw, re.I)
+        if m:
+            name = m.group(1).strip("\"'")
+        if path and name:
+            args = {"directory": path, "name": name}
+        else:
+            print(f"[FileExplorer] search_files needs a directory and a name "
+                  f"(dir={path!r} name={name!r}) \u2014 falling back to list_directory")
+            tool_name, args = "list_directory", {"directory": path}
+    elif tool_name in _FILE_SINGLE_ARG:
+        args = {_FILE_SINGLE_ARG[tool_name]: path}
+    else:
+        # move/copy/rename/create_folder, or an unknown name from the SLM.
+        print(f"[FileExplorer] '{tool_name}' needs arguments this node does not "
+              f"infer; leaving them for the planner")
+        args = {}
+
+    if tool_name in _FILE_SINGLE_ARG and not path:
+        print("[FileExplorer] WARNING: no path found in the request; "
+              "the tool will likely error")
+
+    print(f"[FileExplorer] tool='{tool_name}' | args={args}")
+    return {"selected_tool": tool_name, "tool_arguments": args}
 
 
 def browser_tool_node(state: AgentState) -> AgentState:
