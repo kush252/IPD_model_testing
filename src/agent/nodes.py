@@ -349,13 +349,32 @@ def verify_node(state: AgentState) -> AgentState:
         print(f"[Verifier] DRY RUN → step {step_count} auto-verified=True")
         return {"step_verified": True, "goal_satisfied": step_count >= MAX_STEPS}
 
-    if state.get("selected_tool") in (_FILE_TOOLS | _RESEARCH_TOOLS | _EMAIL_READ_TOOLS):
-        # File tools report a structured 'OK:' / 'ERROR:' result, so success is decided
-        # directly. The LLM verifier can misread a valid "no matches found" as a failure,
-        # which would make the policy needlessly repeat the same search.
-        step_ok = tool_result.startswith("OK:")
-        print(f"[Verifier] file/research tool -> step_ok={step_ok} (deterministic)")
+    # Every tool result on disk -- all 330 steps across every run in runs/ --
+    # begins with either "OK" or "ERROR". execute_tool_node normalises them, so
+    # the prefix IS the success signal and it is unambiguous.
+    #
+    # This used to apply only to file/research/email tools, for the reason given
+    # at the time: they "report a structured OK:/ERROR: result, so success is
+    # decided directly". That reasoning was never specific to those tools.
+    #
+    # The model call it replaces could not have added anything. The verifier is
+    # handed the step description and the result string and nothing else, so for
+    # type_text returning "OK: True" it has no way to tell whether the keystrokes
+    # landed in the right window -- the one failure that actually matters here.
+    # It was answering a question it could not see the evidence for, at the cost
+    # of an Ollama round trip per step.
+    #
+    # Anything NOT carrying a recognisable prefix is genuinely ambiguous and
+    # still goes to the model.
+    _norm = (tool_result or "").strip().upper()
+    if _norm.startswith("ERROR"):
+        step_ok = False
+        print("[Verifier] result is an ERROR -> step_ok=False (deterministic)")
+    elif _norm.startswith("OK"):
+        step_ok = True
+        print("[Verifier] result is OK -> step_ok=True (deterministic)")
     else:
+        print("[Verifier] unrecognised result shape -> asking the model")
         step_ok = verify_step(
             goal=goal,
             run_folder=run_folder,

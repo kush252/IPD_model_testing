@@ -374,6 +374,24 @@ def generate_next_action(goal: str, run_folder: str = "", model: str = None):
     escalate (full tool set, then a larger token budget) before giving up.
     """
     model = model or config.POLICY_MODEL
+
+    # ── Fast path: skip the generative planner when Laya can answer safely ──
+    # Planning is 83% of wall clock at ~26 s per step, and latency correlates
+    # +1.000 with GENERATED tokens. A Laya tool head plus deterministic argument
+    # extraction produces the same action in under a second. It returns None
+    # unless its confidence, the argument extraction and the category head all
+    # agree, so the common case is still the planner -- but the covered case is
+    # ~30x faster. See src/agent/router/fast_path.py.
+    try:
+        from src.agent.router import fast_path
+        from src.agent.memory.storage import get_all_steps
+        steps = get_all_steps(run_folder) if run_folder else []
+        quick = fast_path.next_action(goal, steps)
+        if quick is not None:
+            return STATUS_ACTION, quick
+    except Exception as exc:
+        print(f"[FastPath] unavailable ({exc}) -> planner")
+
     history = _format_history_for_policy(run_folder)
     messages = build_policy_messages(goal, history)
     nudged = False   # have we already told the model its last proposal was redundant?
