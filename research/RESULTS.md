@@ -1716,3 +1716,53 @@ Measured the chain before changing it. The 70-row paired sample was enough to
 kill the confidence gate but far too small to evaluate a replacement: it held
 2 irreversible rows, and I noted that at the time, then built a gate on them
 anyway.
+
+## System-level speed: 1.46x end-to-end, not 20.6x
+
+20.6x is the ratio on a step the fast path *takes*. It is not the speedup of
+the system, and quoting it as one would be the same category of error as the
+0.4 s figure. Two things it omits:
+
+1. **Only 34.0% of bench steps are covered** (simulated through the full gate
+   chain, gate 0 off).
+2. **A declining step is not free.** It pays a tool-head forward pass (~1.28 s)
+   and then calls the planner anyway. 66% of steps now cost *more* than they
+   did before.
+
+Measured inputs, from the live `--dry` baseline and the warm latency run:
+
+| | s |
+|---|---|
+| planner cost per step (Arm A, 8 steps) | 52.99 |
+| step the fast path takes | 1.40 |
+| step the fast path declines (added cost) | 1.28 |
+
+So per-step cost is `c*1.40 + (1-c)*(1.28 + 52.99)`:
+
+| coverage | s/step | speedup | |
+|---|---|---|---|
+| 0.000 | 54.27 | 0.98x | fast path on but never firing — a net loss |
+| 0.307 | 38.04 | 1.39x | bench coverage with gate 0 **on** |
+| **0.340** | **36.29** | **1.46x** | bench coverage, gate 0 off |
+| 0.500 | 27.84 | 1.90x | |
+| 1.000 | 1.40 | 37.85x | every step covered |
+
+**Break-even coverage is 2.4%.** Above that the fast path wins; below it, the
+head pass costs more than it saves. At 34.0% it is comfortably net-positive but
+nowhere near the per-step ratio.
+
+This also prices gate 0 properly: turning it on moves coverage from 34.0% to
+30.7%, which is 1.46x → 1.39x. That is the real cost of the blast-radius
+argument — about 5% of the speed win, for zero measured errors prevented.
+
+### So: is speed improved?
+
+Yes, and the honest figure is **~1.46x on bench-representative workloads**,
+from 52.99 s/step to 36.29 s/step. Every earlier number in this document that
+implies more than that is per-covered-step and should be read as such.
+
+The ceiling is coverage, not latency. Getting from 34% to 50% coverage is worth
+more (1.46x → 1.90x) than making the head twice as fast (which would move
+1.46x to about 1.49x, since the head is a rounding error against a 53 s
+planner). The levers on coverage are `arg_extract`'s 0.608 answer rate and the
+category cross-check, not the head.
