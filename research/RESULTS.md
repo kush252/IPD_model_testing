@@ -1446,6 +1446,8 @@ the disagreements rather than another automated sweep.
 
 ## The confidence gate was answering the wrong question
 
+> **SUPERSEDED.** The coverage figures in this section were counted by gold label, not simulated through the gate chain, and the conclusion does not hold. Real chain coverage is 34.0%, and gate 0 blocked 22 correct rows while preventing 0 errors. See "Gate 0 was 22-for-0 against" below. Kept for the record.
+
 `FAST_PATH_CONFIDENCE` was 0.90, a number with nothing behind it. The only
 fitted gate in the repo is `research/gate_fit.json`, and it is the *category*
 head's, over 408 rows with 2 errors, carrying its own caveat: "fitted on 2
@@ -1578,6 +1580,8 @@ byte-identical in order to `tool_train.csv`'s order of first appearance, which
 matters because laya maps criteria to prefix slots by index.
 
 ## The full bench agrees with the 70 paired rows, and adds one argument for gate 0
+
+> **SUPERSEDED.** The coverage figures in this section were counted by gold label, not simulated through the gate chain, and the conclusion does not hold. Real chain coverage is 34.0%, and gate 0 blocked 22 correct rows while preventing 0 errors. See "Gate 0 was 22-for-0 against" below. Kept for the record.
 
 Running the gate analysis over all 677 bench rows rather than the 70 paired
 ones:
