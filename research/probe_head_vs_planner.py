@@ -157,12 +157,27 @@ def main():
     print("   both right  %2d     head only  %2d" % (both_ok, head_only))
     print("   neither     %2d     planner only %2d" % (neither, plan_only))
     print()
-    print("   NOTE the sample is deliberately enriched with rows the head got")
-    print("   WRONG (%d of %d, against %.1f%% in the bench), so the head's rate"
-          % (n_wrong, n, 100.0 * len(wrong) / len(rows)))
-    print("   here is a LOWER BOUND and the planner's is measured on an")
-    print("   unusually hard slice. Read the head-only / planner-only columns,")
-    print("   not the two percentages.")
+    if args.enrich:
+        print("   NOTE enriched: %d of %d rows are ones the head got WRONG, "
+              "against" % (n_wrong, n))
+        print("   %.1f%% in the bench. The head's rate here is a LOWER BOUND "
+              "and the" % (100.0 * len(wrong) / len(rows)))
+        print("   planner's is measured on an unusually hard slice. Read the")
+        print("   head-only / planner-only columns, not the two percentages.")
+    else:
+        print("   Plain random sample of the bench (%d of these %d rows are "
+              "ones the" % (n_wrong, n))
+        print("   head got wrong, against %.1f%% in the full bench), so both "
+              "rates are" % (100.0 * len(wrong) / len(rows)))
+        print("   estimates of bench performance.")
+        print()
+        print("   CONFOUND, which the numbers alone will not show: the gold")
+        print("   labels come from the composer that generated the head's")
+        print("   TRAINING data. The head knows the labelling convention and")
+        print("   the planner has never seen it, so some planner 'errors' are")
+        print("   defensible alternatives on axes this project has not settled")
+        print("   -- launch_method, search_vs_research, all_vs_files_only.")
+        print("   Credit the planner every one of those and it still loses.")
     # McNemar / exact sign test on the discordant pairs. With small samples
     # the direction means little: the enriched 40-row run gave 11 vs 5, which
     # looks decisive and carries p=0.21.

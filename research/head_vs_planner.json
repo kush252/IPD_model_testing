@@ -1,39 +1,15 @@
 {
- "n": 40,
- "n_wrong_enriched": 20,
- "head_ok": 20,
- "plan_ok": 14,
- "both": 9,
- "neither": 15,
- "head_only": 11,
- "plan_only": 5,
- "planner_s_per_step": 27.95,
+ "n": 70,
+ "n_wrong_enriched": 3,
+ "head_ok": 67,
+ "plan_ok": 38,
+ "both": 37,
+ "neither": 2,
+ "head_only": 30,
+ "plan_only": 1,
+ "planner_s_per_step": 28.85,
  "detail": [
   {
-   "gold": "search_files",
-   "head": "list_directory",
-   "head_ok": false,
-   "planner": [
-    "search_files"
-   ],
-   "plan_ok": true,
-   "conf": 0.9921,
-   "secs": 83.9,
-   "goal": "what all is there inside the KUSH folder in D"
-  },
-  {
-   "gold": "open_url",
-   "head": "open_url",
-   "head_ok": true,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": false,
-   "conf": 0.9917,
-   "secs": 48.9,
-   "goal": "study quantum computing and keep the notes then take me to https://github.com"
-  },
-  {
    "gold": "list_directory",
    "head": "list_directory",
    "head_ok": true,
@@ -41,411 +17,21 @@
     "list_directory"
    ],
    "plan_ok": true,
-   "conf": 0.9884,
-   "secs": 18.5,
-   "goal": "list the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp and tell me if a folder named browser exists"
-  },
-  {
-   "gold": "research_topic",
-   "head": "research_topic",
-   "head_ok": true,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": true,
-   "conf": 0.992,
-   "secs": 22.4,
-   "goal": "i need calculator then research solar energy storage and then type the meeting notes"
-  },
-  {
-   "gold": "search_browser",
-   "head": "search_browser",
-   "head_ok": true,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": false,
-   "conf": 0.9913,
-   "secs": 28.5,
-   "goal": "search for peft fine tuning then take a screenshot then open word, then type 'fine tuning methods' and hot press ctrl v"
-  },
-  {
-   "gold": "open_application_gui",
-   "head": "open_application_gui",
-   "head_ok": true,
-   "planner": [
-    "open_url"
-   ],
-   "plan_ok": false,
-   "conf": 0.9921,
-   "secs": 45.8,
-   "goal": "hunt down report.pdf after that launch notepad by typing it in windows search and then open https://github.com"
-  },
-  {
-   "gold": "right_click",
-   "head": "type_text",
-   "head_ok": false,
-   "planner": [
-    "search_files"
-   ],
-   "plan_ok": false,
-   "conf": 0.2457,
-   "secs": 23.5,
-   "goal": "open the cnotext menu"
-  },
-  {
-   "gold": "read_research",
-   "head": "read_research",
-   "head_ok": true,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": false,
-   "conf": 0.9916,
-   "secs": 44.7,
-   "goal": "i need background on transformer architectures and then show me more of what you stored on transformer architectures and start paint then enter my address"
-  },
-  {
-   "gold": "open_app",
-   "head": "double_click",
-   "head_ok": false,
-   "planner": [
-    "open_application_gui"
-   ],
-   "plan_ok": false,
-   "conf": 0.9763,
-   "secs": 35.1,
-   "goal": "research quantum computing and bring up notepad and then click twice quickly"
-  },
-  {
-   "gold": "search_browser",
-   "head": "search_browser",
-   "head_ok": true,
-   "planner": [
-    "search_browser"
-   ],
-   "plan_ok": true,
-   "conf": 0.9911,
-   "secs": 17.1,
-   "goal": "search the web for the weather in Mumbai, then open the website github.com"
-  },
-  {
-   "gold": "open_url",
-   "head": "open_url",
-   "head_ok": true,
-   "planner": [
-    "open_url"
-   ],
-   "plan_ok": true,
-   "conf": 0.9908,
-   "secs": 19.3,
-   "goal": "visit https://github.com, and then hit the windows key and open notepad"
-  },
-  {
-   "gold": "open_app",
-   "head": "open_app",
-   "head_ok": true,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": false,
-   "conf": 0.9916,
-   "secs": 40.3,
-   "goal": "study solar energy storage and keep the notes after that go back over the saved notes on solar energy storage after that fire up calculator, followed by put the meeting notes in"
-  },
-  {
-   "gold": "create_event",
-   "head": "get_upcoming_events",
-   "head_ok": false,
-   "planner": [
-    "get_upcoming_events"
-   ],
-   "plan_ok": false,
-   "conf": 0.2662,
-   "secs": 15.1,
-   "goal": "would you mind book friday morning for the review for me"
-  },
-  {
-   "gold": "open_application_cmd",
-   "head": "open_application_cmd",
-   "head_ok": true,
-   "planner": [
-    "search_files"
-   ],
-   "plan_ok": false,
-   "conf": 0.9897,
-   "secs": 21.9,
-   "goal": "is report.pdf on this machine then open notepad using the command prompt, then click twice quickly"
-  },
-  {
-   "gold": "send_email",
-   "head": "send_email",
-   "head_ok": true,
-   "planner": [
-    "get_unread_emails"
-   ],
-   "plan_ok": false,
-   "conf": 0.9919,
-   "secs": 27.8,
-   "goal": "drop my partner a message abouut the report"
-  },
-  {
-   "gold": "press_key",
-   "head": "search_browser",
-   "head_ok": false,
-   "planner": [
-    "open_application_gui"
-   ],
-   "plan_ok": false,
-   "conf": 0.9652,
-   "secs": 30.4,
-   "goal": "use windows search to start notepad, followed by hit escape"
-  },
-  {
-   "gold": "list_directory",
-   "head": "list_directory",
-   "head_ok": true,
-   "planner": [
-    "list_directory"
-   ],
-   "plan_ok": true,
-   "conf": 0.9916,
-   "secs": 21.8,
-   "goal": "grab a screenshot, and then tell me what D:\\Kush\\2nd Year\\projects\\IPD\\temp contains"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.9902,
-   "secs": 19.8,
-   "goal": "have you already looked into transformer architectures?"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": true,
-   "conf": 0.988,
-   "secs": 17.3,
-   "goal": "check what research is already stored, then research agentic ai only if it is missing"
-  },
-  {
-   "gold": "research_topic",
-   "head": "research_topic",
-   "head_ok": true,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": true,
-   "conf": 0.9896,
-   "secs": 18.0,
-   "goal": "gather information on quantum computing"
-  },
-  {
-   "gold": "right_click",
-   "head": "right_click",
-   "head_ok": true,
-   "planner": [],
-   "plan_ok": false,
-   "conf": 0.9912,
-   "secs": 51.5,
-   "goal": "go to https://github.com, once that is done launch notepad and right click to get the menu"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "list_research"
-   ],
-   "plan_ok": true,
-   "conf": 0.989,
-   "secs": 18.4,
-   "goal": "have you already looked into quantum computing?"
-  },
-  {
-   "gold": "get_all_file_names",
-   "head": "get_all_file_names",
-   "head_ok": true,
-   "planner": [],
-   "plan_ok": false,
-   "conf": 0.9919,
-   "secs": 51.4,
-   "goal": "launch calculator by typing it in windows search and only the files in C:\\Users\\KUSH\\Downloads please, skip directories"
-  },
-  {
-   "gold": "press_hotkey",
-   "head": "press_key",
-   "head_ok": false,
-   "planner": [],
-   "plan_ok": false,
-   "conf": 0.7965,
-   "secs": 52.3,
-   "goal": "filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4"
-  },
-  {
-   "gold": "get_all_file_names",
-   "head": "get_all_file_names",
-   "head_ok": true,
-   "planner": [
-    "list_directory"
-   ],
-   "plan_ok": false,
-   "conf": 0.9917,
-   "secs": 26.7,
-   "goal": "filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4"
-  },
-  {
-   "gold": "press_key",
-   "head": "type_text",
-   "head_ok": false,
-   "planner": [
-    "press_key"
-   ],
-   "plan_ok": true,
-   "conf": 0.9683,
-   "secs": 18.6,
-   "goal": "search for the latest AI news in the browser, press the printscreen key, then open word app and type 'Here are the latest updates to read later' then press hotkey ctrl v"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.9886,
-   "secs": 18.4,
-   "goal": "have you already loooked into transformer architectures thanks"
-  },
-  {
-   "gold": "research_topic",
-   "head": "research_topic",
-   "head_ok": true,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": true,
-   "conf": 0.9895,
-   "secs": 18.6,
-   "goal": "i need background on solar energy storage then go to https://en.wikipedia.org"
-  },
-  {
-   "gold": "double_click",
-   "head": "double_click",
-   "head_ok": true,
-   "planner": [
-    "double_click"
-   ],
-   "plan_ok": true,
-   "conf": 0.9922,
-   "secs": 49.8,
-   "goal": "Double click?"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.9892,
-   "secs": 17.7,
-   "goal": "have you already looked into solar energy storage?"
-  },
-  {
-   "gold": "delete_item",
-   "head": "open_folder",
-   "head_ok": false,
-   "planner": [
-    "search_files"
-   ],
-   "plan_ok": false,
-   "conf": 0.7974,
-   "secs": 17.3,
-   "goal": "i want you to bin report.pdf"
-  },
-  {
-   "gold": "get_all_file_names",
-   "head": "get_all_file_names",
-   "head_ok": true,
-   "planner": [
-    "search_browser"
-   ],
-   "plan_ok": false,
-   "conf": 0.9928,
-   "secs": 24.5,
-   "goal": "google best laptops under 50000 and then give me just the filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
-  },
-  {
-   "gold": "list_research",
-   "head": "research_topic",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.989,
+   "conf": 0.9906,
    "secs": 19.1,
-   "goal": "have you already looked into solar energy storage"
+   "goal": "List everything in D:\\Kush\\2nd Year\\projects\\IPD\\temp when you get a sec"
   },
   {
-   "gold": "search_browser",
+   "gold": "open_url",
    "head": "open_url",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.9902,
-   "secs": 16.4,
-   "goal": "google quantum computing for me"
-  },
-  {
-   "gold": "search_browser",
-   "head": "open_url",
-   "head_ok": false,
-   "planner": [
-    "research_topic"
-   ],
-   "plan_ok": false,
-   "conf": 0.9903,
-   "secs": 16.1,
-   "goal": "hey google quantum computing thanks"
-  },
-  {
-   "gold": "organize_files",
-   "head": "open_folder",
-   "head_ok": false,
-   "planner": [
-    "list_directory"
-   ],
-   "plan_ok": false,
-   "conf": 0.9921,
-   "secs": 18.3,
-   "goal": "tiy up D:\\Kush\\2nd Year\\projects\\IPD\\temp"
-  },
-  {
-   "gold": "get_unread_emails",
-   "head": "get_unread_emails",
    "head_ok": true,
    "planner": [
-    "get_unread_emails"
+    "open_url"
    ],
    "plan_ok": true,
-   "conf": 0.9911,
-   "secs": 21.1,
-   "goal": "read my latest emails"
+   "conf": 0.9916,
+   "secs": 17.3,
+   "goal": "open https://github.com thanks"
   },
   {
    "gold": "list_research",
@@ -456,20 +42,534 @@
    ],
    "plan_ok": false,
    "conf": 0.9879,
-   "secs": 16.7,
+   "secs": 19.1,
    "goal": "have you already looked into quantum computing"
   },
   {
+   "gold": "search_files",
+   "head": "search_files",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": true,
+   "conf": 0.9909,
+   "secs": 16.2,
+   "goal": "Is report.pdf on this machine for me"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9903,
+   "secs": 17.1,
+   "goal": "gather informmation on quantum computing"
+  },
+  {
    "gold": "search_browser",
+   "head": "search_browser",
+   "head_ok": true,
+   "planner": [
+    "search_browser"
+   ],
+   "plan_ok": true,
+   "conf": 0.9912,
+   "secs": 34.5,
+   "goal": "look best laptops under 50000 up on the web and only the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp please, skip directories"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9908,
+   "secs": 26.9,
+   "goal": "get notepad running then study quantum computing and keep the notes then key in hello world"
+  },
+  {
+   "gold": "open_url",
    "head": "open_url",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.9914,
+   "secs": 46.4,
+   "goal": "find report.pdf on the d drive, and then find notepad through the start menu, once that is done load https://github.com in the browser"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9916,
+   "secs": 17.2,
+   "goal": "I need you to fire up calculator"
+  },
+  {
+   "gold": "get_all_file_names",
+   "head": "get_all_file_names",
+   "head_ok": true,
+   "planner": [
+    "list_directory"
+   ],
+   "plan_ok": false,
+   "conf": 0.9908,
+   "secs": 30.5,
+   "goal": "filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp without the subfolders and then best laptops under 50000 on google, once that is done press alt f4"
+  },
+  {
+   "gold": "move_file",
+   "head": "move_file",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.1002,
+   "secs": 17.2,
+   "goal": "report.pdf belongs in D:\\Kush\\archive"
+  },
+  {
+   "gold": "search_browser",
+   "head": "search_browser",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": false,
+   "conf": 0.9911,
+   "secs": 23.1,
+   "goal": "google best laptops under 50000 and then give me just the filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "right_click",
+   "head": "right_click",
+   "head_ok": true,
+   "planner": [
+    "right_click"
+   ],
+   "plan_ok": true,
+   "conf": 0.9913,
+   "secs": 16.4,
+   "goal": "right click to get the menu"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9898,
+   "secs": 25.6,
+   "goal": "calculator please and then open https://en.wikipedia.org, once that is done read out everything under C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "take_screenshot",
+   "head": "take_screenshot",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9904,
+   "secs": 52.6,
+   "goal": "what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s"
+  },
+  {
+   "gold": "get_all_file_names",
+   "head": "get_all_file_names",
+   "head_ok": true,
+   "planner": [
+    "list_directory"
+   ],
+   "plan_ok": false,
+   "conf": 0.9913,
+   "secs": 25.4,
+   "goal": "only the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp please, skip directories, followed by i need notepad, once that is done open the context menu"
+  },
+  {
+   "gold": "open_application_gui",
+   "head": "open_application_gui",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": false,
+   "conf": 0.9909,
+   "secs": 20.4,
+   "goal": "open spotify using the start menu"
+  },
+  {
+   "gold": "send_email",
+   "head": "send_email",
+   "head_ok": true,
+   "planner": [
+    "get_unread_emails"
+   ],
+   "plan_ok": false,
+   "conf": 0.9918,
+   "secs": 34.9,
+   "goal": "email my teammate that the build is fixed"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.9877,
+   "secs": 49.9,
+   "goal": "do i have report.pdf anywhere after that get notepad running and collect material about quantum computing"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.99,
+   "secs": 22.6,
+   "goal": "look into solar energy storage and gather what you find, once that is done i need calculator and then open it with two quick clicks"
+  },
+  {
+   "gold": "open_application_cmd",
+   "head": "open_application_cmd",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.9912,
+   "secs": 35.2,
+   "goal": "find report.pdf on the d drive then start notepad from the command line, then list the files in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "list_research",
+   "head": "research_topic",
    "head_ok": false,
    "planner": [
     "research_topic"
    ],
    "plan_ok": false,
-   "conf": 0.9904,
+   "conf": 0.9892,
    "secs": 16.3,
-   "goal": "google quantum computing"
+   "goal": "have you already looked into solar energy storage?"
+  },
+  {
+   "gold": "take_screenshot",
+   "head": "take_screenshot",
+   "head_ok": true,
+   "planner": [
+    "take_screenshot"
+   ],
+   "plan_ok": true,
+   "conf": 0.991,
+   "secs": 17.4,
+   "goal": "read up on quantum computing, followed by capture the screen"
+  },
+  {
+   "gold": "take_screenshot",
+   "head": "take_screenshot",
+   "head_ok": true,
+   "planner": [
+    "take_screenshot"
+   ],
+   "plan_ok": true,
+   "conf": 0.9901,
+   "secs": 19.0,
+   "goal": "capture the screen then contents of D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "press_hotkey",
+   "head": "press_hotkey",
+   "head_ok": true,
+   "planner": [
+    "press_hotkey"
+   ],
+   "plan_ok": true,
+   "conf": 0.9806,
+   "secs": 30.5,
+   "goal": "press windows shift s"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.9906,
+   "secs": 48.6,
+   "goal": "is report.pdf on this machine, followed by notepad please, and then read up on quantum computing"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9901,
+   "secs": 18.0,
+   "goal": "bring up calculator, then navigate to https://en.wikipedia.org, followed by tell me what C:\\Users\\KUSH\\Downloads contains"
+  },
+  {
+   "gold": "open_application_cmd",
+   "head": "open_application_cmd",
+   "head_ok": true,
+   "planner": [
+    "open_application_cmd"
+   ],
+   "plan_ok": true,
+   "conf": 0.992,
+   "secs": 21.1,
+   "goal": "run calculator via cmd"
+  },
+  {
+   "gold": "open_url",
+   "head": "open_url",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9915,
+   "secs": 49.0,
+   "goal": "i need background on quantum computing then go to https://github.com"
+  },
+  {
+   "gold": "read_research",
+   "head": "read_research",
+   "head_ok": true,
+   "planner": [
+    "list_research"
+   ],
+   "plan_ok": false,
+   "conf": 0.9917,
+   "secs": 28.2,
+   "goal": "gather information on quantum computing, and then read the research i saved about quantum computing then launch notepad, and then write hello world"
+  },
+  {
+   "gold": "open_application_gui",
+   "head": "open_application_gui",
+   "head_ok": true,
+   "planner": [
+    "open_application_gui"
+   ],
+   "plan_ok": true,
+   "conf": 0.9917,
+   "secs": 43.1,
+   "goal": "launch calculator by typing it in windows search and only the files in C:\\Users\\KUSH\\Downloads please, skip directories"
+  },
+  {
+   "gold": "press_key",
+   "head": "press_key",
+   "head_ok": true,
+   "planner": [
+    "press_key"
+   ],
+   "plan_ok": true,
+   "conf": 0.9889,
+   "secs": 13.5,
+   "goal": "Press enter for me"
+  },
+  {
+   "gold": "open_url",
+   "head": "open_url",
+   "head_ok": true,
+   "planner": [
+    "open_url"
+   ],
+   "plan_ok": true,
+   "conf": 0.9904,
+   "secs": 17.9,
+   "goal": "start notepad after that load https://github.com in the browser after that backspace once"
+  },
+  {
+   "gold": "get_unread_emails",
+   "head": "get_unread_emails",
+   "head_ok": true,
+   "planner": [
+    "get_unread_emails"
+   ],
+   "plan_ok": true,
+   "conf": 0.9911,
+   "secs": 19.8,
+   "goal": "read my latest emails"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": false,
+   "conf": 0.9905,
+   "secs": 45.1,
+   "goal": "which folder is report.pdf in, once that is done i need notepad, once that is done look into quantum computing and gather what you find"
+  },
+  {
+   "gold": "right_click",
+   "head": "right_click",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9907,
+   "secs": 48.3,
+   "goal": "open the context menu"
+  },
+  {
+   "gold": "double_click",
+   "head": "double_click",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.99,
+   "secs": 48.4,
+   "goal": "research transformer architectures and bring up paint and then click twice quickly"
+  },
+  {
+   "gold": "get_all_file_names",
+   "head": "get_all_file_names",
+   "head_ok": true,
+   "planner": [
+    "open_application_gui"
+   ],
+   "plan_ok": false,
+   "conf": 0.9929,
+   "secs": 25.9,
+   "goal": "open calculator using the start menu then give me just the filenames in C:\\Users\\KUSH\\Downloads"
+  },
+  {
+   "gold": "search_browser",
+   "head": "search_browser",
+   "head_ok": true,
+   "planner": [
+    "search_browser"
+   ],
+   "plan_ok": true,
+   "conf": 0.9922,
+   "secs": 38.7,
+   "goal": "google best laptops under 50000 and then give me just the filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "search_files",
+   "head": "search_files",
+   "head_ok": true,
+   "planner": [
+    "search_files"
+   ],
+   "plan_ok": true,
+   "conf": 0.9897,
+   "secs": 17.6,
+   "goal": "track down any file called report.pdf, once that is done bring up notepad, followed by research quantum computing"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9908,
+   "secs": 21.2,
+   "goal": "notepad please and look into quantum computing and gather what you find after that write hello world"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9902,
+   "secs": 18.2,
+   "goal": "dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address"
+  },
+  {
+   "gold": "list_directory",
+   "head": "list_directory",
+   "head_ok": true,
+   "planner": [
+    "open_application_cmd"
+   ],
+   "plan_ok": false,
+   "conf": 0.9918,
+   "secs": 19.0,
+   "goal": "start notepad from the command line, once that is done how many items are in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "list_directory",
+   "head": "list_directory",
+   "head_ok": true,
+   "planner": [
+    "list_directory"
+   ],
+   "plan_ok": true,
+   "conf": 0.9912,
+   "secs": 16.8,
+   "goal": "list everything in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "open_application_cmd",
+   "head": "open_application_cmd",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9911,
+   "secs": 48.7,
+   "goal": "locate report.pdf for me, once that is done launch notepad through the terminal, once that is done whats in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "open_url",
+   "head": "open_url",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9921,
+   "secs": 48.9,
+   "goal": "hunt down report.pdf after that launch notepad by typing it in windows search and then open https://github.com"
+  },
+  {
+   "gold": "open_application_gui",
+   "head": "open_application_gui",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9906,
+   "secs": 49.5,
+   "goal": "use windows search to start calculator, followed by hit escape"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9886,
+   "secs": 24.1,
+   "goal": "i need background on quantum computing and then show me more of what you stored on quantum computing and start notepad then enter hello world"
   },
   {
    "gold": "press_hotkey",
@@ -479,9 +579,255 @@
     "press_hotkey"
    ],
    "plan_ok": true,
-   "conf": 0.8152,
-   "secs": 28.9,
-   "goal": "could you press windows shift s?"
+   "conf": 0.7954,
+   "secs": 22.3,
+   "goal": "Press windows shift s thanks"
+  },
+  {
+   "gold": "list_research",
+   "head": "list_research",
+   "head_ok": true,
+   "planner": [
+    "list_research"
+   ],
+   "plan_ok": true,
+   "conf": 0.9894,
+   "secs": 17.4,
+   "goal": "i need you to list everything in the research store"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9905,
+   "secs": 49.3,
+   "goal": "dig into transformer architectures, then recall what you already gathered about transformer architectures and then open paint and then type my address"
+  },
+  {
+   "gold": "get_all_file_names",
+   "head": "get_all_file_names",
+   "head_ok": true,
+   "planner": [
+    "open_application_gui"
+   ],
+   "plan_ok": false,
+   "conf": 0.9919,
+   "secs": 41.7,
+   "goal": "launch calculator by typing it in windows search and only the files in C:\\Users\\KUSH\\Downloads please, skip directories"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.991,
+   "secs": 17.0,
+   "goal": "collect material about transformer architectures and then get paint running then double click"
+  },
+  {
+   "gold": "press_key",
+   "head": "press_key",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9889,
+   "secs": 48.7,
+   "goal": "fire up calculator and then navigate to https://en.wikipedia.org then press enter"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9901,
+   "secs": 25.1,
+   "goal": "study transformer architectures and keep the notes after that go back over the saved notes on transformer architectures after that fire up paint, followed by put my address in"
+  },
+  {
+   "gold": "list_directory",
+   "head": "list_directory",
+   "head_ok": true,
+   "planner": [
+    "list_directory"
+   ],
+   "plan_ok": true,
+   "conf": 0.9916,
+   "secs": 21.5,
+   "goal": "snap what is on screen after that read out everything under D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "type_text",
+   "head": "type_text",
+   "head_ok": true,
+   "planner": [
+    "list_research"
+   ],
+   "plan_ok": false,
+   "conf": 0.9918,
+   "secs": 39.5,
+   "goal": "bring up calculator then collect material about solar energy storage, and then spell out the meeting notes"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9905,
+   "secs": 39.8,
+   "goal": "bring up notepad then collect material about quantum computing, and then spell out hello world"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9905,
+   "secs": 19.9,
+   "goal": "look into quantum computing and gather what you find, once that is done i need notepad and then open it with two quick clicks"
+  },
+  {
+   "gold": "take_screenshot",
+   "head": "take_screenshot",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": false,
+   "conf": 0.9897,
+   "secs": 24.0,
+   "goal": "look best laptops under 50000 up on the web, then screenshot please and then start notepad from the command line and key in hello world and the save shortcut"
+  },
+  {
+   "gold": "open_app",
+   "head": "open_app",
+   "head_ok": true,
+   "planner": [
+    "open_app"
+   ],
+   "plan_ok": true,
+   "conf": 0.9904,
+   "secs": 37.6,
+   "goal": "collect material about transformer architectures and then get paint running then double click"
+  },
+  {
+   "gold": "create_folder",
+   "head": "create_folder",
+   "head_ok": true,
+   "planner": [
+    "create_folder"
+   ],
+   "plan_ok": true,
+   "conf": 0.9911,
+   "secs": 19.1,
+   "goal": "new folder Backups in D:\\Kush\\2nd Year\\projects\\IPD\\temp"
+  },
+  {
+   "gold": "search_browser",
+   "head": "search_browser",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": false,
+   "conf": 0.9907,
+   "secs": 20.0,
+   "goal": "best laptops under 50000 on google now"
+  },
+  {
+   "gold": "right_click",
+   "head": "right_click",
+   "head_ok": true,
+   "planner": [],
+   "plan_ok": false,
+   "conf": 0.9917,
+   "secs": 49.1,
+   "goal": "filenames in D:\\Kush\\2nd Year\\projects\\IPD\\temp without the subfolders then notepad please, and then secondary click"
+  },
+  {
+   "gold": "list_research",
+   "head": "list_research",
+   "head_ok": true,
+   "planner": [
+    "list_research"
+   ],
+   "plan_ok": true,
+   "conf": 0.9903,
+   "secs": 18.9,
+   "goal": "list everything in the research store"
+  },
+  {
+   "gold": "research_topic",
+   "head": "research_topic",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": true,
+   "conf": 0.9904,
+   "secs": 20.8,
+   "goal": "study solar energy storage and keep the notes then take me to https://en.wikipedia.org"
+  },
+  {
+   "gold": "press_hotkey",
+   "head": "press_hotkey",
+   "head_ok": true,
+   "planner": [
+    "research_topic"
+   ],
+   "plan_ok": false,
+   "conf": 0.9878,
+   "secs": 33.0,
+   "goal": "what does the internet say about best laptops under 50000 and then get a picture of the display after that launch notepad then press ctrl s"
+  },
+  {
+   "gold": "open_application_cmd",
+   "head": "open_application_cmd",
+   "head_ok": true,
+   "planner": [
+    "open_application_cmd"
+   ],
+   "plan_ok": true,
+   "conf": 0.9924,
+   "secs": 18.9,
+   "goal": "open calculator using the command prompt"
+  },
+  {
+   "gold": "open_url",
+   "head": "open_url",
+   "head_ok": true,
+   "planner": [
+    "open_url"
+   ],
+   "plan_ok": true,
+   "conf": 0.9909,
+   "secs": 28.0,
+   "goal": "launch calculator, and then visit https://en.wikipedia.org, then just hit space"
+  },
+  {
+   "gold": "type_text",
+   "head": "type_text",
+   "head_ok": true,
+   "planner": [
+    "get_unread_emails"
+   ],
+   "plan_ok": false,
+   "conf": 0.9918,
+   "secs": 27.9,
+   "goal": "enter my name in box"
   }
  ]
 }

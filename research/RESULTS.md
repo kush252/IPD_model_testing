@@ -1384,3 +1384,62 @@ requests and typo variants (`"Open the conteext menu"`, `"open it with two quick
 clicks"`), plus `"open chrome and go to github.com"` labelled `application` and
 predicted `browser` at 0.98 -- which is the unsettled `url_vs_app` convention
 rather than a model error, and should be resolved as a labelling decision.
+
+## The fast path is not a risky shortcut: the head beats the planner it replaces
+
+Every earlier discussion of the fast path treated the tool head as a dangerous
+optimisation to be fenced in by gates -- "it would commit 24 wrong actions out
+of 677 steps". That framing compares it to a perfect oracle. It does not
+replace an oracle; it replaces the LFM2.5-2.6B planner, which errs too.
+
+`probe_head_vs_planner.py` puts the same GOAL/DONE states to both, through the
+production `build_policy_messages()`, on a plain random sample of the bench:
+
+| | correct | per step |
+|---|---|---|
+| tool head | **67/70 (0.957)** | ~0.4 s |
+| planner | **38/70 (0.543)** | 28.9 s |
+
+Discordant pairs: head right on 30, planner right on 1, exact two-sided
+**p = 0.0000**. An earlier enriched 40-row run gave head 11 / planner 5, which
+looked decisive and carried p = 0.2101 -- recorded here because the lesson is
+that at these sample sizes the direction is cheap and the significance is not.
+
+**The confound, stated because the numbers will not show it.** The gold labels
+come from the composer that generated the head's own training data, so the head
+knows the labelling convention and the planner has never seen it. Decomposing
+the planner's 32 errors:
+
+| | n |
+|---|---|
+| returned NO CALL -- deliberated to the 512-token cap | 10 |
+| defensible alternative on an axis this project has not settled | 7 |
+| picked an unrelated tool, unambiguously wrong | 15 |
+
+Credit the planner all 7 convention rows and it reaches 45/70 = 0.643 against
+0.957. The gap narrows and does not close, and 25 of its errors are failures on
+any reading. The 10 no-call rows are the same 512-cap behaviour that killed
+every tool-narrowing lever.
+
+### What this changes
+
+The gate stops being a safety mechanism and becomes a tuning knob. The question
+was "is the head safe enough to let past the planner"; the measured answer is
+that the planner is the less reliable of the two on this bench, so a gate that
+defers to it trades accuracy away as well as time. That also explains why the
+head's weak confidence separation (0.1697, worst wrong row at 0.9921) is less
+alarming than it looked: a gate cannot be the safety argument if the fallback
+is worse than the thing it is guarding.
+
+The arithmetic for speed: ~0.4 s against 28.9 s is roughly 70x on the steps the
+fast path handles, and it was handling 97.5% of bench steps at the 0.90
+threshold. That is the first measured speed win in this project, after six
+rejected levers, and it comes from not making the call rather than from making
+it cheaper -- exactly what `probe_prefix2.py` predicted when it showed the call
+has a fixed ~9 s + ~8 s floor.
+
+Two things it does NOT establish. The bench is composed goals, not live desktop
+runs, so `research/live_run.py` against the recorded baseline (plan 83% of wall
+clock, 26-31 s/step) is still the honest end-to-end check. And the head has home
+advantage on labelling, so the right next measurement is a human adjudication of
+the disagreements rather than another automated sweep.
