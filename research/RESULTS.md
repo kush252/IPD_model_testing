@@ -942,3 +942,104 @@ laya's own in-sample calibration fitted **0.5118**, which sits 0.002 *below* the
 correct prediction. That value would flip rows from accepted to rejected on a device
 change. Picking the band's **middle** rather than an observed edge is what makes 0.35
 robust to this, and that is now a measured reason rather than a stylistic preference.
+
+## The 6-way head: refusal works, but its gate does not transfer
+
+The refusal blind spot recorded above ("The 0.995 router cannot tell when it
+should refuse") is fixed as a *classification* problem. `cat6oos` adds a sixth
+class, `out_of_scope`, capped at 1/6 of TRAIN so the class prior cannot drive
+over-refusal. Kernel `kushhhhhh16/laya-cat6oos-v1`, same recipe as v3 (laya
+0.4.6, 4 epochs, rlcd, seed 0):
+
+| metric | v3 (5-way) | cat6oos (6-way) |
+|---|---|---|
+| in-scope accuracy | 0.9951 | **1.0000** |
+| false refusals on the 408 in-scope rows | n/a | **0 / 408** |
+| out-of-scope recall (n=84) | 0.000 by construction | **0.9881** |
+| ... at depth 0 (n=62) | — | 1.0000 |
+| ... at depth 1+ (n=22) | — | 0.9545 (21/22) |
+| confidence separation | 0.4270 | **0.0616** |
+
+Adding the sixth class did not cost in-scope accuracy — it *gained* two rows,
+and refused nothing it should have answered. That is the result I was least
+confident of going in, because a refusal class usually buys its recall with
+false refusals.
+
+**The gate does not come along.** v3's separation of 0.427 is what made
+`CONFIDENCE_THRESHOLD = 0.35` a real gate. Here mean confidence is 0.9606 when
+right and 0.8990 when wrong — a separation of 0.0616, which is within 3x of the
+0.021 cross-device drift already measured. The single miss sits at 0.899, above
+anything a usable threshold could sit below. So on this checkpoint the
+confidence number is **not** an abstention signal, and the 0.35 gate must not be
+carried over to it. That is a strictly worse position than v3 on the one axis v3
+had just won.
+
+Two things follow, and they are not optional before this checkpoint ships:
+
+1. `nodes.py::categorize_request_node` has no branch for `out_of_scope`.
+   Predicting it today would fall through to tool selection with a category no
+   tool belongs to. A refusal path has to exist first.
+2. The gate needs refitting from this checkpoint's own error distribution, and
+   with separation at 0.0616 it may simply not admit one — in which case the SLM
+   fallback has to be triggered by something other than confidence.
+
+Caveat that travels with the 0.9881: `out_of_scope` labels are the harvester's
+**rule**, not human gold, and 84 bench rows means one error moves recall by
+0.012. The 67 in-scope-looking external rows in `research/out_of_scope_preds.csv`
+are still queued for human review.
+
+## The positional defect is not fixed — it moved
+
+v3's headline fix was `open_url` as a continuation: 0.000 -> 0.900. The dry run
+then disagreed with the planner twice, and chasing one of those turned up a
+defect of the same family one position over.
+
+With **two** clauses the router continues correctly. With **three** it jumps to
+the last clause and ignores the middle one:
+
+| goal | after | router | correct |
+|---|---|---|---|
+| search X **then open youtube** | search | `browser` 0.764 | yes |
+| search X **then open youtube** and take a screenshot | search | `interaction` 0.923 | no |
+| search X then open youtube **and take a screenshot** | search, open_url | `interaction` 0.945 | yes |
+
+My first reading was that the router cannot track position in a 3+ clause goal.
+That is wrong, and `research/probe_clausecount.py` shows why: bench has 54
+middle-position rows (13.2%) and the whole bench has only 2 errors, so middle
+positions are overwhelmingly correct. The axis is not position alone — it is
+**tool x position**. Per-tool position counts:
+
+| tool | train single/first/MIDDLE/last | bench MIDDLE |
+|---|---|---|
+| `open_url` | 29 / 10 / **2** / 29 | **0** |
+| `research_topic` | 73 / 24 / **0** / **0** | **0** |
+| `take_screenshot` | 15 / 49 / 34 / 6 | 9 |
+| `type_text` | 36 / 0 / 38 / 22 | 9 |
+| `open_app` | 46 / 48 / 43 / 22 | 6 |
+
+A controlled probe over four arms, all 3-clause, all probed at depth 1:
+
+| arm | | |
+|---|---|---|
+| A — middle clause needs `open_url` (2 train / 0 bench rows) | **1/5** | |
+| B — middle clause is a tool with 20-44 mid-goal train rows | 5/5 | |
+| C — the same arm-A goals, probed at the last position | 2/2 | |
+| D — the 2-clause version of the arm-A goals | 3/3 | v3's fix holds |
+
+So the v3 retrain fixed `open_url` **as a final step** and left `open_url`
+**as a middle step** at 2 training rows. The bench cannot see it: zero rows.
+
+**These errors are confidently wrong, which makes them worse than the kind the
+gate catches.** The four arm-A failures scored 0.846, 0.923, 0.945 and 0.959 —
+all far above the 0.35 gate, so they are answered wrong rather than escalated.
+The one arm-A case that passed scored 0.348, *below* the gate, so it would have
+gone to the SLM anyway and is not evidence the router got it right.
+
+This is the correct general lesson from v2 and v3 together, and it is sharper
+than what I wrote the first time. The model is not learning "what does this goal
+need next". It is learning, per tool, "where in a goal does this tool appear".
+Any tool whose training rows cluster at one position is wrong at the others, and
+no aggregate metric on a bench built from the same composer will show it, because
+the bench inherits the same clustering. `probe_continuation.py` catches the
+opener/continuation split; it does not catch middle-vs-last, which is why this
+survived. The instrument has to enumerate **tool x position**, not either alone.
