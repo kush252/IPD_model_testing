@@ -1043,3 +1043,74 @@ no aggregate metric on a bench built from the same composer will show it, becaus
 the bench inherits the same clustering. `probe_continuation.py` catches the
 opener/continuation split; it does not catch middle-vs-last, which is why this
 survived. The instrument has to enumerate **tool x position**, not either alone.
+
+## The control: v3 on the new bench scores 0.111 where it scored 0.900
+
+Scoring checkpoint v3 on the NEW bench, with the eval cell run byte-for-byte as
+it runs on Kaggle (`research/run_eval_local.py`), holds the model fixed and
+changes only the data. That separates the two things a v4-vs-v3 comparison
+would otherwise confound.
+
+| slice | v3 on old bench (408) | v3 on new bench (504) |
+|---|---|---|
+| overall | 0.995 | 0.980 |
+| overall macro-F1 | 0.996 | 0.979 |
+| empty-`DONE:` | 0.996 | 1.000 |
+| STEP | 0.992 | 0.944 |
+| STEP macro-F1 | 0.987 | 0.797 |
+| GAP | 1.000 (n=127) | 0.942 (n=171) |
+| SAME | 0.966 | 1.000 (n=45) |
+| **`open_url` continuation** | **0.900 (9/10)** | **0.111 (1/9, 8 errors)** |
+
+The last row is the result. Same weights, same code; the only thing that
+changed is that the bench now contains mid-goal `open_url` rows and before it
+contained none. v3's 0.900 was an average over ten rows that were all FINAL
+steps, and it was reported as evidence that the continuation defect was fixed.
+On rows where `open_url` sits in the middle of the goal, the same checkpoint
+gets 1 of 9.
+
+Opener vs continuation on the new bench, same checkpoint:
+
+| gold class | opener | continuation |
+|---|---|---|
+| application | 1.000 (n=75) | 0.975 (n=40) |
+| browser | 1.000 (n=56) | **0.814 (n=43)** |
+| file_explorer | 1.000 (n=64) | 0.962 (n=26) |
+| interaction | 1.000 (n=31) | 1.000 (n=80) |
+| research | 1.000 (n=62) | 1.000 (n=27) |
+
+Every class is perfect as an opener. Only `browser` is weak as a continuation,
+and `open_url` is where it is weak. The errors are confident -- a sample, all
+`pred=file_explorer`:
+
+```
+conf=0.95  find notepad through the start menu and then open https://github.com, ...
+conf=0.94  use windows search to start notepad, followed by go to https://github.com
+conf=0.92  open calculator using the start menu and then take me to https://en.wiki...
+conf=0.90  open notepad using the start menu and then take me to https://github.com
+conf=0.84  hit the windows key and open notepad, once that is done https://github.com
+```
+
+Three things worth taking from this, beyond the specific bug.
+
+**A slice average can hide a total failure inside a passing number.** 0.900 and
+0.111 are the same checkpoint on the same tool in the same nominal slice. The
+difference is entirely which positions the bench happened to sample. "Fixed,
+0.000 -> 0.900" was a true measurement and a false conclusion.
+
+**The bench is part of the claim, not the backdrop.** v3's bench was generated
+by the same composer as v3's training data, so it inherited the clustering and
+could not be surprised by it. Any headline from a bench built that way is an
+upper bound, and the honest reading of 0.995 was always "0.995 on the shapes
+this composer makes often".
+
+**The failure is confident, so no gate catches it.** 0.84-0.95 is far above the
+0.35 gate fitted in "Finding 1 is resolved". These rows are answered wrong, not
+escalated to the SLM. A confidence gate protects against uncertainty, and this
+model is not uncertain -- it is reliably wrong about a shape it was barely
+trained on. That is the failure mode abstention cannot cover, and it is why
+`research/probe_clausecount.py` and the `tool x position` eval slice exist.
+
+v4 trains on the same bench, so its number on that `open_url` continuation row
+is directly comparable to 0.111. Control saved at
+`research/control/report_v3_on_new_bench.json`.
