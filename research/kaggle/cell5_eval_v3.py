@@ -25,13 +25,56 @@
 #  so it is a harder distribution than the one 0.946 was measured on. A drop there
 #  with a rise in STEP is a win, not a regression. Do not read the first row alone.
 #
-#  Needs `router`, `QUESTIONS`, `DATA`, `OUT` in memory from the training cells.
+#  Needs only `DATA` and `OUT` from Cell 4. It loads the router and rebuilds the
+#  question spec itself, so it is safe to drop in place of BOTH old eval cells.
 # =============================================================================
 import csv, json, collections, io, os
+import laya
 
 STEP_BASELINE = 0.530          # previous checkpoint, composed STEP rows
 EMPTY_BASELINE = 0.961         # previous checkpoint, empty-DONE slice
 AXIS_BASELINE = 0.912          # previous checkpoint, pooled minimal pairs
+
+# ---------------------------------------------------------------------------
+# The question spec. laya.train.rows_from_csv discovers labels "preserving order
+# of appearance" in the TRAIN csv and uses a LIST of bare label names with a fixed
+# instruction string -- not prose descriptions. Bench has a different order of
+# appearance, so the order MUST come from cat_train.csv or the score is garbage.
+#
+# Belt and braces: the checkpoint writes the spec it was actually trained with to
+# questions.json. Prefer that, and fall back to deriving it. If the two disagree,
+# say so loudly rather than picking one.
+# ---------------------------------------------------------------------------
+def label_order(path):
+    seen, labels = set(), []
+    for r in csv.DictReader(io.open(path, encoding="utf-8-sig")):
+        v = r["label"].strip()
+        if v and v not in seen:
+            seen.add(v)
+            labels.append(v)
+    return labels
+
+
+derived = label_order(os.path.join(DATA, "cat_train.csv"))
+qpath = os.path.join(OUT, "questions.json")
+if os.path.exists(qpath):
+    QUESTIONS = json.load(io.open(qpath, encoding="utf-8"))
+    shipped = QUESTIONS["label"]["criteria"]
+    if shipped != derived:
+        print("WARNING: checkpoint questions.json disagrees with cat_train.csv")
+        print("   checkpoint: %s" % shipped)
+        print("   derived   : %s" % derived)
+        print("   Using the checkpoint's -- it is what the weights were fitted to.")
+    else:
+        print("question spec matches cat_train.csv order: %s" % shipped)
+else:
+    QUESTIONS = {"label": {"type": "choice",
+                           "instructions": "Classify the input into the correct "
+                                           "category.",
+                           "criteria": derived}}
+    print("no questions.json in the checkpoint; derived: %s" % derived)
+
+router = laya.load(OUT, device="cuda")
 
 rows = list(csv.DictReader(io.open(f"{DATA}/cat_bench.csv", encoding="utf-8-sig")))
 
